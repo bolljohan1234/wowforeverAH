@@ -5651,6 +5651,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1202": [
+"Armor",
+"Shield",
+17,
+12,
+"Off Hand",
+null,
+0
+],
 "12020": [
 "Armor",
 "Miscellaneous",
@@ -36215,6 +36224,15 @@ null,
 null,
 0
 ],
+"2617": [
+"Armor",
+"Cloth",
+37,
+32,
+"Chest",
+null,
+0
+],
 "2620": [
 "Armor",
 "Cloth",
@@ -60188,6 +60206,15 @@ null,
 55,
 50,
 "Shoulder",
+"Binds when equipped",
+0
+],
+"832": [
+"Armor",
+"Mail",
+15,
+10,
+"Waist",
 "Binds when equipped",
 0
 ],
