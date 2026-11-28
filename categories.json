@@ -24920,6 +24920,15 @@ null,
 null,
 0
 ],
+"17189": [
+"Armor",
+"Shield",
+34,
+29,
+"Off Hand",
+null,
+0
+],
 "17192": [
 "Armor",
 "Shield",
@@ -62017,6 +62026,15 @@ null,
 "Head",
 "Binds when equipped",
 0
+],
+"9378": [
+"Weapon",
+"Axe",
+38,
+33,
+"One-Hand",
+"Binds when equipped",
+1
 ],
 "9381": [
 "Weapon",
