@@ -4490,6 +4490,15 @@ null,
 "Binds when equipped",
 0
 ],
+"11308": [
+"Weapon",
+"Bow",
+49,
+44,
+"Ranged",
+"Binds when equipped",
+0
+],
 "11325": [
 "Consumable",
 "Other",
@@ -24974,6 +24983,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1728": [
+"Weapon",
+"Sword",
+65,
+60,
+"Main Hand",
+"Binds when equipped",
+1
+],
 "1730": [
 "Armor",
 "Mail",
@@ -32396,6 +32414,15 @@ null,
 25,
 20,
 "Feet",
+"Binds when equipped",
+0
+],
+"250485": [
+"Armor",
+"Mail",
+26,
+21,
+"Hands",
 "Binds when equipped",
 0
 ],
