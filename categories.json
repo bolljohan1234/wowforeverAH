@@ -22859,6 +22859,24 @@ null,
 null,
 0
 ],
+"15905": [
+"Weapon",
+"Fist Weapon",
+15,
+10,
+"Main Hand",
+null,
+0
+],
+"15906": [
+"Weapon",
+"Fist Weapon",
+15,
+10,
+"Off Hand",
+null,
+0
+],
 "15912": [
 "Armor",
 "Miscellaneous",
@@ -23719,6 +23737,15 @@ null,
 "Food & Drink",
 45,
 35,
+"Non-equippable",
+null,
+0
+],
+"16169": [
+"Consumable",
+"Food & Drink",
+35,
+25,
 "Non-equippable",
 null,
 0
@@ -26837,6 +26864,15 @@ null,
 null,
 10
 ],
+"18671": [
+"Weapon",
+"Mace",
+59,
+54,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "18676": [
 "Armor",
 "Mail",
@@ -28305,6 +28341,15 @@ null,
 0
 ],
 "20416": [
+"Quest",
+"Quest",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
+"20419": [
 "Quest",
 "Quest",
 1,
