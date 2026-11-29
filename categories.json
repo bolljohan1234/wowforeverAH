@@ -30644,6 +30644,15 @@ null,
 null,
 0
 ],
+"2366": [
+"Armor",
+"Cloth",
+10,
+5,
+"Legs",
+null,
+0
+],
 "2367": [
 "Armor",
 "Cloth",
@@ -52709,6 +52718,15 @@ null,
 29,
 24,
 "Waist",
+"Binds when equipped",
+0
+],
+"6202": [
+"Armor",
+"Cloth",
+13,
+8,
+"Hands",
 "Binds when equipped",
 0
 ],
