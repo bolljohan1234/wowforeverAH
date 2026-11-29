@@ -27341,6 +27341,15 @@ null,
 "Binds when equipped",
 0
 ],
+"19221": [
+"Consumable",
+"Food & Drink",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "19227": [
 "Quest",
 "Quest",
@@ -34772,6 +34781,15 @@ null,
 50,
 0,
 "Non-equippable",
+null,
+0
+],
+"2531": [
+"Weapon",
+"Axe",
+44,
+39,
+"Two-Hand",
 null,
 0
 ],
@@ -42209,6 +42227,15 @@ null,
 "Binds when equipped",
 0
 ],
+"3072": [
+"Armor",
+"Cloth",
+26,
+21,
+"Chest",
+"Binds when equipped",
+0
+],
 "3073": [
 "Armor",
 "Cloth",
@@ -44068,6 +44095,24 @@ null,
 "Cloth",
 5,
 1,
+"Wrist",
+null,
+0
+],
+"3597": [
+"Armor",
+"Cloth",
+22,
+17,
+"Waist",
+null,
+0
+],
+"3598": [
+"Armor",
+"Cloth",
+22,
+17,
 "Wrist",
 null,
 0
