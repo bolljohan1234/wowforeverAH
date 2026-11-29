@@ -7631,6 +7631,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1299": [
+"Armor",
+"Cloth",
+22,
+17,
+"Waist",
+"Binds when equipped",
+0
+],
 "12990": [
 "Weapon",
 "Axe",
@@ -13612,6 +13621,15 @@ null,
 "Cloth",
 59,
 54,
+"Chest",
+"Binds when equipped",
+0
+],
+"14456": [
+"Armor",
+"Cloth",
+64,
+59,
 "Chest",
 "Binds when equipped",
 0
@@ -28443,6 +28461,15 @@ null,
 "Trade Goods",
 "Cooking",
 55,
+0,
+"Non-equippable",
+null,
+0
+],
+"20433": [
+"Quest",
+"Quest",
+1,
 0,
 "Non-equippable",
 null,
