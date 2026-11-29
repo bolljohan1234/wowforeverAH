@@ -28430,6 +28430,15 @@ null,
 null,
 0
 ],
+"20435": [
+"Quest",
+"Quest",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "20452": [
 "Consumable",
 "Food & Drink",
@@ -39962,6 +39971,15 @@ null,
 "277052": [
 "Armor",
 "Leather",
+35,
+30,
+"Head",
+"Binds when equipped",
+0
+],
+"277054": [
+"Armor",
+"Cloth",
 35,
 30,
 "Head",
