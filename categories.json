@@ -7505,6 +7505,15 @@ null,
 null,
 0
 ],
+"1296": [
+"Weapon",
+"Mace",
+21,
+16,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "1297": [
 "Armor",
 "Cloth",
@@ -39447,6 +39456,15 @@ null,
 0
 ],
 "275892": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
+"275893": [
 "Miscellaneous",
 "Junk",
 1,
