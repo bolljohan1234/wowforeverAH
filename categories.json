@@ -13553,6 +13553,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1445": [
+"Armor",
+"Mail",
+23,
+18,
+"Shoulder",
+null,
+0
+],
 "14450": [
 "Armor",
 "Cloth",
@@ -14847,6 +14856,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"14680": [
+"Armor",
+"Leather",
+64,
+59,
+"Chest",
+"Binds when equipped",
 0
 ],
 "14681": [
