@@ -30248,6 +30248,15 @@ null,
 null,
 0
 ],
+"2258": [
+"Weapon",
+"Sword",
+8,
+3,
+"Main Hand",
+null,
+0
+],
 "2259": [
 "Weapon",
 "Mace",
@@ -39422,6 +39431,24 @@ null,
 "275607": [
 "Armor",
 "Cloth",
+58,
+53,
+"Hands",
+"Binds when equipped",
+0
+],
+"275610": [
+"Armor",
+"Leather",
+58,
+53,
+"Hands",
+"Binds when equipped",
+0
+],
+"275613": [
+"Armor",
+"Leather",
 58,
 53,
 "Hands",
@@ -51963,6 +51990,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"5749": [
+"Weapon",
+"Axe",
+23,
+18,
+"Two-Hand",
+"Binds when equipped",
 0
 ],
 "5751": [
