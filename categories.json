@@ -11060,6 +11060,15 @@ null,
 null,
 0
 ],
+"14140": [
+"Armor",
+"Cloth",
+62,
+57,
+"Head",
+"Binds when equipped",
+0
+],
 "14141": [
 "Armor",
 "Cloth",
@@ -12821,6 +12830,15 @@ null,
 64,
 59,
 "Head",
+"Binds when equipped",
+0
+],
+"14333": [
+"Armor",
+"Cloth",
+63,
+58,
+"Hands",
 "Binds when equipped",
 0
 ],
@@ -27836,6 +27854,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1965": [
+"Armor",
+"Leather",
+10,
+5,
+"Hands",
+null,
+0
+],
 "1973": [
 "Armor",
 "Miscellaneous",
@@ -28446,6 +28473,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"20537": [
+"Armor",
+"Cloth",
+63,
+58,
+"Feet",
+"Binds when equipped",
 0
 ],
 "20538": [
@@ -50359,6 +50395,15 @@ null,
 "Leather",
 32,
 27,
+"Chest",
+null,
+0
+],
+"5109": [
+"Armor",
+"Cloth",
+17,
+12,
 "Chest",
 null,
 0
