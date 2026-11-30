@@ -49,10 +49,11 @@
   const TIME = { domain: null };
   const timeDomain = (pts) => (TIME.domain ? TIME.domain() : [d3.min(pts, (p) => p.t), d3.max(pts, (p) => p.t)]);
   function timeAxis(g, x, t0, t1) {
-    const ticks = d3.range(5).map((i) => new Date(t0 + ((t1 - t0) * i) / 4));
+    const [r0, r1] = x.range(), n = r1 - r0 >= 400 ? 5 : r1 - r0 >= 220 ? 3 : 2;   // never more labels than fit (about 80 px each)
+    const ticks = d3.range(n).map((i) => new Date(t0 + ((t1 - t0) * i) / (n - 1)));
     g.call(d3.axisBottom(x).tickValues(ticks).tickFormat(() => "").tickSizeOuter(0)).call((a) => a.selectAll("line,path").style("stroke", "var(--cds-chart-axis)"));
     g.selectAll(".tick text").each(function (d, i) {
-      const t = d3.select(this).text(null).attr("text-anchor", i === 0 ? "start" : i === 4 ? "end" : "middle");
+      const t = d3.select(this).text(null).attr("text-anchor", i === 0 ? "start" : i === n - 1 ? "end" : "middle");
       t.append("tspan").attr("x", 0).attr("dy", "0.71em").text(fmtDay(d));
       t.append("tspan").attr("x", 0).attr("dy", "1.15em").text(fmtHM(d));
     });
