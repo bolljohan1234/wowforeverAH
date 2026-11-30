@@ -10601,6 +10601,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1406": [
+"Weapon",
+"Polearm",
+21,
+20,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "14086": [
 "Armor",
 "Cloth",
@@ -34361,6 +34370,15 @@ null,
 null,
 0
 ],
+"252832": [
+"Recipe",
+"Leatherworking",
+35,
+0,
+"Non-equippable",
+null,
+0
+],
 "252843": [
 "Recipe",
 "Leatherworking",
@@ -36510,6 +36528,15 @@ null,
 0,
 "Non-equippable",
 "Binds when used",
+0
+],
+"260827": [
+"Consumable",
+"Device",
+60,
+55,
+"Non-equippable",
+null,
 0
 ],
 "260927": [
