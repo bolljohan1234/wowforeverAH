@@ -23579,6 +23579,15 @@ null,
 "Binds when equipped",
 0
 ],
+"16040": [
+"Consumable",
+"Explosives",
+60,
+0,
+"Non-equippable",
+null,
+0
+],
 "16041": [
 "Recipe",
 "Engineering",
@@ -31085,6 +31094,15 @@ null,
 "Binds when equipped",
 0
 ],
+"2423": [
+"Armor",
+"Mail",
+50,
+45,
+"Chest",
+null,
+0
+],
 "24231": [
 "Miscellaneous",
 "Junk",
@@ -31100,6 +31118,51 @@ null,
 1,
 0,
 "Non-equippable",
+null,
+0
+],
+"2424": [
+"Armor",
+"Mail",
+50,
+45,
+"Waist",
+null,
+0
+],
+"2425": [
+"Armor",
+"Mail",
+50,
+45,
+"Legs",
+null,
+0
+],
+"2426": [
+"Armor",
+"Mail",
+50,
+45,
+"Feet",
+null,
+0
+],
+"2427": [
+"Armor",
+"Mail",
+50,
+45,
+"Wrist",
+null,
+0
+],
+"2428": [
+"Armor",
+"Mail",
+50,
+45,
+"Hands",
 null,
 0
 ],
@@ -45605,6 +45668,15 @@ null,
 "3892": [
 "Armor",
 "Cloth",
+50,
+45,
+"Head",
+null,
+0
+],
+"3894": [
+"Armor",
+"Mail",
 50,
 45,
 "Head",
