@@ -14597,6 +14597,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1462": [
+"Armor",
+"Miscellaneous",
+25,
+20,
+"Finger",
+"Binds when equipped",
+1
+],
 "14635": [
 "Recipe",
 "Leatherworking",
@@ -31256,6 +31265,15 @@ null,
 null,
 0
 ],
+"2445": [
+"Armor",
+"Shield",
+22,
+17,
+"Off Hand",
+null,
+0
+],
 "2446": [
 "Armor",
 "Shield",
@@ -40154,6 +40172,15 @@ null,
 35,
 30,
 "Shoulder",
+"Binds when equipped",
+0
+],
+"277048": [
+"Armor",
+"Mail",
+35,
+30,
+"Head",
 "Binds when equipped",
 0
 ],
