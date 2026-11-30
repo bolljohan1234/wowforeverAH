@@ -161,6 +161,21 @@
     el.replaceChildren(lab, cs, ss, clr, info);
   });
 
+  // ---------- charts follow their box: drawn again whenever the box gets a new width ----------
+  // (a chart drawn while its tab or section was hidden comes out at the 280 px minimum; this draws it again once it is shown, and on window resize)
+  const CHART_W = new WeakMap();
+  const chartRO = new ResizeObserver((ents) => {
+    const names = new Set();
+    ents.forEach((en) => {
+      const el = en.target, w = Math.round(en.contentRect.width);
+      if (!w) { CHART_W.delete(el); return; }   // hidden: forget the width, so showing it draws again
+      if (CHART_W.get(el) === w) return;
+      CHART_W.set(el, w); names.add(el.dataset.draw);
+    });
+    if (names.size) requestAnimationFrame(() => names.forEach((n) => dash.draw(n)));
+  });
+  document.querySelectorAll(".chartbox[data-draw]").forEach((x) => chartRO.observe(x));
+
   // ---------- "More" sections: redraw what is inside when opened (charts need their real width) ----------
   document.addEventListener("toggle", (e) => {
     const d = e.target;
@@ -174,9 +189,6 @@
     document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
     const tb = document.querySelector(".timebar"); if (tb) tb.classList.toggle("off", !["portfolio", "explorer", "info"].includes(name));   // only tabs with time charts
     dash.setLink(name);
-    // charts drawn while their tab was hidden got the minimum width: draw the visible ones again at their real width
-    const pn = document.querySelector('[data-panel="' + name + '"]');
-    if (pn) pn.querySelectorAll(".chartbox[data-draw]").forEach((x) => { if (x.offsetWidth && x.dataset.w != x.offsetWidth) { x.dataset.w = x.offsetWidth; dash.draw(x.dataset.draw); } });
   }
   function openSub(name) {
     document.querySelectorAll("[data-subpanel]").forEach((p) => { p.hidden = p.dataset.subpanel !== name; });
