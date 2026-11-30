@@ -15767,6 +15767,15 @@ null,
 "Binds when equipped",
 0
 ],
+"14812": [
+"Armor",
+"Shield",
+64,
+59,
+"Off Hand",
+"Binds when equipped",
+0
+],
 "14813": [
 "Armor",
 "Cloth",
@@ -38978,6 +38987,15 @@ null,
 "Binds when equipped",
 0
 ],
+"272124": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+1
+],
 "2723": [
 "Consumable",
 "Food & Drink",
@@ -54196,6 +54214,15 @@ null,
 "Non-equippable",
 null,
 0
+],
+"6440": [
+"Armor",
+"Miscellaneous",
+48,
+43,
+"Finger",
+"Binds when equipped",
+1
 ],
 "6444": [
 "Miscellaneous",
