@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AH Tracker · WoW Forever</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23e6c35c%27 stroke=%27%238a6d1f%27 stroke-width=%273%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%235a4410%27%3Eg%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="runtime.css">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -36,7 +37,7 @@
       <button type="button" class="tile" data-tile="worth" aria-pressed="true" title="Everything you hold (soulbound left out) at today's lowest buyout"><span class="lbl">Net Worth</span><b class="big dash-skeleton" data-draw="s_value" data-source="portfolio" data-field="value" data-row="0">—</b></button>
       <button type="button" class="tile" data-tile="after" aria-pressed="false" title="Everything received from sales (after the 5% cut) minus everything paid for purchases. Underneath: plus everything you hold, sold today after the cut."><span class="lbl">Profit</span><b class="big dash-skeleton" data-draw="s_profit" data-source="portfolio" data-field="realized" data-row="0">—</b><span class="sm">if sold today: <b class="dash-skeleton" data-draw="s_iftoday" data-source="portfolio" data-field="profit_today" data-row="0">—</b></span></button>
       <button type="button" class="tile" data-goto="info:inputs" title="Gold on all characters. Underneath: gold plus Net Worth"><span class="lbl">Gold now</span><b class="big" data-draw="g_now" data-source="gold_saved">—</b><span class="sm">with items: <b data-draw="g_net" data-source="gold_saved portfolio">—</b></span></button>
-      <button type="button" class="tile" data-goto="info:inputs" title="Your gold comes from the game file (Info, Inputs)"><span class="lbl">Goal progress</span><b class="big" data-draw="g_goal" data-source="gold_saved goal_saved">—</b></button>
+      <button type="button" class="tile" data-goto="info:inputs" title="Your gold comes from the game file (Info, Inputs)"><span class="lbl">Goal progress</span><b class="big" data-draw="g_goal" data-source="gold_saved goal_saved">—</b><span class="sm">needs <b data-draw="g_pace" data-source="gold_saved goal_saved">—</b></span></button>
     </div>
     <section class="tiledetail" id="h-positions" aria-labelledby="h-pos">
     <h4 id="h-pos" data-draw="pos_title">—</h4>
@@ -75,8 +76,13 @@
     <h4 id="h-purch">Purchases per item</h4>
     <div class="tbar"><input class="tfilter" data-tv="purch" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_purch"></span></div>
     <div class="scroll"><table class="tbl" data-tv="purch" data-source="ledger_pl ledger_all" data-row-key="item">
-      <thead><tr><th data-field="item">Item</th><th data-field="bought" title="Units bought (collected units not counted)">Units bought</th><th data-field="avg" title="What you paid per unit on average">Avg buy price</th><th data-field="paid" title="Everything you paid for this item">Paid total</th><th data-field="last" title="Date of the newest purchase">Last bought</th><th data-field="qty" title="Units of this item you still hold">Still held</th></tr></thead>
+      <thead><tr><th data-field="item">Item</th><th data-field="bought" title="Units bought (collected units not counted)">Units bought</th><th data-field="avg" title="What you paid per unit on average">Avg buy price</th><th data-field="paid" title="Everything you paid for this item">Paid total</th><th data-field="last" title="Date of the newest purchase">Last bought</th><th data-field="qty" title="Units of this item you still hold">Still held</th><th data-field="went" title="What happened to the units you no longer hold (vendored, crafted, used and traded are recorded from addon v0.5.0 on)">Where the rest went</th></tr></thead>
       <tbody data-draw="purch_rows"></tbody></table></div>
+    <h4 id="h-mylist">My listings</h4>
+    <div class="tbar"><input class="tfilter" data-tv="mylist" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_mylist"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="mylist" data-source="my_listings latest" data-row-key="item">
+      <thead><tr><th data-field="item">Item</th><th data-field="posted" title="Units you put up for sale">Posted</th><th data-field="avg_post" title="Average price you listed at, per unit (hover: lowest on the AH now)">Listed at</th><th data-field="sold" title="Units that sold">Sold</th><th data-field="avg_sold" title="Average price they sold at, per unit, before the 5% cut">Sold at</th><th data-field="back" title="Units that expired or that you cancelled">Expired / cancelled</th><th data-field="avg_back" title="Average price those were listed at">Expired at</th><th data-field="rate" title="Sold as a share of sold + expired/cancelled">Sell rate</th></tr></thead>
+      <tbody data-draw="mylist_rows"></tbody></table></div>
     </details>
     <p class="tbar"><button type="button" class="btn" data-goto="info:inputs">See what was read from the game</button></p>
   </section>

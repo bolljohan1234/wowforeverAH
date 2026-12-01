@@ -133,7 +133,7 @@
   document.querySelectorAll("table[data-tv] tbody[data-draw]").forEach((tb) => { GROBS.observe(tb, { childList: true }); grpClick(tb, tb.closest("table").dataset.tv || tb.dataset.draw); });
 
   // ---------- category filter bar ----------
-  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
+  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
   function catChanged() { CAT_REDRAW.forEach((n) => dash.draw(n)); TVKEYS.forEach((k) => redrawTable(k)); }
   dash.draw("catsel", (el) => {
     // the variants list is read here, inside a drawing, so it loads once with the page; when it arrives the tables add their variant buttons
@@ -281,7 +281,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "flip", "writ", "exp"];
+  const TVKEYS = ["pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15 };
   function tv(key, rows, cols, text) {
@@ -418,7 +418,7 @@
   document.querySelectorAll("[data-pfscope]").forEach((b) => b.addEventListener("click", () => {
     WOW.pfScope = b.dataset.pfscope;
     document.querySelectorAll("[data-pfscope]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick"].forEach((n) => dash.draw(n));
+    ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick"].forEach((n) => dash.draw(n));
   }));
   const share = (v, tot) => (tot > 0 ? U.pct(v / tot) : "—");
   dash.draw("pos_title", (el) => { el.textContent = WOW.tile === "after" ? "Profit" : "Net Worth"; });
@@ -475,13 +475,32 @@
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.sold), U.coin(r.avg_sale), U.coin(r.revenue), U.coin(r.realized, { signed: true, tone: true }), U.num(r.qty)], r.id))));
     if (rows.length) tb.append(totRow(GSUM.sales(rows)));
   });
-  GSUM.purch = (rows) => ["Total", U.num(sumOf(rows, (r) => r.bought)), "", gold(sumOf(rows, (r) => r.paid)), "", U.num(sumOf(rows, (r) => r.qty))];
+  GSUM.purch = (rows) => ["Total", U.num(sumOf(rows, (r) => r.bought)), "", gold(sumOf(rows, (r) => r.paid)), "", U.num(sumOf(rows, (r) => r.qty)), ""];
+  // My listings: what you posted vs what sold and what came back
+  GSUM.mylist = (rows) => ["Total", U.num(sumOf(rows, (r) => r.posted)), "", U.num(sumOf(rows, (r) => r.sold)), "", U.num(sumOf(rows, (r) => r.back)), "", ""];
+  dash.draw("mylist_rows", (tb) => {
+    if (!ready(tb, ["my_listings", "latest"])) return;
+    const low = new Map(rowsOf("latest").map((r) => [r.id, r.m]));
+    const rows = tv("mylist", rowsS("my_listings"), [(r) => r.item, (r) => r.posted, (r) => r.avg_post, (r) => r.sold, (r) => r.avg_sold, (r) => r.back, (r) => r.avg_back, (r) => r.rate], (r) => r.item);
+    const pctTone = (v) => { const s = el$("span", "", v == null ? "—" : U.pct(v)); if (v != null) s.dataset.tone = v >= 0.5 ? "up" : "down"; return s; };
+    tb.replaceChildren(...rows.map((r) => {
+      const now = low.get(r.id), lp = el$("span", "", r.avg_post == null ? "—" : ""); if (r.avg_post != null) lp.append(U.coin(r.avg_post));
+      if (r.avg_post != null && now) lp.title = "Lowest on the AH now: " + U.coinText(now);
+      return reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.posted), lp, U.num(r.sold), r.avg_sold == null ? "—" : U.coin(r.avg_sold), r.back ? U.num(r.back) : "—", r.avg_back == null ? "—" : U.coin(r.avg_back), pctTone(r.rate)], r.id));
+    }));
+    if (rows.length) tb.append(totRow(GSUM.mylist(rows)));
+    else tb.replaceChildren(tr("none", [el$("span", "muted", "Nothing posted yet."), "", "", "", "", "", "", ""]));
+  });
   dash.draw("purch_rows", (tb) => {
     if (!ready(tb, ["ledger_pl", "ledger_all"])) return;
     const last = new Map();
-    for (const l of rowsOf("ledger_all")) if (l.how !== "sold" && l.how !== "collected" && (!last.has(l.id) || l.date > last.get(l.id))) last.set(l.id, l.date);
-    const rows = tv("purch", rowsS("ledger_pl").filter((r) => r.bought > 0).map((r) => Object.assign({}, r, { last: last.get(r.id) || "" })), [(r) => r.item, (r) => r.bought, (r) => r.avg, (r) => r.paid, (r) => r.last, (r) => r.qty], (r) => r.item);
-    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.bought), U.coin(r.avg), U.coin(r.paid), r.last || "—", U.num(r.qty)], r.id))));
+    for (const l of rowsOf("ledger_all")) if (l.how === "bought" && (!last.has(l.id) || l.date > last.get(l.id))) last.set(l.id, l.date);
+    const fl = new Map(rowsOf("item_flows").map((f) => [f.id, f]));
+    const sold = new Map(rowsOf("ledger_all").filter((l) => l.how === "sold").reduce((m, l) => m.set(l.id, (m.get(l.id) || 0) + l.qty), new Map()));
+    // where the units you no longer hold went: sold on the AH, vendored, used in crafting, used up, traded (addon v0.5.0 on)
+    const went = (r) => { const f = fl.get(r.id) || {}, parts = [["sold", sold.get(r.id)], ["vendored", f.vendored], ["crafted", f.crafted], ["used", f.used], ["traded", f.traded], ["guild bank", f.guildbank]].filter((p) => p[1] > 0); return parts.map((p) => U.num(p[1]) + " " + p[0]).join(" · "); };
+    const rows = tv("purch", rowsS("ledger_pl").filter((r) => r.bought > 0).map((r) => Object.assign({}, r, { last: last.get(r.id) || "", went: went(r) })), [(r) => r.item, (r) => r.bought, (r) => r.avg, (r) => r.paid, (r) => r.last, (r) => r.qty, (r) => r.went], (r) => r.item);
+    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.bought), U.coin(r.avg), U.coin(r.paid), r.last || "—", U.num(r.qty), r.went ? el$("span", "sm", r.went) : el$("span", "muted", "—")], r.id))));
     if (rows.length) tb.append(totRow(GSUM.purch(rows)));
   });
   dash.draw("sales_note", (el) => {
@@ -704,8 +723,8 @@
     if (!ready(tb, ["ledger_all"])) return;
     const rows = tv("log", rowsOf("ledger_all").slice().reverse(), [(r) => r.date, (r) => r.item, (r) => r.how, (r) => r.qty, (r) => r.unit, null], (r) => r.item);
     tb.replaceChildren(...rows.map((r) => {
-      const kind = r.how === "sold" ? "sell" : r.how === "collected" ? "coll" : "buy";
-      const t = el$("span", "kind", ({ collected: "Collected", sold: "Sold" })[r.how] || "Bought");
+      const kind = r.how === "sold" || r.how === "vendored" ? "sell" : r.how === "collected" ? "coll" : "buy";
+      const t = el$("span", "kind", ({ collected: "Collected", sold: "Sold", vendored: "Vendored", buyback: "Bought back" })[r.how] || "Bought");
       const row = tr(r.key, [r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id);
       row.classList.add("lg-" + kind);
       return row;
@@ -958,7 +977,7 @@
     if (!S || !S.r) return U.empty(el, "No price history for this item yet.");
     const lp = rowsOf("ledger_pl").find((r) => r.id === WOW.id);
     U.lineChart(el, [{ label: "Lowest price", color: U.pal[0], pts: pts(S, "m") }, { label: "Median price", color: U.pal[1], pts: pts(S, "d") }],
-      lp && lp.avg != null ? [{ label: "Your avg buy price", v: lp.avg }] : [], { yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
+      lp && lp.avg != null ? [{ label: "Your avg buy price", v: lp.avg, color: "#e6c35c", tag: "You paid " + U.coinText(lp.avg) }] : [], { yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
   });
   dash.draw("chart_supply", (el) => {
     if (!ready(el, ["hist", "snaps"])) return;
@@ -1409,7 +1428,7 @@
     const byDay = new Map(); let any = false;
     for (const r of rowsOf("ledger_all")) {
       if (r.how === "collected") continue;
-      const v = r.qty * Number(r.unit || 0) * (r.how === "sold" ? 1 : -1);
+      const v = r.qty * Number(r.unit || 0) * (r.how === "sold" || r.how === "vendored" ? 1 : -1);
       byDay.set(r.date, (byDay.get(r.date) || 0) + v); any = true;
     }
     if (!any) return [];
@@ -1478,6 +1497,17 @@
     if (!ready(el, ["gold_saved", "goal_saved"])) return;
     const g = goldRows(), t = goalRow();
     setBig(el, !t ? "No goal set" : !g.length ? "Not read yet" : U.pct(g[g.length - 1].amount / t.target));
+  });
+  // how much gold a day it takes to reach the goal by its date
+  dash.draw("g_pace", (el) => {
+    if (!ready(el, ["gold_saved", "goal_saved"])) return;
+    const g = goldRows(), t = goalRow();
+    if (!t || !g.length || !t.by) { el.textContent = "—"; return; }
+    const left = t.target - g[g.length - 1].amount, days = Math.ceil((new Date(t.by + "T00:00:00") - Date.now()) / 864e5);
+    if (left <= 0) { el.textContent = "reached"; el.dataset.tone = "up"; return; }
+    if (days <= 0) { el.textContent = "date passed"; el.dataset.tone = "down"; return; }
+    el.replaceChildren(U.coin(Math.ceil(left / days), { trim: true }), "/day · " + days + " days left");
+    el.parentElement.title = "To reach " + U.coinText(t.target) + " by " + t.by + ": " + U.coinText(left) + " more over " + days + " days";
   });
   dash.draw("gold_rows", (tb) => {
     if (!ready(tb, ["gold_saved"])) return;

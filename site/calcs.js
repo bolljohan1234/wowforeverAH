@@ -67,13 +67,66 @@
     },
   });
 
+  const OUT = (e) => e.how === "sold" || e.how === "vendored";   // units that left you for money
+
+  // What happened to items besides buying and selling on the AH (addon v0.5.0): vendored, used in crafting, used up, traded.
+  dash.calc("item_flows", {
+    title: "Where items went",
+    description: "Units per item that left your characters other than by an AH sale: vendored (minus buybacks), used in crafting, used up, traded, put in the guild bank. From the addon's events (v0.5.0 on).",
+    inputs: ["gamedb"],
+    fn: (g) => {
+      const db = g[0]; if (!db || !db.events) return [];
+      const m = new Map();
+      for (const e of Object.values(db.events)) {
+        const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
+        if (!k || e.id == null) continue;
+        const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, used: 0, traded: 0, guildbank: 0 };
+        r[k] += (e.kind === "buyback" ? -1 : 1) * (Number(e.qty) || 0);
+        m.set(id, r);
+      }
+      return [...m.values()];
+    },
+  });
+
+  // Your own AH listings: what you posted, what sold and what came back, per item (posts, sales, expired and cancelled events).
+  dash.calc("my_listings", {
+    title: "My listings",
+    description: "Per item: units posted and the average price, units sold and the average price they sold at (before the 5% cut), units that expired or were cancelled and the price they were listed at.",
+    inputs: ["gamedb", "names", "cats"],
+    fn: (g, names, cats) => {
+      const db = g[0]; if (!db || !db.events) return [];
+      const byName = new Map(names.map((r) => [String(r.name).toLowerCase(), r.id])), nm = new Map(names.map((r) => [r.id, r.name]));
+      // gear does not stack: the addon's quantity for a gear posting is unreliable, so it counts as one item at the whole price
+      const GEAR = new Set(cats.filter((c) => c.cls === "Armor" || c.cls === "Weapon").map((c) => c.id));
+      const ev = Object.values(db.events).map((e) => Object.assign({}, e, { t: Number(e.t) || 0, qty: Number(e.qty) || 0, id: e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase()) }))
+        .filter((e) => e.id != null && ["post", "sell", "expired", "cancelled"].includes(e.kind)).sort((a, b) => a.t - b.t);
+      const m = new Map(), last = new Map();
+      const row = (id) => m.get(id) || { id: id, item: nm.get(id) || "Item " + id, posted: 0, postedV: 0, sold: 0, soldV: 0, back: 0, backV: 0, last: 0 };
+      for (const e of ev) {
+        const r = row(e.id), k = e.char + "|" + e.id;
+        if (e.kind === "post" && e.unit > 0) {
+          const q = GEAR.has(e.id) ? 1 : e.qty, u = GEAR.has(e.id) ? Number(e.total) || Number(e.unit) : Number(e.unit);
+          r.posted += q; r.postedV += q * u; last.set(k, u);
+        } else if (e.kind === "sell" && Number(e.total) > 0) { r.sold += e.qty || 1; r.soldV += Number(e.total); } else if (e.kind === "expired" || e.kind === "cancelled") { const pu = last.get(k); r.back += e.qty || 1; if (pu) r.backV += (e.qty || 1) * pu; else r.backN = (r.backN || 0) + (e.qty || 1); }
+        r.last = Math.max(r.last, e.t);
+        m.set(e.id, r);
+      }
+      return [...m.values()].filter((r) => r.posted || r.sold).map((r) => ({
+        id: r.id, item: r.item, posted: r.posted, avg_post: r.posted ? Math.round(r.postedV / r.posted) : null,
+        sold: r.sold, avg_sold: r.sold ? Math.round(r.soldV / r.sold) : null,
+        back: r.back, avg_back: r.back - (r.backN || 0) > 0 ? Math.round(r.backV / (r.back - (r.backN || 0))) : null,
+        rate: r.sold + r.back ? r.sold / (r.sold + r.back) : null, last: r.last * 1000,
+      })).sort((a, b) => b.last - a.last);
+    },
+  });
+
   dash.calc("ledger_all", {
     title: "All purchases",
     description: "Every purchase, collection and sale in your private log, oldest first.",
     inputs: ["ledger_saved"],
     fn: (fromPage) => {
       const out = [];
-      fromPage.forEach((r) => out.push({ key: "p" + r.id, how: r.how === "collected" || r.how === "sold" ? r.how : "bought", item: r.item, id: Number(r.item_id), unit: Number(r.unit) || 0, qty: Number(r.qty), date: r.date, doc: r.id, src: r.src || "" }));
+      fromPage.forEach((r) => out.push({ key: "p" + r.id, how: ["collected", "sold", "vendored", "buyback"].includes(r.how) ? r.how : "bought", item: r.item, id: Number(r.item_id), unit: Number(r.unit) || 0, qty: Number(r.qty), date: r.date, doc: r.id, src: r.src || "" }));
       return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     },
   });
@@ -89,7 +142,8 @@
       const groups = new Map();
       for (const l of ledger) {
         const g = groups.get(l.id) || { item: l.item, id: l.id, bq: 0, cq: 0, sq: 0, cost: 0, revenue: 0 };
-        if (l.how === "sold") { g.sq += l.qty; g.revenue += l.qty * l.unit; }
+        if (l.how === "sold" || l.how === "vendored") { g.sq += l.qty; g.revenue += l.qty * l.unit; }
+        else if (l.how === "buyback") { g.sq -= l.qty; g.revenue -= l.qty * l.unit; }
         else if (l.how === "collected") g.cq += l.qty;
         else { g.bq += l.qty; g.cost += l.qty * l.unit; }
         groups.set(l.id, g);
@@ -167,7 +221,7 @@
         if (!(p.qty > 0)) continue;
         if (!items.has(p.id)) items.set(p.id, { id: p.id, item: p.item, ev: [], extra: 0 });
         const it = items.get(p.id);
-        let fin = 0; for (const e of it.ev) fin += e.how === "sold" ? -e.qty : e.qty;
+        let fin = 0; for (const e of it.ev) fin += OUT(e) ? -e.qty : e.qty;
         it.extra = Math.max(0, p.qty - Math.max(0, fin));   // units that are in the game but not in the log
       }
       const days = snaps.map((s) => day(s.t));
@@ -177,7 +231,7 @@
         if (!h) continue;
         for (let k = 0; k < snaps.length; k++) {
           let q = 0;
-          for (const e of it.ev) if (e.date <= days[k]) q += e.how === "sold" ? -e.qty : e.qty;
+          for (const e of it.ev) if (e.date <= days[k]) q += OUT(e) ? -e.qty : e.qty;
           q = Math.max(0, q) + it.extra;
           if (q <= 0) continue;
           out.push({ t: snaps[k].t, id: it.id, item: it.item, qty: q, value: h.m[k] == null ? null : h.m[k] * q });

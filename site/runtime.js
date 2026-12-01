@@ -141,6 +141,16 @@
         out.push({ id: "legacy-" + k, item: r.item || nm.get(id) || "Item " + id, item_id: id, unit: Number(r.unit) || 0, qty: Number(r.qty) || 0, date: r.date, how: r.how || "bought", src: "legacy" });
       }
       for (const [, e] of E(db.events)) {
+        // vendor sales (addon v0.5.0) count as money received, no auction cut; buybacks take it back
+        if (e.kind === "vendor" || e.kind === "buyback") {
+          const vid = Number(e.id), vq = Number(e.qty) || 0, vu = Number(e.unit) || (Number(e.total) > 0 && vq ? Number(e.total) / vq : 0);
+          if (!(vq > 0) || !(vu > 0) || !vid) continue;
+          const vkey = "addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + vid + "|" + vq;
+          if (seen.has(vkey)) continue;
+          seen.add(vkey);
+          out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: Math.round(vu), qty: vq, date: day(Number(e.t) || Date.now() / 1000), how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
+          continue;
+        }
         if (e.kind !== "buy" && e.kind !== "sell") continue;
         const qty = Number(e.qty) || 0, total = Number(e.total) || 0;
         const id = e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase());
