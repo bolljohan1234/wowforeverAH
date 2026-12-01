@@ -10,7 +10,7 @@ Each run:
   * finds the forum categories for WoW: Forever and the Blizzard staff groups (from /site.json)
   * saves forum activity for those categories: one row per topic that changed since the last run
     (posts, views, likes), so community attention can be counted over time
-  * finds Blizzard staff ("blue") posts about WoW: Forever: hotfix lists, patch and development notes,
+  * finds Blizzard staff ("blue") posts (staff accounts and the blizzard-tracker group) about WoW: Forever: hotfix lists, patch and development notes,
     announcements; saves their text, and every later edit as a new version (hotfix lists are edited
     in place as new fixes go out, so an edit is an event)
   * appends one row per new post or edit to signals/events.csv, with the lines that were added
@@ -51,7 +51,8 @@ SINCE = os.environ.get("SIGNALS_SINCE", "2026-10-28")
 SEARCHES = ["Forever Hotfixes", "Forever Patch Notes", "Forever Development Notes", "Forever Known Issues"]
 MAX_PAGES = int(os.environ.get("SIGNALS_MAX_PAGES", "40"))       # topic-list pages per category per run
 MAX_TOPIC_POSTS = 600                                             # posts read from one topic
-RECHECK_DAYS = 21                                                 # blue posts re-read for edits this long after their last change
+RECHECK_DAYS = 7                                                  # hotfix / known-issues posts re-read for edits this long after their last change
+RECHECK_RE = re.compile(r"hotfix|known issues|patch notes|development notes", re.I)
 BUDGET_SECONDS = int(os.environ.get("SIGNALS_BUDGET", "900"))
 PAUSE = 0.4
 UA = "wowforeverAH-signals/1.0 (+https://github.com/bolljohan1234/wowforeverAH)"
@@ -214,6 +215,8 @@ def discover(base):
 
 
 def is_blue_post(p, blue_names):
+    if (p.get("username") or "").lower() == "system":  # the forum's automatic notices
+        return False
     if p.get("staff") or p.get("admin"):
         return True
     for k in ("primary_group_name", "flair_name", "flair_group_name", "user_title"):
@@ -325,10 +328,6 @@ def read_topic_blue_posts(base, tid, blue_names, state_topic):
         more = get(f"{base}/t/{tid}/posts.json?{q}")
         posts += (more.get("post_stream") or {}).get("posts") or []
     blue = [p for p in posts if is_blue_post(p, blue_names)]
-    if not blue and posts and re.search(r"hotfix|patch notes|development notes", title, re.I):
-        f0 = posts[0]
-        print("   first post:", {k: f0.get(k) for k in ("username", "user_title", "primary_group_name", "flair_name",
-                                                       "flair_group_id", "staff", "moderator", "trust_level")})
     state_topic["read"] = sorted(set(stream[:MAX_TOPIC_POSTS]))[-2000:]
     return title, cat, blue
 
@@ -376,6 +375,8 @@ def recheck_known(base, forum, events, state):
     for path in sorted((OUT / "official").glob(f"{forum}-*.json")):
         rec = load_json(path, None)
         if not rec or not rec.get("versions"):
+            continue
+        if not RECHECK_RE.search(rec.get("topic_title") or ""):
             continue
         last_change = iso(rec["versions"][-1]["seen_utc"])
         if last_change and last_change < limit:
@@ -438,8 +439,6 @@ def main():
                         continue
                     if cat not in forever and not FOREVER_RE.search(title):
                         continue
-                    if not posts and re.search(r"hotfix|patch notes|development notes", title, re.I):
-                        print(f"  no blue post found in {tid} '{title[:50]}' (cat {cat})")
                     for p in posts:
                         save_blue_post(base, forum, p, title, cat, events)
                         info["blue_posts"] += 1
