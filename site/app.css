@@ -287,3 +287,19 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 @media (max-width: 600px) { .wow { padding: 16px 14px 40px; } .wow h1 { font-size: 21px; } .wow .scroll { max-height: 440px; } }
 @media (max-width: 520px) { .wow .panel .piewrap { flex-wrap: wrap; } }
 @media (max-width: 480px) { .wow .f-item input { min-width: 0; width: 100%; } }
+
+/* Explorer pickers side by side */
+.wow .picker.row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+.wow .picker.row .srch { flex: 1 1 280px; max-width: 420px; }
+.wow .picker select { width: 100%; }
+/* Purchase log: purchases red, sales green, as a soft tint with a coloured edge */
+.wow tr.lg-buy > td { background: rgba(240, 122, 118, .06); }
+.wow tr.lg-sell > td { background: rgba(95, 207, 147, .07); }
+.wow tr.lg-buy > td:first-child { box-shadow: inset 3px 0 0 rgba(240, 122, 118, .75); }
+.wow tr.lg-sell > td:first-child { box-shadow: inset 3px 0 0 rgba(95, 207, 147, .8); }
+.wow tr.lg-buy .kind, .wow tr.lg-sell .kind { font-weight: 600; font-size: var(--fs-small); padding: 1px 8px; border-radius: 999px; }
+.wow tr.lg-buy .kind { color: var(--color-bad); background: rgba(240, 122, 118, .12); }
+.wow tr.lg-sell .kind { color: var(--color-ok); background: rgba(95, 207, 147, .13); }
+.wow tr.lg-buy > td, .wow tr.lg-sell > td { transition: background-color .15s ease; }
+.wow tr.lg-buy:hover > td { background: rgba(240, 122, 118, .12); }
+.wow tr.lg-sell:hover > td { background: rgba(95, 207, 147, .13); }

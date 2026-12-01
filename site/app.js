@@ -133,7 +133,7 @@
   document.querySelectorAll("table[data-tv] tbody[data-draw]").forEach((tb) => { GROBS.observe(tb, { childList: true }); grpClick(tb, tb.closest("table").dataset.tv || tb.dataset.draw); });
 
   // ---------- category filter bar ----------
-  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
+  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
   function catChanged() { CAT_REDRAW.forEach((n) => dash.draw(n)); TVKEYS.forEach((k) => redrawTable(k)); }
   dash.draw("catsel", (el) => {
     // the variants list is read here, inside a drawing, so it loads once with the page; when it arrives the tables add their variant buttons
@@ -418,7 +418,7 @@
   document.querySelectorAll("[data-pfscope]").forEach((b) => b.addEventListener("click", () => {
     WOW.pfScope = b.dataset.pfscope;
     document.querySelectorAll("[data-pfscope]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips"].forEach((n) => dash.draw(n));
+    ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick"].forEach((n) => dash.draw(n));
   }));
   const share = (v, tot) => (tot > 0 ? U.pct(v / tot) : "—");
   dash.draw("pos_title", (el) => { el.textContent = WOW.tile === "after" ? "Profit" : "Net Worth"; });
@@ -703,7 +703,13 @@
   dash.draw("log_rows", (tb) => {
     if (!ready(tb, ["ledger_all"])) return;
     const rows = tv("log", rowsOf("ledger_all").slice().reverse(), [(r) => r.date, (r) => r.item, (r) => r.how, (r) => r.qty, (r) => r.unit, null], (r) => r.item);
-    tb.replaceChildren(...rows.map((r) => tr(r.key, [r.date, nameCell(r.item, r.id), ({ collected: "Collected", sold: "Sold" })[r.how] || "Bought", String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id)));
+    tb.replaceChildren(...rows.map((r) => {
+      const kind = r.how === "sold" ? "sell" : r.how === "collected" ? "coll" : "buy";
+      const t = el$("span", "kind", ({ collected: "Collected", sold: "Sold" })[r.how] || "Bought");
+      const row = tr(r.key, [r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id);
+      row.classList.add("lg-" + kind);
+      return row;
+    }));
   });
   dash.draw("itemlist", (dl) => {
     if (!ready(dl, ["names"])) return;
@@ -766,6 +772,7 @@
   }
   function select(id, jump) {
     WOW.id = id; redrawItem(); markSelected(id);
+    const hp = document.getElementById("holdpick"); if (hp) hp.value = [...hp.options].some((o) => o.value === String(id)) ? String(id) : "";
     if (jump) { openTab("explorer"); const t = document.querySelector("#h-explorer"); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start" }); }
   }
   const root = document.querySelector(".wow");
@@ -783,6 +790,18 @@
   const pick = document.querySelector("#pick");
   function pickNow() { if (!pick) return; const it = resolveItem(pick.value); if (it) { select(it.id, false); pick.blur(); } }
   if (pick) { pick.addEventListener("change", pickNow); pick.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pickNow(); } }); }
+  // Explorer: one dropdown with what you hold now (most valuable first) instead of a chip per item
+  dash.draw("hold_pick", (sel) => {
+    if (!ready(sel, ["ledger_pl"])) return;
+    const rows = rowsS("ledger_pl").filter((r) => r.qty > 0).sort((a, b) => (b.value || 0) - (a.value || 0) || a.item.localeCompare(b.item));
+    const first = el$("option", "", rows.length ? "Pick one of your " + rows.length + " items" : "Nothing held yet"); first.value = "";
+    sel.replaceChildren(first, ...rows.map((r) => {
+      const o = el$("option", "", r.item + "  ×" + U.num(r.qty) + (r.value ? "  ·  " + U.coinText(r.value) : ""));
+      o.value = r.id; if (catMap().size) o.title = catText(r.id); return o;
+    }));
+    sel.value = rows.some((r) => r.id === WOW.id) ? String(WOW.id) : "";
+    sel.onchange = () => { if (sel.value) select(+sel.value, false); };
+  });
   dash.draw("pos_chips", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
     const rows = rowsS("ledger_pl");
