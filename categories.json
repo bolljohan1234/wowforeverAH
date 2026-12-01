@@ -15083,6 +15083,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1473": [
+"Weapon",
+"Staff",
+19,
+14,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "14730": [
 "Armor",
 "Mail",
@@ -28319,6 +28328,15 @@ null,
 28,
 23,
 "Two-Hand",
+"Binds when equipped",
+0
+],
+"2017": [
+"Armor",
+"Leather",
+28,
+23,
+"Wrist",
 "Binds when equipped",
 0
 ],
