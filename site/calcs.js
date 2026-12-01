@@ -92,22 +92,19 @@
   dash.calc("my_listings", {
     title: "My listings",
     description: "Per item: units posted and the average price, units sold and the average price they sold at (before the 5% cut), units that expired or were cancelled and the price they were listed at.",
-    inputs: ["gamedb", "names", "cats"],
-    fn: (g, names, cats) => {
+    inputs: ["gamedb", "names"],
+    fn: (g, names) => {
       const db = g[0]; if (!db || !db.events) return [];
       const byName = new Map(names.map((r) => [String(r.name).toLowerCase(), r.id])), nm = new Map(names.map((r) => [r.id, r.name]));
-      // gear does not stack: the addon's quantity for a gear posting is unreliable, so it counts as one item at the whole price
-      const GEAR = new Set(cats.filter((c) => c.cls === "Armor" || c.cls === "Weapon").map((c) => c.id));
       const ev = Object.values(db.events).map((e) => Object.assign({}, e, { t: Number(e.t) || 0, qty: Number(e.qty) || 0, id: e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase()) }))
         .filter((e) => e.id != null && ["post", "sell", "expired", "cancelled"].includes(e.kind)).sort((a, b) => a.t - b.t);
       const m = new Map(), last = new Map();
       const row = (id) => m.get(id) || { id: id, item: nm.get(id) || "Item " + id, posted: 0, postedV: 0, sold: 0, soldV: 0, back: 0, backV: 0, last: 0 };
       for (const e of ev) {
         const r = row(e.id), k = e.char + "|" + e.id;
-        if (e.kind === "post" && e.unit > 0) {
-          const q = GEAR.has(e.id) ? 1 : e.qty, u = GEAR.has(e.id) ? Number(e.total) || Number(e.unit) : Number(e.unit);
-          r.posted += q; r.postedV += q * u; last.set(k, u);
-        } else if (e.kind === "sell" && Number(e.total) > 0) { r.sold += e.qty || 1; r.soldV += Number(e.total); } else if (e.kind === "expired" || e.kind === "cancelled") { const pu = last.get(k); r.back += e.qty || 1; if (pu) r.backV += (e.qty || 1) * pu; else r.backN = (r.backN || 0) + (e.qty || 1); }
+        // addon v0.5.2 saves postings as quantity × price per item, so they are used as saved
+        if (e.kind === "post" && e.unit > 0) { r.posted += e.qty; r.postedV += e.qty * Number(e.unit); last.set(k, Number(e.unit)); }
+        else if (e.kind === "sell" && Number(e.total) > 0) { r.sold += e.qty || 1; r.soldV += Number(e.total); } else if (e.kind === "expired" || e.kind === "cancelled") { const pu = last.get(k); r.back += e.qty || 1; if (pu) r.backV += (e.qty || 1) * pu; else r.backN = (r.backN || 0) + (e.qty || 1); }
         r.last = Math.max(r.last, e.t);
         m.set(e.id, r);
       }
