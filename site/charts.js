@@ -121,7 +121,8 @@
       .call((g) => g.select(".domain").remove())
       .call((g) => g.selectAll(".tick line").style("stroke", "var(--cds-chart-grid)"));
     (ref || []).forEach((r) => {
-      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(r.v)).attr("y2", y(r.v)).style("stroke", r.color || "var(--cds-chart-reference)").style("stroke-opacity", r.color ? 0.85 : 1).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 4");
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(r.v)).attr("y2", y(r.v)).style("stroke", r.color || "var(--cds-chart-reference)").style("stroke-opacity", r.color ? 0.9 : 1).attr("stroke-width", r.color ? 2 : 1.5).attr("stroke-dasharray", "6 4");
+      if (r.tag) svg.append("text").attr("x", W - m.r - 4).attr("y", y(r.v) - 6).attr("text-anchor", "end").style("fill", r.color || "var(--cds-chart-reference)").style("font-size", "11.5px").style("font-weight", 600).text(r.tag);
     });
     series.forEach((s) => {
       if (s.pts.length > 1) svg.append("path").datum(s.pts).attr("fill", "none").attr("stroke-width", 2).style("stroke", s.color).attr("d", d3.line().x((p) => x(p.t)).y((p) => y(p.v)));
