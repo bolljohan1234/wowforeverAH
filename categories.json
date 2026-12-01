@@ -43091,6 +43091,15 @@ null,
 "Binds when equipped",
 0
 ],
+"3229": [
+"Armor",
+"Cloth",
+23,
+18,
+"Waist",
+"Binds when equipped",
+0
+],
 "3233": [
 "Container",
 "Bag",
@@ -48839,6 +48848,15 @@ null,
 31,
 26,
 "Waist",
+"Binds when equipped",
+0
+],
+"4465": [
+"Armor",
+"Mail",
+32,
+27,
+"Hands",
 "Binds when equipped",
 0
 ],
