@@ -28565,6 +28565,15 @@ null,
 null,
 0
 ],
+"2046": [
+"Weapon",
+"Sword",
+24,
+19,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "20498": [
 "Trade Goods",
 "Leather",
@@ -33587,6 +33596,15 @@ null,
 null,
 0
 ],
+"2520": [
+"Weapon",
+"Sword",
+36,
+31,
+"Main Hand",
+null,
+0
+],
 "252022": [
 "Consumable",
 "Food & Drink",
@@ -34017,6 +34035,15 @@ null,
 54,
 "Chest",
 "Binds when equipped",
+0
+],
+"2526": [
+"Weapon",
+"Dagger",
+34,
+29,
+"One-Hand",
+null,
 0
 ],
 "252600": [
