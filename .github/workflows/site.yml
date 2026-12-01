@@ -5,11 +5,11 @@ name: Build and publish the AH Tracker site
 # Only public auction house data is published; your own holdings and trades are read in your browser from your PC.
 on:
   workflow_run:
-    workflows: ["Collect auction prices"]
+    workflows: ["Collect auction prices", "Collect news signals"]
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", "tools/build_dashboard_data.py", ".github/workflows/site.yml"]
+    paths: ["site/**", "tools/build_dashboard_data.py", "tools/news_impact.py", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,9 @@ jobs:
         run: |
           last=$(tail -n 1 runs.csv | cut -d, -f2)
           echo "Last collector result: $last"
-          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$last" != "new_snapshot" ]; then
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.name }}" = "Collect news signals" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_run" ] && [ "$last" != "new_snapshot" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -49,6 +51,7 @@ jobs:
         run: |
           mkdir -p site/data
           python tools/build_dashboard_data.py . site/data
+          python tools/news_impact.py . site/data || echo '{"rows":[]}' > site/data/news_impact.json
           ls -la site/data
 
       - uses: actions/configure-pages@v5

@@ -172,6 +172,13 @@
     </details>
 
     <details class="fold more"><summary>More</summary>
+    <details class="fold" id="h-news" open><summary>Blizzard changes and their price effect</summary>
+    <p class="note" data-draw="news_note"></p>
+    <div class="tbar"><input class="tfilter" data-tv="news" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_news"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="news" data-source="news_impact" data-row-key="key">
+      <thead><tr><th data-field="name">Item</th><th data-field="kind" title="What Blizzard changed. Hover a change for Blizzard's own words">Change</th><th data-field="dir" title="Which way the change should push the price: more supply or a weaker item down, less supply or a stronger item up">Expected</th><th data-field="t" title="When Blizzard posted the change">When</th><th data-field="before" title="The lowest price in the last snapshot before the change">Before</th><th data-field="now" title="The cheapest listing per unit right now">Lowest now</th><th data-field="chg" title="Lowest price now against before the change">vs before</th><th data-field="vs_mkt" title="vs before, minus how the whole market moved over the same time">vs market</th><th data-field="qty_chg" title="Units for sale now against before the change">Supply</th><th data-field="verdict" title="Whether the price moved the expected way against the market (7 days, 3 days or 24 h after the change, or now when younger); moves under 5% count as no clear effect">Result</th></tr></thead>
+      <tbody data-draw="news_rows"></tbody></table></div>
+    </details>
     <details class="fold" id="h-supply" open><summary>Supply tracking</summary>
     <p class="note" data-draw="supply_note"></p>
     <div class="chartbox" data-source="supply_view" data-draw="ch_supply"></div>
