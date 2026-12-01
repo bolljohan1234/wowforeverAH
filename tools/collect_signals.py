@@ -446,6 +446,8 @@ def main():
                 for e in events:
                     f.write(json.dumps(e, ensure_ascii=False) + "\n")
         info["new_events"] = len(events)
+        for e in events[-60:]:  # short summary in the run log
+            print(f"  {e['event_utc'][:16]} {e['forum']} {e['kind']:4} {e['added_lines']:4} lines  {e['author']}: {e['topic_title'][:70]}")
         info["result"] = "ok" if info["forums_ok"] == len(FORUMS) else ("partial" if info["forums_ok"] else "failed")
     finally:
         state["last_run"] = NOW_S
