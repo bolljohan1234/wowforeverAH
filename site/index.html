@@ -84,9 +84,9 @@
   <!-- ============ EXPLORER ============ -->
   <section id="explorer" class="tabpanel" data-panel="explorer" aria-labelledby="h-explorer" hidden>
     <h2 id="h-explorer">Price explorer</h2>
-    <div class="picker">
-      <label class="srch"><span class="lbl">Pick any item</span><input id="pick" list="itemlist" placeholder="Start typing an item name" autocomplete="off"></label>
-      <div><span class="lbl">My positions</span><div class="chips" data-draw="pos_chips"></div></div>
+    <div class="picker row">
+      <label class="srch"><span class="lbl">My holdings</span><select id="holdpick" data-draw="hold_pick" data-source="ledger_pl" aria-label="Pick one of your items"></select></label>
+      <label class="srch"><span class="lbl">Any other item</span><input id="pick" list="itemlist" placeholder="Search by name" autocomplete="off"></label>
     </div>
     <div class="istats" data-draw="istats"></div>
     <details class="fold" id="h-ex-price" open><summary>Price</summary>
