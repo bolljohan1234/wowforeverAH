@@ -2,7 +2,10 @@ name: Collect auction prices
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour (UTC).
+    # Three times an hour (UTC). Blizzard publishes about once an hour (around :21), but GitHub often
+    # drops scheduled runs: with one run an hour, 44 snapshots were lost between 2026-11-25 and 2026-12-01.
+    # Extra runs that find nothing new only append a no_change line to runs.csv.
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:          # lets you run it by hand
 
 permissions:
@@ -37,6 +40,10 @@ jobs:
           BNET_CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
         run: python collect.py
 
+      - name: List gaps in the price history
+        if: always()
+        run: python tools/gaps.py || true
+
       - name: Save auction state
         if: always() && hashFiles('state/auctions.json.gz') != ''
         uses: actions/cache/save@v4
@@ -49,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data items.json vendor.json quality.json professions.json icons.json skills.json ladder.json.gz runs.csv house_choice.json item_failures.json sales ladderhist categories.json variants.csv.gz varhist; do [ -e "$f" ] && git add "$f"; done; true
+          for f in data items.json vendor.json quality.json professions.json icons.json skills.json ladder.json.gz runs.csv house_choice.json item_failures.json sales ladderhist categories.json variants.csv.gz varhist gaps.csv; do [ -e "$f" ] && git add "$f"; done; true
           if git diff --cached --quiet; then
             echo "Nothing to commit"
           else

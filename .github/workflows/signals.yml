@@ -1,0 +1,56 @@
+name: Collect news signals
+
+# Iteration 5, step 5.1: saves Blizzard's own WoW: Forever posts (hotfixes, patch and development notes)
+# and forum activity from the public EU and US forums into signals/. No account or key needed.
+# On a pull request it only does a test run and keeps the result as a downloadable artifact.
+on:
+  schedule:
+    - cron: "13 */2 * * *"   # every two hours (UTC)
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/collect_signals.py", ".github/workflows/signals.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signals-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect signals
+        run: python tools/collect_signals.py
+
+      - name: Keep the test result
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: signals-test
+          path: signals/
+
+      - name: Save results to repo
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signals
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Signals $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 10
+          done
+          exit 1
