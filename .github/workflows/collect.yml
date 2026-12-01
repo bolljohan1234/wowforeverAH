@@ -71,3 +71,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run keepalive.yml --repo "${{ github.repository }}" --ref main || echo "Could not start keepalive"
+
+      - name: Publish the site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The site build compares snapshots itself and skips when there is nothing new.
+        run: gh workflow run site.yml --repo "${{ github.repository }}" --ref main -f from=collector || echo "Could not start the site build"

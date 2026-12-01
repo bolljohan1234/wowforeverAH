@@ -1,6 +1,8 @@
 name: Build and publish the AH Tracker site
 
-# Runs after every collector run that saved new prices, whenever the page code changes, or by hand.
+# Runs after every collector run (started by it directly, since runs started by the built-in token don't trigger
+# workflow_run), after news runs, whenever the page code changes, or by hand; skips when the live site already
+# has the newest snapshot.
 # It rebuilds site/data/*.json from the collected snapshots and publishes site/ to GitHub Pages.
 # Only public auction house data is published; your own holdings and trades are read in your browser from your PC.
 on:
@@ -11,6 +13,10 @@ on:
     branches: [main]
     paths: ["site/**", "tools/build_dashboard_data.py", "tools/news_impact.py", ".github/workflows/site.yml"]
   workflow_dispatch:
+    inputs:
+      from:
+        description: "collector = only publish when there is a newer snapshot"
+        default: "hand"
 
 permissions:
   contents: read
@@ -28,17 +34,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Was there new price data?
+      - name: Is there anything new to publish?
         id: check
+        # Compares the newest saved snapshot with the one the live site shows, so it never depends on which
+        # run started this build (runs started by the collector's own token don't trigger workflow_run).
         run: |
-          last=$(tail -n 1 runs.csv | cut -d, -f2)
-          echo "Last collector result: $last"
-          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.name }}" = "Collect news signals" ]; then
+          newest=$(ls data/*/*/*/*.csv.gz | sort | tail -n 1 | sed -E 's#data/([0-9]{4})/([0-9]{2})/([0-9]{2})/([0-9]{2})([0-9]{2}).csv.gz#\1-\2-\3T\4:\5:00Z#')
+          newest_ms=$(( $(date -u -d "$newest" +%s) * 1000 ))
+          live_ms=$(curl -sf "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/snaps.json?v=$(date +%s)" \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); r=d if isinstance(d,list) else d.get("rows",[]); print(r[-1]["t"] if r else 0)' 2>/dev/null || echo 0)
+          echo "Newest snapshot: $newest ($newest_ms), live site: $live_ms"
+          compare=false
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.name }}" = "Collect auction prices" ]; then compare=true; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.from }}" = "collector" ]; then compare=true; fi
+          if [ "$compare" = "false" ] || [ "$newest_ms" -gt "$live_ms" ]; then
             echo "skip=false" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "workflow_run" ] && [ "$last" != "new_snapshot" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
           else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new; skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-python@v5
