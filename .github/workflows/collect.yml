@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start "Keep the collector running" at the end of each run
 
 concurrency:
   group: collect
@@ -64,3 +65,9 @@ jobs:
             git pull --rebase --autostash || true
             git push
           fi
+
+      - name: Start the next hourly run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run keepalive.yml --repo "${{ github.repository }}" --ref main || echo "Could not start keepalive"
