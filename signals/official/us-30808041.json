@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30808041,
+ "topic_id": 2406595,
+ "post_number": 1,
+ "topic_title": "Dungeon Enemy XP Increased - November 8",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-08T19:47:33Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/dungeon-enemy-xp-increased-november-8/2406595/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-08T19:48:02Z",
+   "sha1": "be409e01a730f79152a0afce0cb655870e1165b7",
+   "text": "At about 11:05 PST today, we deployed a hotfix that increased kill experience in dungeons by 50%, so it feels better to go back in for more runs.\nHappy dungeon crawling, and good luck with those Deviate Hides!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

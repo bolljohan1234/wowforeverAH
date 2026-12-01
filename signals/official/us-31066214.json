@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 31066214,
+ "topic_id": 2429074,
+ "post_number": 567,
+ "topic_title": "Alterac Valley Adjustments - November 25",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-25T23:04:33Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/alterac-valley-adjustments-november-25/2429074/567",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-25T23:04:33Z",
+   "sha1": "78a64b9b2ff7f83cfe57eedca7cddebfa2e891ee",
+   "text": "With additional hotfixes that are now live, we have further increased the amount of reputation gained from defeating Lieutenants and holding graveyards and mines at the end of long matches, and we’ve shortened the threshold for a “long match” bonus reputation to 20 minutes (was 60 minutes in Era and prior to today’s adjustments).\nThe overall intent for all of these changes was for games to feel more meaningful while trying to maintain a similar amount of rep gained over a similar play time within the battleground, even with longer match lengths. There will be fluctuations depending on how successful you are at destroying towers and holding capture points at the end of a match however.\nThese changes will be included in today’s hotfixes update along with those listed in the OP."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

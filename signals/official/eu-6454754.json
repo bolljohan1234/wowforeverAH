@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6454754,
+ "topic_id": 631316,
+ "post_number": 8,
+ "topic_title": "WoW Forever Beta Development Notes – Updated 3 November",
+ "category_id": 362,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-10-27T15:37:57Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-3-november/631316/8",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-10-27T16:47:38Z",
+   "sha1": "1b9ee359eb902ef30ddfa8187cb1a8cbe7b1a188",
+   "text": "We’ve updated the previous post in this thread with some additions that were intended to be listed.\nAdditional updates to Racial Abilities and Talents include:\nOrc\n- Blood Fury’s cooldown reduced to 2 minutes (was 3 minutes).\nTroll\n- Berserking duration increased to 15 seconds (was 10 seconds).\nUndead\n- Touch of the Grave internal cooldown reduced to 15 seconds (was 25 seconds).\nWe’d also like to clarify that for Skyborne:\n- Charged persists through death, and is removed upon entering a raid.\n- Attuned persists through death, and is removed upon entering a raid."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

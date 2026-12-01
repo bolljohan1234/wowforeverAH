@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30847342,
+ "topic_id": 2409772,
+ "post_number": 2,
+ "topic_title": "Bugged/missing shaman totems since Monday's server chaos",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-11T01:10:36Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/buggedmissing-shaman-totems-since-mondays-server-chaos/2409772/2",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-11T01:10:36Z",
+   "sha1": "5aef75149bdce976fcb692c70774c19e09d17032",
+   "text": "We have just deployed a fix for this to all regions. Shamans who lost a totem due to the crash should find it restored to their bag.\nShamans who experienced the disappearance, who are currently in-game, will need to make sure you have bag space, and then logout and back in to receive them."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

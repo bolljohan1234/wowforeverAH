@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30650104,
+ "topic_id": 2394467,
+ "post_number": 1,
+ "topic_title": "Overly Restrictive Name Check and Fix Incoming - October 27",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-10-28T01:28:41Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/overly-restrictive-name-check-and-fix-incoming-october-27/2394467/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-10-28T01:28:41Z",
+   "sha1": "3ff86715c212afcb1016470b58b8a1b7003af1f5",
+   "text": "In WoW Forever, we’ve been working on the restricted name list, which is a list the game uses to check for non-profane names that we wish to restrict, such as major Warcraft lore characters or names that are blocked for technical reasons.\nToday we’ve determined that we have a bug in the process that caused the game to be overly restrictive with some names. For example, it has been incorrectly restricting names containing “c-o-n”.\nWith the next realm restarts in each region, we’re going to implement the fix. Afterward, if you previously received a message that said “That name is restricted” for a name that you think should have been allowed, please feel free to try again.\nThank you!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

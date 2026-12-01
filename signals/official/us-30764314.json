@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30764314,
+ "topic_id": 2401777,
+ "post_number": 15,
+ "topic_title": "Zeppelins broken?",
+ "category_id": 347,
+ "author": "Aggrend",
+ "author_title": "WoW Game Developer",
+ "created_utc": "2026-11-05T06:39:29Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/zeppelins-broken/2401777/15",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-05T06:39:29Z",
+   "sha1": "634a2439bf1993f6ba47f8d06869fc8307938ec3",
+   "text": "Hi There,\nWe are aware of some issues with transports such as boats and zeppelins becoming lost in the maelstrom for extended periods of time.\nAs a temporary fix, we’ve spawned portals near most transport docks or inside of the zeppelin towers to help you move between continents if your boat gets lost. We have a proper fix going out in the morning, and once we’ve verified that’s in and working, we’ll be removing those portals.\nHope this helps. Thank you!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

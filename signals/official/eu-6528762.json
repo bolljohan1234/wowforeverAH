@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6528762,
+ "topic_id": 645296,
+ "post_number": 2,
+ "topic_title": "Another exploit",
+ "category_id": 360,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-23T16:26:25Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/another-exploit/645296/2",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-23T16:26:25Z",
+   "sha1": "a21863374b5b2cca0a4b4b7c5b8dcf42b96d6e08",
+   "text": "Confirming that the change to lockbox behavior was made yesterday at 18:55 CET as a temporary measure.\nToday, we’re working on a proper fix that restores the ability to peek and partially loot lockboxes, and makes them otherwise work as intended.\nWe don’t yet know how long the fix will take, but we’ll post about it when it’s done."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

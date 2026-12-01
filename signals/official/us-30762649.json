@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30762649,
+ "topic_id": 2401646,
+ "post_number": 1,
+ "topic_title": "Issues Resolved for Invite-a-Friend Players",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-05T02:43:58Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/issues-resolved-for-invite-a-friend-players/2401646/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-05T02:43:58Z",
+   "sha1": "259e0d10c0be0aba08ef70261d140df5e606a85a",
+   "text": "With a hotfix that is now live, we’ve fixed an issue where players who joined WoW Forever by using an Invite-a-Friend Code were unexpectedly restricted from using certain chat channels, leveling past 10, participating in guilds, forming parties, or trading items with other players.\nIf you experienced this, you may wish to log out and back into WoW Forever.\nThank you!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

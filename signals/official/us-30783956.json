@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30783956,
+ "topic_id": 2404092,
+ "post_number": 1,
+ "topic_title": "Class Tuning Incoming - November 10",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-06T21:11:39Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-november-10/2404092/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-06T21:11:39Z",
+   "sha1": "325f5b24b94cae239129935f4c876a83c9162be9",
+   "text": "Now that players around the world are leveling up in WoW: Forever, we’ve identified a few class issues that we feel need some immediate changes. Today, we’re still investigating these issues and working through them with a plan to release hotfixes on Tuesday, November 10 to address:\n- We’ve seen that Hunter pets and Warlock Voidwalkers are not as durable as tanks as we would like them to be. Our intent is for their effectiveness to be relatively the same as in Classic Era. We will adjust their stats as necessary to accomplish this.\n- Affliction Warlock reports indicate that always channeling Wrack is superior to also casting damage-over-time abilities like Siphon Life, Corruption, and Bane of Agony. We will make adjustments to make sure those are always worthwhile to cast combined with Wrack, without affecting Affliction Warlocks’ total damage output.\n- Enhancement Shamans are finding that Intellect and Spellpower are superior stats compared to Strength and Attack Power. We plan to make changes so that Strength is always their strongest stat, and Enhancement Shamans will not prefer gear intended for Mages and Warlocks. Ideally, Enhancement’s best items have Strength or Attack Power, along with some Intellect and/or Spell Power.\nPlease note: Enhancement Shaman players who are leveling up will want to collect Strength and Attack Power gear from now on.\nWe may find new issues over the weekend, and we will keep you updated. Our plan is to make class balance changes on Tuesday, and then on future Tuesdays if necessary. Thank you very much for your feedback!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

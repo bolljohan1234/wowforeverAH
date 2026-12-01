@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30768844,
+ "topic_id": 2402367,
+ "post_number": 2,
+ "topic_title": "Phasing issues with group still persist from beta",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-05T15:51:58Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/phasing-issues-with-group-still-persist-from-beta/2402367/2",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-05T15:51:58Z",
+   "sha1": "aed00bce90469cd4a1c2c4085779cd7e85997539",
+   "text": "Questions!\nAfter you accept the group invite and join your friend’s party, do you see the message in blue (lower-right here)?\nimage1920×1105 577 KB\nCan you click on it?\nDoes clicking on it result in a pop-up that offers you the “Refresh Now” button?\nimage1920×1105 575 KB\nCan you click “Refresh Now”?\nDoes that put you together with your other party member(s)?"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

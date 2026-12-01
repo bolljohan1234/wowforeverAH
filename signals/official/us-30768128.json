@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30768128,
+ "topic_id": 2402319,
+ "post_number": 1,
+ "topic_title": "WoW Forever Bug Report Forum Guidelines",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-05T15:22:45Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-bug-report-forum-guidelines/2402319/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-05T15:22:45Z",
+   "sha1": "6a25fc92e048f7a9028ddd6625ba90850dfbe188",
+   "text": "Welcome!\nPlease read this before posting in this forum. What follows are guidelines for how this forum should and shouldn’t be used.\nWoW Forever Bug Report Forum Guidelines:\nPlease do not post off-topic banter or discussions.\n- The purpose of this forum is to report bugs which our Quality Assurance team may review, reproduce, and work to fix. Unproductive conjecture or discourse distracts our analysts from finding and reproducing bugs.\n- Topics or replies that are not focused on reporting bugs or providing steps or other evidence to reproduce the issue will be removed.\nPlease provide clear steps to reproduce your issue.\n- If possible, please provide links to videos, screenshots, or some other explanatory details. This saves a great deal of time.\nPlease do not ask for a Blizzard/Blue response in your posts.\n- Not getting a Blizzard/Blue reply does not mean that your issue is or is not a bug, and it does not mean that your post has been ignored. We read every single post in this forum. We cannot reply to all (or even most) threads.\nPlease keep these guidelines in mind before making a post in this forum. We intend to strictly remove unproductive posts.\nHow to Report Bugs:\n- Start with a brief summary of the issue you are reporting. Try to keep this to one sentence if possible.\n- Provide detailed, numbered steps listing out the actions required to reproduce the issue you encountered.\n- Provide a conclusion at the end highlighting the expected behavior as well as the incorrect or bugged behavior.\n- It’s also always a good idea to include the full name of your character and the ruleset you were playing on when you encountered the issue.\nOur goal is to make this forum a valuable resource for players to use to report bugs and help us squash as many bugs as we can. Thank you very much for your reports!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

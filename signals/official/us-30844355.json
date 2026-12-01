@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30844355,
+ "topic_id": 2405161,
+ "post_number": 165,
+ "topic_title": "Gold at 60 for quests",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-10T21:56:23Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/gold-at-60-for-quests/2405161/165",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-10T21:56:23Z",
+   "sha1": "968ae139ea8ae8a716d15cd204a18d18324cc518",
+   "text": "When we evaluated the economy going into WoW: Forever, we made a conscious choice to disable the XP-to-Gold conversion for quests completed at maximum level. This change was originally introduced in 2006 in the weeks leading up the original Burning Crusade launch, and it was intended to provide a boost in gold for players who were wrapping up original WoW content in preparation for the first expansion.\nWe left that functionality in place in Classic Era in 2019, but we decided that for WoW: Forever, we would remove the XP to Gold conversion, as it created an incentive for players to hold a full quest log worth of completed quests to hand in after hitting level 60 for maximum gold returns. Under those conditions, the optimal way for players to level to 60 was to simply grind creatures for XP and not hand in quests at all, which is not a design we want to retain in WoW: Forever.\nHowever, in original WoW, only about 25% of quests in the game actually provide raw gold rewards, which led this to be a slightly more negative change than intended to gold income as you get closer to level 60.\nTo address this, we’re preparing a hotfix that will add additional gold rewards to most quests with a quest level of level 48 or higher, including adding gold to quests above level 48 that never previously rewarded gold at all. The idea here is that you should feel good about doing quests at the appropriate level to progress your character, and you should feel adequately rewarded with gold for doing so.\nThe hotfix should be go live in the next 24 hours or so. Thank you for your feedback!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30912982,
+ "topic_id": 2416343,
+ "post_number": 1,
+ "topic_title": "Player-Level Dungeon XP Adjustment - November 14",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-15T01:18:23Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/player-level-dungeon-xp-adjustment-november-14/2416343/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-15T01:18:23Z",
+   "sha1": "a296768910105bd83439e93b84f5a228dd0dacc3",
+   "text": "Yesterday, we updated dungeon play so that experience granted by an enemy in an instance is nullified if a high level player is in the group and enemy is trivial to that player. For some dungeons, the new restriction missed the mark because of the overall level range of the enemies in the dungeon.\nWith hotfixes that are now live, we’ve just deployed a further change to this restriction, making it so that the XP nullification only kicks in when the high-level player is more than 12 levels above the level of the enemies.\nPlease note that this adjustment will not apply in instances that were already underway when it was deployed (a few minutes ago).\nThank you very much!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

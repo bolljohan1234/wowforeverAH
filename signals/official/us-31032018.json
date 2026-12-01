@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 31032018,
+ "topic_id": 2426335,
+ "post_number": 4,
+ "topic_title": "Lockbox exploit and economy hold heuristic",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-23T16:26:12Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/lockbox-exploit-and-economy-hold-heuristic/2426335/4",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-23T16:26:12Z",
+   "sha1": "ae33b668bd12c56321bd5a3a9e475b5bb06153fc",
+   "text": "Confirming that the change to lockbox behavior was made yesterday at 9:55 a.m. PST as a temporary measure.\nToday, we’re working on a proper fix that restores the ability to peek and partially loot lockboxes, and makes them otherwise work as intended.\nWe don’t yet know how long the fix will take, but we’ll post about it when it’s done."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

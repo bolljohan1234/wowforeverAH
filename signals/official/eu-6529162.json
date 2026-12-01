@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6529162,
+ "topic_id": 642667,
+ "post_number": 11,
+ "topic_title": "Epic Mount - Bug Riding Skill",
+ "category_id": 360,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-23T18:56:15Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/epic-mount-bug-riding-skill/642667/11",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-23T18:56:15Z",
+   "sha1": "4a067724a95a2145157ffd60b1d9c576e060ff78",
+   "text": "We’ve found the bug here, and we think it’s affecting both Paladins and Warlocks.\nWe’re working on a fix, but the fix is going to take another day or two.\nThank you very much for your patience. We’ll get it fixed ASAP."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

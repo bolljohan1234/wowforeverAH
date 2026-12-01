@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6490790,
+ "topic_id": 640969,
+ "post_number": 30,
+ "topic_title": "Dungeon xp still not enough",
+ "category_id": 360,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-10T21:35:31Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/dungeon-xp-still-not-enough/640969/30",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-10T21:35:31Z",
+   "sha1": "1790b77a332a908b6bfd67026b58f671c7742f28",
+   "text": "We’ve tracked this very carefully, and the hotfix that we deployed on Sunday, November 8 took dungeon kill XP from 40% of the values in Classic Era to 60% of the values in Classic Era. We have subsequently felt that the adjustment is working well to produce dungeon leveling speeds that fit with the rest of WoW Forever content."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

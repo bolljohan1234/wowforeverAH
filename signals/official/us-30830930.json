@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30830930,
+ "topic_id": 2408781,
+ "post_number": 174,
+ "topic_title": "PvP Faction Balance Updates - November 10",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-10T03:11:34Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/pvp-faction-balance-updates-november-10/2408781/174",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-10T03:11:34Z",
+   "sha1": "9c5d70c1a70c83503f7c1f4bbac4739133dc9691",
+   "text": "It’s worth adding that earlier today, we implemented this change:\n- Lowered the population of players in various zones where there was significant congestion.\n  - Developers’ notes: We’ve made this an even bigger change on the PvP ruleset, following feedback from players that they felt overcrowded in several places. We will continue to monitor how zones feel and make further adjustments as necessary.\nYou’ll see it also posted in our Hotfixes Update shortly."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

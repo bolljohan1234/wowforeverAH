@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30768701,
+ "topic_id": 2402363,
+ "post_number": 1,
+ "topic_title": "Known Issues - WoW Forever - Updated Nov. 5",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-05T15:42:52Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/known-issues-wow-forever-updated-nov-5/2402363/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-05T22:07:42Z",
+   "sha1": "a2b97bb1ed000be56920f7bd19f182d956bd74b5",
+   "text": "In this thread, we will discuss issues that the WoW Forever team have determined to be notable, impactful, and already tracked with plans to fix in the future. This is not a comprehensive list of issues, and it will be updated regularly.\nKnown Issues\nDungeons\n- In Razorfen Kraul, there’s a cauldron near Roogug that players can fall into and get stuck.\nGamepad\n- An error may be generated when attempting to delete more than 1 rare or epic item.\n- Instructions for the push-to-talk keyboard button may be unintentionally displayed when joining a voice channel.\nNPCs\n- PvP Vendors are temporarily unavailable in all locations (Orgrimmar, Stormwind, and Dalaran).\n- Stormwind guards incorrectly direct players to Fyrenz Stagazer for Transmogrification. The correct name of the NPC is Fyrenz Vishonar.\nQuests\n- “Vorsha the Lasher” in Ashenvale has been disabled until a bug causing a crash can be fixed.\nUser Interface\n- Bank pages are displaying in pages, causing the tabs to be listed outside the frame.\nWorld\n- The entrance of Stormwind Keep may not look as intended, including unintended flashing textures."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

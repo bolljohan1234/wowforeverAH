@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6522387,
+ "topic_id": 639885,
+ "post_number": 13,
+ "topic_title": "WoW: Forever Hotfixes - November 25, 2026",
+ "category_id": 360,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-11-21T00:19:23Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-25-2026/639885/13",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-11-21T00:19:23Z",
+   "sha1": "f0c97889908d4c34cf714e4fa869581ab23be71f",
+   "text": "November 20, 2026\nClasses\n- Rogue\n  - Combat\n    - Blade Flurry will now correctly cause Shank’s damage to hit an additional target.\n- Warlock\n  - Demonology\n    - Fixed a bug where the effects of the Demonic Aegis talent could be snapshotted into your Demon Armor or Demon Skin and then untalented to retain the effects. Demonic Aegis and Demon Skin are removed when your talents are unlearned.\nDungeons\n- Players can now reset and enter each dungeon a maximum of 5 times per hour (was 10).\n- Blackrock Spire\n  - A rebel stone pillar should no longer trap unsuspecting adventurers.\nEnemies and NPCs\n- Orgrimmar - Mayhoa Skyhoof no longer has glowing eyes.\nItems\n- Stormshroud Armor 3-piece bonus changed to a 3% chance (was 4%) on melee attack of restoring 18 energy (was 30).\nProfessions\n- Toron Rockhoof has repaired his forge and anvil in Summit of Eternity and they should now be usable for blacksmithing and smelting.\nQuests\n- The Hinterlands - Witch Doctor Ti’ik now drops multiple copies of his head when killed by a group that have the quest “Witch Doctor Ti’ik.” It be da voodoo, mon.\n- Feralas - Fixed an issue where Perfect Yeti Hide could drop again while you’re already on the quest it starts, “Perfect Yeti Hide.”\n- Tanaris - Gor’marok now respawns more quickly for the quest “The Dunemaul Compound.”\n- Riverglades - Dunston Willis no longer runs partway through the quest “Dunston Checks Out.”\nUser Interface\n- Resolved an issue that caused some players to see fewer groups than intended when looking for a group."
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}

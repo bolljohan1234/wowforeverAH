@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 30639364,
+ "topic_id": 2393431,
+ "post_number": 1,
+ "topic_title": "Name Reservation Issue for Oceanic Players",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-10-27T20:02:47Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/name-reservation-issue-for-oceanic-players/2393431/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-01T21:01:26Z",
+   "updated_utc": "2026-10-27T20:02:47Z",
+   "sha1": "b71ece6d2afae938515ae3e57550cb8f187fd118",
+   "text": "Attention Oceanic players connecting to Australian-based servers!\nDue to a bug, you must create any characters on Roleplay or Roleplay-PvP rulesets before creating characters on Normal or PvP rulesets.\nIf you first create a character on the Normal or PvP ruleset, the Roleplay and Roleplay-PvP rulesets will no longer be available for subsequent characters.\nThis issue should only be present for players in the Oceanic region who are connecting to Australian servers, and we’re working on a fix for it urgently.\nThank you!"
+  }
+ ],
+ "checked_utc": "2026-12-01T21:01:26Z"
+}
