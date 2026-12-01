@@ -12815,6 +12815,15 @@ null,
 "Binds when equipped",
 0
 ],
+"14328": [
+"Armor",
+"Cloth",
+65,
+60,
+"Chest",
+"Binds when equipped",
+0
+],
 "14329": [
 "Armor",
 "Cloth",
@@ -27285,6 +27294,15 @@ null,
 0,
 "Non-equippable",
 "Binds when used",
+0
+],
+"19026": [
+"Consumable",
+"Other",
+50,
+0,
+"Non-equippable",
+null,
 0
 ],
 "19043": [
