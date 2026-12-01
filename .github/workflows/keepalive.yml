@@ -1,0 +1,34 @@
+name: Keep the collector running
+
+# GitHub often drops scheduled runs (2026-12-01: none between 19:05 and 21:29 UTC despite three a hour),
+# so the collector also starts itself: every collector run starts this workflow at its end; it waits
+# until :25 of the next hour (Blizzard publishes new prices at about :21) and then starts the collector.
+# Only the newest waiting copy is kept (cancel-in-progress), so there is one start per hour.
+# The schedule in collect.yml stays as a backup that restarts the chain if it ever breaks.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: true
+
+jobs:
+  wait-and-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Wait until :25 (UTC)
+        run: |
+          now=$(date -u +%s)
+          next=$(( now / 3600 * 3600 + 25 * 60 ))
+          if [ "$next" -le $(( now + 300 )) ]; then next=$(( next + 3600 )); fi
+          echo "Starting the collector at $(date -u -d @$next '+%H:%M') UTC, in $(( (next - now) / 60 )) min"
+          sleep $(( next - now ))
+
+      - name: Start the collector
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collect.yml --repo "${{ github.repository }}" --ref main

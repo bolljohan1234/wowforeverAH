@@ -59,10 +59,33 @@
   // ---------- public data ----------
   PUBLIC.forEach((id) => set(id, { status: "loading", data: null }));
   set("notes", { status: "ok", data: [] });
-  const bust = "?v=" + Math.floor(Date.now() / 600000);   // a new copy at most every 10 minutes
-  Promise.all(PUBLIC.map((id) => fetch("data/" + id + ".json" + bust).then((r) => { if (!r.ok) throw new Error(id + ".json: HTTP " + r.status); return r.json(); })
-    .then((j) => ({ id: id, ok: true, rows: Array.isArray(j) ? j : j.rows || [] }), (e) => ({ id: id, ok: false, error: e }))))
-    .then((all) => { all.forEach((r) => set(r.id, r.ok ? { status: "ok", data: r.rows } : { status: "error", data: null, error: r.error })); changed(); });
+  // Loaded at start, then again whenever the site has been rebuilt with newer prices (checked every 5 minutes
+  // and when the tab is shown again), so a page left open never keeps old prices.
+  const lastSnap = (rows) => (rows && rows.length ? rows[rows.length - 1].t : 0);
+  let loading = false;
+  function loadPublic(bust, keepOld) {
+    loading = true;
+    return Promise.all(PUBLIC.map((id) => fetch("data/" + id + ".json" + bust, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(id + ".json: HTTP " + r.status); return r.json(); })
+      .then((j) => ({ id: id, ok: true, rows: Array.isArray(j) ? j : j.rows || [] }), (e) => ({ id: id, ok: false, error: e }))))
+      .then((all) => {
+        all.forEach((r) => { if (r.ok) set(r.id, { status: "ok", data: r.rows }); else if (!keepOld || !DS.get(r.id) || DS.get(r.id).status !== "ok") set(r.id, { status: "error", data: null, error: r.error }); });
+        loading = false; changed();
+      }, () => { loading = false; });
+  }
+  function checkNewer() {
+    if (loading || document.hidden) return;
+    const cur = DS.get("snaps");
+    if (!cur || cur.status !== "ok") return;
+    fetch("data/snaps.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j) return;
+      const rows = Array.isArray(j) ? j : j.rows || [];
+      if (lastSnap(rows) > lastSnap(cur.data)) loadPublic("?v=" + Date.now(), true);
+    }).catch(() => {});
+  }
+  loadPublic("?v=" + Math.floor(Date.now() / 600000), false);   // first load: a copy at most 10 minutes old
+  setInterval(checkNewer, 5 * 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNewer(); });
+  window.addEventListener("focus", checkNewer);
 
   // ---------- your game file ----------
   set("gamedb", { status: "ok", data: [] });
