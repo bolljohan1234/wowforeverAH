@@ -23597,6 +23597,15 @@ null,
 "Binds when equipped",
 0
 ],
+"16022": [
+"Armor",
+"Miscellaneous",
+60,
+50,
+"Trinket",
+"Binds when equipped",
+0
+],
 "16023": [
 "Consumable",
 "Device",
@@ -33606,6 +33615,15 @@ null,
 0
 ],
 "251928": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
+"251930": [
 "Miscellaneous",
 "Junk",
 1,
