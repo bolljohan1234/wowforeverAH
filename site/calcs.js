@@ -342,10 +342,13 @@
 
   dash.calc("advice", {
     title: "Hold or sell",
-    description: "A simple rule-based read on each position (rules are listed under Info).",
+    description: "A simple rule-based read on each position, adjusted for Blizzard changes from the last 14 days that should move the price.",
     inputs: ["ledger_pl", "trends"],
     fn: (pl, trends) => {
       const tr = new Map(trends.map((t) => [t.id, t]));
+      const nd = dash.data("news_impact"), cutoff = Date.now() - 14 * 864e5, news = new Map();
+      if (nd.status === "ok") nd.data.forEach((r) => { if (r.dir && r.t && r.t >= cutoff && r.verdict !== "Opposite" && !news.has(r.id)) news.set(r.id, r); });   // newest first
+      const recentChange = (id) => news.get(id);
       return pl.filter((p) => p.qty > 0).map((p) => {
         const t = tr.get(p.id);
         let text = "Not enough history yet", short = "Too early", tone = "flat";
@@ -358,7 +361,17 @@
           else if (t.dev7 <= -0.08) { text = "Cheap vs normal and not falling: could add more"; short = "Could add more"; tone = "up"; }
           else { text = "Near normal: hold"; short = "Hold"; }
         }
-        return { item: p.item, id: p.id, avg: p.avg, price: p.price, dev7: t ? t.dev7 : null, chg24: t ? t.chg24 : null, advice: text, short: short, tone: tone };
+        const ch = recentChange(p.id);   // a Blizzard change in the last 14 days that should move this item's price
+        if (ch) {
+          const when = new Date(ch.t), d = when.getFullYear() + "-" + String(when.getMonth() + 1).padStart(2, "0") + "-" + String(when.getDate()).padStart(2, "0");
+          const res = ch.verdict === "As expected" || ch.verdict === "Opposite" || ch.verdict === "No clear effect" ? " So far: " + ch.verdict.toLowerCase() + "." : "";
+          text += ". Blizzard change " + d + " (" + ch.kind.toLowerCase() + ") should push the price " + (ch.dir > 0 ? "up" : "down") + ": " + ch.line + res;
+          if (ch.dir < 0 && /add more/i.test(short)) { short = "Hold, don't add"; tone = "down"; }
+          else if (ch.dir < 0 && /^hold$/i.test(short)) { short = "Hold (nerfed)"; tone = "down"; }
+          else if (ch.dir > 0 && /^consider selling/i.test(text) && ch.verdict !== "As expected") { short = "Wait (buffed)"; tone = "flat"; text = "Wait: " + text; }
+          else if (ch.dir > 0 && /^hold$/i.test(short)) { short = "Hold (buffed)"; tone = "up"; }
+        }
+        return { item: p.item, id: p.id, avg: p.avg, price: p.price, dev7: t ? t.dev7 : null, chg24: t ? t.chg24 : null, advice: text, short: short, tone: tone, change: ch || null };
       });
     },
   });

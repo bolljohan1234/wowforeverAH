@@ -281,9 +281,9 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp"];
+  const TVKEYS = ["pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news"];
   const MAXROWS = 500;
-  const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15 };
+  const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
     const s = TV[key] || {};
     let out = WOW.cat.cls ? rows.filter((r) => { const id = r.out != null ? r.out : r.id != null ? r.id : r.item_id; return id == null || catOk(id); }) : rows;   // recipes are filtered by the item they make
@@ -1272,6 +1272,33 @@
     if (!ready(el, ["expiredprices", "expired_view"])) return;
     el.textContent = rowsOf("expired_view").length ? ""
       : "Nothing to show yet. An item needs at least 3 expired units in the last 7 days.";
+  });
+  // ---------- Blizzard changes and their price effect (iteration 5.3) ----------
+  const NEWS_TONE = { "As expected": "up", "Opposite": "down" };
+  const newsRows = () => rowsOf("news_impact").map((r, k) => Object.assign({ key: r.id + "-" + k }, r));
+  GSUM.news = (rows) => {
+    const judged = rows.filter((r) => r.verdict === "As expected" || r.verdict === "Opposite" || (r.verdict === "No clear effect" && r.dir));
+    const ok = judged.filter((r) => r.verdict === "As expected").length;
+    return ["Total: " + U.num(rows.length) + " changes", "", "", "", "", "", "", "", "", judged.length ? ok + " of " + judged.length + " as expected" : "none judged yet"];
+  };
+  dash.draw("news_rows", (tb) => {
+    if (!ready(tb, ["news_impact"])) return;
+    const rows = tv("news", newsRows(), [(r) => r.name, (r) => r.kind, (r) => r.dir, (r) => r.t, (r) => r.before, (r) => r.now, (r) => r.chg, (r) => r.vs_mkt, (r) => r.qty_chg, (r) => r.verdict], (r) => r.name + " " + r.kind + " " + r.line);
+    tb.replaceChildren(...rows.map((r) => {
+      const ch = el$("span", "why", r.kind); ch.title = r.line + (r.title ? "\n\n" + r.title : "");
+      const ex = r.dir > 0 ? tn("▲ up", "up") : r.dir < 0 ? tn("▼ down", "down") : el$("span", "muted", "unclear");
+      const wh = el$("span", "", r.t ? (r.approx ? U.when(r.t).slice(0, 10) : U.when(r.t)) : "—"); if (r.approx) wh.title = "Date from the hotfix list; the exact time is not known";
+      const res = tn(r.verdict, NEWS_TONE[r.verdict] || "");
+      const parts = [["24 h", r.h24], ["3 days", r.h72], ["7 days", r.d7]].filter((x) => x[1] != null).map((x) => x[0] + " " + U.pct(x[1], true));
+      res.title = parts.length ? "Against the market: " + parts.join(", ") : r.verdict === "Before tracking" ? "Posted before the first price snapshot (" + U.when(snapInfo().first) + ")" : "";
+      return reg(r, tr(r.key, [nameCell(r.name, r.id), ch, ex, wh, r.before == null ? "—" : U.coin(r.before), r.now == null ? "not listed" : U.coin(r.now),
+        r.chg == null ? "—" : pctNode(r.chg), r.vs_mkt == null ? "—" : pctNode(r.vs_mkt), r.qty_chg == null ? "—" : pctNode(r.qty_chg), res], r.id));
+    }));
+    if (rows.length) tb.append(totRow(GSUM.news(rows)));
+  });
+  dash.draw("news_note", (el) => {
+    if (!ready(el, ["news_impact"])) return;
+    el.textContent = rowsOf("news_impact").length ? "" : "No Blizzard change has named a tradeable item yet.";
   });
   dash.draw("chart_gap", (el) => {
     if (!ready(el, ["ladder_gap"])) return;
