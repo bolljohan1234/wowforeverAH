@@ -214,6 +214,8 @@ def discover(base):
 
 
 def is_blue_post(p, blue_names):
+    if p.get("staff") or p.get("admin"):
+        return True
     for k in ("primary_group_name", "flair_name", "flair_group_name", "user_title"):
         v = p.get(k) or ""
         if v and (v in blue_names or BLUE_RE.search(v)):
@@ -259,7 +261,8 @@ def group_posts(base, blue, forever, cutoff):
     found = set()
     for gname in blue.values():
         before = None
-        for _ in range(10):
+        n_posts, oldest = 0, None
+        for _ in range(25):
             url = f"{base}/groups/{urllib.parse.quote(gname)}/posts.json" + (f"?before_post_id={before}" if before else "")
             try:
                 data = get(url)
@@ -269,6 +272,8 @@ def group_posts(base, blue, forever, cutoff):
             posts = data if isinstance(data, list) else data.get("posts") or []
             if not posts:
                 break
+            n_posts += len(posts)
+            oldest = posts[-1].get("created_at")
             for p in posts:
                 cat = p.get("category_id") or (p.get("category") or {}).get("id")
                 title = p.get("topic_title") or p.get("title") or ""
@@ -282,21 +287,25 @@ def group_posts(base, blue, forever, cutoff):
             if not nxt or nxt == before:
                 break
             before = nxt
+        print(f"  group {gname}: {n_posts} posts back to {oldest}, Forever topics so far: {len(found)}")
     return found
 
 
 def search_topics(base, since_day):
     found = set()
-    for q in SEARCHES:
-        url = f"{base}/search.json?q=" + urllib.parse.quote(f"{q} in:title after:{since_day} order:latest")
+    queries = [f"{q} in:title after:{since_day} order:latest" for q in SEARCHES] + [f'"{q}"' for q in SEARCHES]
+    for q in queries:
+        url = f"{base}/search.json?q=" + urllib.parse.quote(q)
         try:
             data = get(url)
         except urllib.error.HTTPError as e:
             print(f"  search '{q}': HTTP {e.code}")
             continue
-        for t in data.get("topics") or []:
-            if FOREVER_RE.search(t.get("title") or ""):
-                found.add(int(t["id"]))
+        hits = [t for t in data.get("topics") or [] if FOREVER_RE.search(t.get("title") or "")]
+        print(f"  search {q!r}: {len(data.get('topics') or [])} topics, {len(hits)} about Forever: "
+              + "; ".join(f"{t['id']} {t.get('title','')[:40]}" for t in hits[:4]))
+        for t in hits:
+            found.add(int(t["id"]))
     return found
 
 
@@ -316,6 +325,10 @@ def read_topic_blue_posts(base, tid, blue_names, state_topic):
         more = get(f"{base}/t/{tid}/posts.json?{q}")
         posts += (more.get("post_stream") or {}).get("posts") or []
     blue = [p for p in posts if is_blue_post(p, blue_names)]
+    if not blue and posts and re.search(r"hotfix|patch notes|development notes", title, re.I):
+        f0 = posts[0]
+        print("   first post:", {k: f0.get(k) for k in ("username", "user_title", "primary_group_name", "flair_name",
+                                                       "flair_group_id", "staff", "moderator", "trust_level")})
     state_topic["read"] = sorted(set(stream[:MAX_TOPIC_POSTS]))[-2000:]
     return title, cat, blue
 
@@ -425,6 +438,8 @@ def main():
                         continue
                     if cat not in forever and not FOREVER_RE.search(title):
                         continue
+                    if not posts and re.search(r"hotfix|patch notes|development notes", title, re.I):
+                        print(f"  no blue post found in {tid} '{title[:50]}' (cat {cat})")
                     for p in posts:
                         save_blue_post(base, forum, p, title, cat, events)
                         info["blue_posts"] += 1
