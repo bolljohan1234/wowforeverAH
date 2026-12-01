@@ -31121,6 +31121,15 @@ null,
 null,
 0
 ],
+"2420": [
+"Armor",
+"Mail",
+37,
+32,
+"Feet",
+null,
+0
+],
 "2421": [
 "Armor",
 "Mail",
@@ -45791,6 +45800,15 @@ null,
 null,
 0
 ],
+"3891": [
+"Armor",
+"Mail",
+37,
+32,
+"Head",
+null,
+0
+],
 "3892": [
 "Armor",
 "Cloth",
@@ -52953,6 +52971,15 @@ null,
 31,
 "Non-equippable",
 null,
+0
+],
+"6179": [
+"Armor",
+"Cloth",
+19,
+14,
+"Back",
+"Binds when equipped",
 0
 ],
 "6195": [
