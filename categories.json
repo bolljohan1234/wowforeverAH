@@ -6947,6 +6947,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12639": [
+"Armor",
+"Plate",
+62,
+57,
+"Hands",
+"Binds when equipped",
+0
+],
 "12640": [
 "Armor",
 "Plate",
@@ -29285,6 +29294,15 @@ null,
 null,
 0
 ],
+"2114": [
+"Armor",
+"Cloth",
+8,
+3,
+"Chest",
+null,
+0
+],
 "21151": [
 "Consumable",
 "Food & Drink",
@@ -41336,6 +41354,15 @@ null,
 "Binds when equipped",
 0
 ],
+"282559": [
+"Miscellaneous",
+"Junk",
+50,
+0,
+"Non-equippable",
+null,
+0
+],
 "283389": [
 "Quest",
 "Quest",
@@ -48695,6 +48722,15 @@ null,
 23,
 18,
 "Main Hand",
+"Binds when equipped",
+0
+],
+"4446": [
+"Weapon",
+"Dagger",
+26,
+21,
+"One-Hand",
 "Binds when equipped",
 0
 ],
