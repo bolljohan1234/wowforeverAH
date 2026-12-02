@@ -8891,6 +8891,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1314": [
+"Armor",
+"Leather",
+20,
+15,
+"Hands",
+"Binds when equipped",
+0
+],
 "13144": [
 "Armor",
 "Cloth",
@@ -42011,6 +42020,15 @@ null,
 "Binds when equipped",
 0
 ],
+"291874": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "2924": [
 "Trade Goods",
 "Cooking",
@@ -56805,6 +56823,15 @@ null,
 40,
 "Chest",
 "Binds when equipped",
+0
+],
+"7337": [
+"Armor",
+"Miscellaneous",
+60,
+0,
+"Finger",
+null,
 0
 ],
 "7348": [
