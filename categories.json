@@ -30005,6 +30005,15 @@ null,
 "Binds when equipped",
 0
 ],
+"2167": [
+"Armor",
+"Leather",
+20,
+15,
+"Hands",
+"Binds when equipped",
+0
+],
 "217287": [
 "Weapon",
 "Wand",
@@ -30390,6 +30399,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"2254": [
+"Weapon",
+"Mace",
+12,
+7,
+"Two-Hand",
+"Binds when equipped",
 0
 ],
 "2256": [
@@ -43169,6 +43187,15 @@ null,
 12,
 7,
 "Wrist",
+"Binds when equipped",
+0
+],
+"3227": [
+"Weapon",
+"Staff",
+23,
+18,
+"Two-Hand",
 "Binds when equipped",
 0
 ],
