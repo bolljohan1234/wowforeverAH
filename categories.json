@@ -10133,6 +10133,15 @@ null,
 null,
 0
 ],
+"1389": [
+"Weapon",
+"Mace",
+7,
+2,
+"Main Hand",
+null,
+0
+],
 "13890": [
 "Quest",
 "Quest",
@@ -10526,6 +10535,15 @@ null,
 1,
 1,
 "Legs",
+null,
+0
+],
+"1399": [
+"Consumable",
+"Other",
+8,
+1,
+"Non-equippable",
 null,
 0
 ],
@@ -31391,6 +31409,15 @@ null,
 null,
 0
 ],
+"2431": [
+"Armor",
+"Cloth",
+37,
+32,
+"Legs",
+null,
+0
+],
 "2432": [
 "Armor",
 "Cloth",
@@ -35117,12 +35144,30 @@ null,
 null,
 0
 ],
+"2530": [
+"Weapon",
+"Axe",
+46,
+41,
+"Main Hand",
+null,
+0
+],
 "2531": [
 "Weapon",
 "Axe",
 44,
 39,
 "Two-Hand",
+null,
+0
+],
+"2532": [
+"Weapon",
+"Mace",
+46,
+41,
+"Main Hand",
 null,
 0
 ],
@@ -50273,6 +50318,15 @@ null,
 "Binds when equipped",
 0
 ],
+"4767": [
+"Armor",
+"Cloth",
+15,
+10,
+"Hands",
+"Binds when equipped",
+0
+],
 "4771": [
 "Armor",
 "Cloth",
@@ -55662,6 +55716,15 @@ null,
 17,
 "Hands",
 "Binds when equipped",
+0
+],
+"6651": [
+"Weapon",
+"Mace",
+12,
+7,
+"One-Hand",
+null,
 0
 ],
 "6657": [
