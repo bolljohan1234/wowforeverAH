@@ -995,7 +995,10 @@
       const cost = r.qty ? Math.round(r.cost / r.qty * q) : 0, pl = net - cost;
       const main = el$("b", "scnet"); main.append(U.coin(net, { trim: false }));
       main.title = U.num(q) + " × " + U.coinText(r.price) + " = " + U.coinText(gross) + " before the cut" + (q > r.qty ? " (you hold " + U.num(r.qty) + ")" : "");
-      const parts = [main, el$("span", "sm muted", " after 5% cut")];
+      const each = el$("span", "sm"), sn = rowsOf("snaps");
+      each.append(" · lowest ", U.coin(r.price, { trim: false }), " each");
+      each.title = "Lowest buyout per unit in the latest prices" + (sn.length ? " (" + U.when(sn[sn.length - 1].t) + ")" : "");
+      const parts = [main, el$("span", "sm muted", " after 5% cut"), each];
       const vs = el$("span", "sm"); vs.append(" · ", U.coin(pl, { signed: true, tone: true, trim: true }), " vs paid");
       vs.title = cost ? "What these " + U.num(q) + " cost you: " + U.coinText(cost) + " (collected and crafted units count as free)" : "Collected or crafted: they cost you nothing";
       parts.push(vs);
