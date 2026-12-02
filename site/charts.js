@@ -3,7 +3,7 @@
   const H = 3600e3;
   // muted colours that sit with the dark slate and brass theme; nine of them, so a pie with seven named slices and "Other" never repeats one.
   // Green and red are kept for gains and losses only.
-  const pal = ["#d4a94a", "#6f95c8", "#4fa59a", "#c97c52", "#9a7cb6", "#a3b46a", "#c4697c", "#7fb3d1", "#b9a07a"];
+  const pal = ["#3d8bfd", "#e9eef7", "#4fa59a", "#c97c52", "#9a7cb6", "#a3b46a", "#d4a94a", "#c4697c", "#7fb3d1"];
   const WH = "https://www.wowhead.com/forever/item=";
   const el$ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const tone = (v) => (v > 0 ? "up" : v < 0 ? "down" : "flat");
@@ -140,9 +140,11 @@
 
     const legend = el$("div", "legend");
     series.forEach((s) => { const sp = el$("span"); const sw = el$("i", "sw"); sw.style.background = s.color; sp.append(sw);
+      if (s.pair) { const sw2 = el$("i", "sw ref"); sw2.style.borderColor = s.color; sp.append(sw2); }   // solid line + its dashed reference, one entry per name
+      if (s.legendTip) sp.title = s.legendTip;
       if (s.id != null) { sp.dataset.tip = s.id; const src = ICON.of ? ICON.of(s.id) : null; if (src) { const im = el$("img", "ico"); im.src = src; im.alt = ""; im.width = 16; im.height = 16; sp.append(im); } }
       sp.append(s.label); legend.append(sp); });
-    (ref || []).forEach((r) => { const sp = el$("span"); const sw = el$("i", "sw ref"); if (r.color) sw.style.borderColor = r.color; sp.append(sw, r.label); legend.append(sp); });
+    (ref || []).filter((r) => r.legend !== false).forEach((r) => { const sp = el$("span"); const sw = el$("i", "sw ref"); if (r.color) sw.style.borderColor = r.color; sp.append(sw, r.label); legend.append(sp); });
     [...new Map(marks.map((k) => [k.legend, k])).values()].filter((k) => k.legend).forEach((k) => { const sp = el$("span"); const sw = el$("i", "sw mark"); sw.style.background = k.color; sp.append(sw, k.legend); legend.append(sp); });
 
     const svg = d3.create("svg").attr("class", "wow-chart").attr("width", W).attr("height", Hh).attr("viewBox", [0, 0, W, Hh]).attr("role", "img").attr("aria-label", o.aria || "Line chart");
@@ -166,7 +168,7 @@
     const tip = tooltip(el, svg, (t) => [line$(daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
       const k = s.pts.findIndex((q) => q.t === t), p = s.pts[k];
       if (!p && marks.some((m) => m.at === t)) return null;
-      const row = line$(s.label + (daily ? " (day average)" : "") + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
+      const row = line$((s.tip || s.label) + (daily ? " (day average)" : "") + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
       if (o.tipextra && p) { const ex = o.tipextra(p); if (ex) row.append(...ex); }
       if (o.deltas && p) {
         const d = (b) => { const v = b && b.v > 0 ? (p.v - b.v) / b.v : null; const sp = el$("span", "", pct(v, true)); if (v) sp.dataset.tone = v > 0 ? "up" : "down"; return sp; };
@@ -175,7 +177,7 @@
         row.append(")");
       }
       return row;
-    }).filter(Boolean).concat((ref || []).map((r) => { const row = line$(r.label + ": "); row.append((o.tipfmt || o.yfmt)(r.v)); row.style.opacity = ".9"; return row; }),
+    }).filter(Boolean).concat((ref || []).map((r) => { const row = line$((r.tip || r.label) + ": "); row.append((o.tipfmt || o.yfmt)(r.v)); row.style.opacity = ".9"; return row; }),
       marks.filter((m) => m.at === t).map((m) => { const row = line$(""); const sw = el$("i", "sw mark"); sw.style.background = m.color; row.append(sw, ...m.lines); return row; }))));
     const hl = svg.append("g").style("pointer-events", "none");
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent")

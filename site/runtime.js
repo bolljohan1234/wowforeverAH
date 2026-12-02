@@ -162,7 +162,7 @@
       const out = [], seen = new Set();
       for (const [k, r] of E(db.legacy && db.legacy.purchases)) {
         const id = Number(r.item_id);
-        out.push({ id: "legacy-" + k, item: r.item || nm.get(id) || "Item " + id, item_id: id, unit: Number(r.unit) || 0, qty: Number(r.qty) || 0, date: r.date, how: r.how || "bought", src: "legacy" });
+        out.push({ id: "legacy-" + k, item: r.item || nm.get(id) || "Item " + id, item_id: id, unit: Number(r.unit) || 0, qty: Number(r.qty) || 0, date: r.date, time: r.time || "", how: r.how || "bought", src: "legacy" });
       }
       for (const [, e] of E(db.events)) {
         // vendor sales (addon v0.5.0) count as money received, no auction cut; buybacks take it back

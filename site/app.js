@@ -808,21 +808,22 @@
     const clsOf = (r) => { const c = catMap().get(r.id); return c ? c.cls : NOCAT; }, subOf = (r) => { const c = catMap().get(r.id); return c ? c.cls + "|" + (c.sub || "Other") : ""; };
     const series = [], refs = [], avgOf = new Map();
     let ci = 0; const nextCol = () => U.pal[ci++ % U.pal.length];
-    const push = (label, k, color, paid, paidLabel, id) => {
-      const ser = { id: id, label: label, color: color, pts: toPts(k), paid: paid }; series.push(ser);
-      if (paid != null) { refs.push({ label: paidLabel, v: paid, color: color, tag: unit ? "Paid " + U.coinText(Math.round(paid)) : null }); avgOf.set(label, paid); }
+    // legend and table show the name only; the hover says what each line is (Lowest now / Bought for, Worth / Paid in total)
+    const push = (label, tips, k, color, paid, id) => {
+      const ser = { id: id, label: label, tip: tips[0], color: color, pts: toPts(k), paid: paid, pair: paid != null, legendTip: paid != null ? "Solid: " + tips[0].replace(/^.*: /, "") + " · dashed: " + tips[1].replace(/^.*: /, "") : null }; series.push(ser);
+      if (paid != null) { refs.push({ label: tips[1], tip: tips[1], legend: false, v: paid, color: color, tag: unit ? "Paid " + U.coinText(Math.round(paid)) : null }); avgOf.set(label, paid); }
     };
     const single = (wantTotal ? 1 : 0) + wantCls.size + wantSub.size + wantItem.size === 1;
-    const names2 = (nm) => unit ? [single ? "Lowest now" : nm + ": lowest", single ? "Bought for (average)" : nm + ": bought for (average)"] : [single ? "Worth" : nm + ": worth", single ? "Paid in total" : nm + ": paid"];
-    if (wantTotal) { const pd = paidFor(() => true), [a, b] = names2("Total"); push(unit && single ? "Lowest now (average per bought unit)" : a, "total", nextCol(), pd, b); }
-    [...wantCls].sort().forEach((c) => { const pd = paidFor((r) => clsOf(r) === c), [a, b] = names2(c); push(a, "c:" + c, nextCol(), pd, b); });
-    [...wantSub].sort().forEach((sk) => { const pd = paidFor((r) => subOf(r) === sk), [a, b] = names2(sk.replace("|", " › ")); push(a, "s:" + sk, nextCol(), pd, b); });
+    const names2 = (nm) => unit ? [single ? "Lowest now" : nm + ": lowest now", single ? "Bought for (average)" : nm + ": bought for (average)"] : [single ? "Worth" : nm + ": worth", single ? "Paid in total" : nm + ": paid in total"];
+    if (wantTotal) { const pd = paidFor(() => true), t2 = names2("Total"); if (unit && single) t2[0] = "Lowest now (average per bought unit)"; push("Total", t2, "total", nextCol(), pd); }
+    [...wantCls].sort().forEach((c) => { const pd = paidFor((r) => clsOf(r) === c); push(c, names2(c), "c:" + c, nextCol(), pd); });
+    [...wantSub].sort().forEach((sk) => { const pd = paidFor((r) => subOf(r) === sk), nm = sk.replace("|", " › "); push(nm, names2(nm), "s:" + sk, nextCol(), pd); });
     const marks = [];
     [...wantItem].map((id) => [id, names.get(id) || "Item " + id]).sort((x, y) => x[1].localeCompare(y[1])).forEach(([id, nm]) => {
       const p = PL.find((r) => r.id === id);
       const pd = p && p.qty > 0 ? (unit ? p.avg : p.cost > 0 ? p.cost : null) : null;
-      const col = nextCol(), [a, b] = names2(nm);
-      push(a, "i" + id, col, pd, b, id);
+      const col = nextCol();
+      push(nm, names2(nm), "i" + id, col, pd, id);
       const ser = series[series.length - 1];
       tradeMarks(id, single ? "" : nm + ": ").forEach((k) => {
         if (!unit) {   // Worth: the marker sits on the worth line that day (or, before tracking, at what you had paid so far)
@@ -836,7 +837,7 @@
     // many lines in Price vs paid: each item as % above or below what you paid, so they share one scale and one break-even line
     const asPct = unit && series.length > 3;
     if (asPct) {
-      const chartSeries = series.filter((s) => s.paid > 0).map((s) => Object.assign({}, s, { label: s.label.replace(/: lowest$/, ""), pts: s.pts.map((p) => Object.assign({}, p, { raw: p.v, v: p.v / s.paid - 1 })) }));
+      const chartSeries = series.filter((s) => s.paid > 0).map((s) => Object.assign({}, s, { pair: false, legendTip: null, tip: s.label + ": vs bought for", pts: s.pts.map((p) => Object.assign({}, p, { raw: p.v, v: p.v / s.paid - 1 })) }));
       const paidOf = new Map(series.map((s) => [s.id, s.paid]));
       const pm = marks.filter((k) => paidOf.get(k.id) > 0).map((k) => Object.assign({}, k, { v: k.v / paidOf.get(k.id) - 1 }));
       U.lineChart(el, chartSeries, [{ label: "What you paid (break-even)", v: 0, color: "#e6c35c", tag: "Break-even" }], { marks: pm, yfmt: (v) => U.pct(v, true), tipfmt: (v) => U.pct(v, true),
@@ -854,7 +855,7 @@
       const sw = el$("i", "sw"); sw.style.background = s.color;
       const name = el$("span"); name.append(sw);
       if (s.id != null) { const ic = iconImg(s.id); if (ic) name.append(ic, " "); name.dataset.tip = s.id; }
-      name.append(document.createTextNode(single ? s.label : s.label.replace(/: (lowest|worth)$/, "")));
+      name.append(document.createTextNode(s.label));
       const cell = (p) => { if (!p) return "—"; const v = chg(last.v, p.v); return v == null ? "—" : pctNode(v); };
       const cells = [name, U.coin(last.v), cell(prev), cell(first)];
       const m = avgOf.get(s.label);
