@@ -46,14 +46,35 @@
   // 24-hour clock: HH:MM, with the date at midnight (or the date only on long ranges)
   // Every time chart shares one time range (set by the page's range buttons) and the same 5 ticks, written YYYY-MM-DD over HH:MM,
   // so the same moment sits at the same place on every chart.
-  const TIME = { domain: null };
+  const TIME = { domain: null, daily: () => false };
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  // Week and All time: one point per day (the day's average, drawn at 00:00 of that day); 24 h keeps every snapshot
+  function perDay(pts) {
+    const g = new Map();
+    for (const p of pts) { const k = dayStart(p.t); if (!g.has(k)) g.set(k, []); g.get(k).push(p); }
+    return [...g].sort((a, b) => a[0] - b[0]).map(([k, ps]) => {
+      const out = Object.assign({}, ps[ps.length - 1], { t: k, n: ps.length, day: true });
+      for (const f of Object.keys(out)) if (typeof ps[0][f] === "number" && !["t", "n"].includes(f)) out[f] = ps.reduce((s, p) => s + (Number(p[f]) || 0), 0) / ps.length;
+      return out;
+    });
+  }
   const timeDomain = (pts) => (TIME.domain ? TIME.domain() : [d3.min(pts, (p) => p.t), d3.max(pts, (p) => p.t)]);
   function timeAxis(g, x, t0, t1) {
     const [r0, r1] = x.range(), n = r1 - r0 >= 400 ? 5 : r1 - r0 >= 220 ? 3 : 2;   // never more labels than fit (about 80 px each)
-    const ticks = d3.range(n).map((i) => new Date(t0 + ((t1 - t0) * i) / (n - 1)));
+    const span = t1 - t0, DAY = 24 * H;
+    let ticks;
+    if (span > 2 * DAY) {
+      const step = Math.max(1, Math.ceil(span / DAY / (n - 1))), first = dayStart(t0) + (dayStart(t0) < t0 ? DAY : 0);
+      ticks = []; for (let t = first; t <= t1 && ticks.length < n; t += step * DAY) ticks.push(new Date(dayStart(t + 2 * H)));   // +2 h keeps DST days on 00:00
+    } else {
+      const step = Math.max(1, Math.ceil(span / H / (n - 1))), first = Math.ceil(t0 / H) * H;
+      ticks = []; for (let t = first; t <= t1 && ticks.length < n; t += step * H) ticks.push(new Date(t));
+    }
+    if (!ticks.length) ticks = [new Date(t0)];
     g.call(d3.axisBottom(x).tickValues(ticks).tickFormat(() => "").tickSizeOuter(0)).call((a) => a.selectAll("line,path").style("stroke", "var(--cds-chart-axis)"));
-    g.selectAll(".tick text").each(function (d, i) {
-      const t = d3.select(this).text(null).attr("text-anchor", i === 0 ? "start" : i === n - 1 ? "end" : "middle");
+    const [rA, rB] = x.range();
+    g.selectAll(".tick text").each(function (d) {
+      const px = x(d), t = d3.select(this).text(null).attr("text-anchor", px - rA < 36 ? "start" : rB - px < 36 ? "end" : "middle");
       t.append("tspan").attr("x", 0).attr("dy", "0.71em").text(fmtDay(d));
       t.append("tspan").attr("x", 0).attr("dy", "1.15em").text(fmtHM(d));
     });
@@ -99,11 +120,14 @@
     if (!series.flatMap((s) => s.pts).length) return empty(el, o.empty || "No data yet.");
     let [t0, t1] = timeDomain(series.flatMap((s) => s.pts));
     if (t0 === t1) { t0 -= 12 * H; t1 += 12 * H; }
-    series = series.map((s) => Object.assign({}, s, { pts: s.pts.filter((p) => p.t >= t0 && p.t <= t1) }));
+    const daily = !o.raw && TIME.daily();
+    series = series.map((s) => { const pts = s.pts.filter((p) => p.t >= t0 && p.t <= t1); return Object.assign({}, s, { pts: daily ? perDay(pts) : pts }); });
     const all = series.flatMap((s) => s.pts);
+    // marks: [{t, v, color, shape, lines}] e.g. your purchases (diamonds) and sales; in daily view they sit on their day
+    const marks = (o.marks || []).filter((k) => k.t >= t0 && k.t <= t1).map((k) => Object.assign({}, k, { at: daily ? dayStart(k.t) : k.t }));
     if (!all.length) return empty(el, "No data in this time range.");
     const W = Math.max(280, availW(el)), Hh = fitH(el, (o.height || 240) + 14);
-    const vals = all.map((p) => p.v).concat((ref || []).map((r) => r.v));
+    const vals = all.map((p) => p.v).concat((ref || []).map((r) => r.v), marks.map((k) => k.v));
     let lo = o.zero ? 0 : d3.min(vals), hi = d3.max(vals);
     const pad = (hi - lo) * 0.12 || hi * 0.15 || 1;
     if (!o.zero) lo = lo < 0 ? lo - pad : Math.max(0, lo - pad);   // losses go below zero
@@ -119,6 +143,7 @@
       if (s.id != null) { sp.dataset.tip = s.id; const src = ICON.of ? ICON.of(s.id) : null; if (src) { const im = el$("img", "ico"); im.src = src; im.alt = ""; im.width = 16; im.height = 16; sp.append(im); } }
       sp.append(s.label); legend.append(sp); });
     (ref || []).forEach((r) => { const sp = el$("span"); const sw = el$("i", "sw ref"); if (r.color) sw.style.borderColor = r.color; sp.append(sw, r.label); legend.append(sp); });
+    [...new Map(marks.map((k) => [k.legend, k])).values()].filter((k) => k.legend).forEach((k) => { const sp = el$("span"); const sw = el$("i", "sw mark"); sw.style.background = k.color; sp.append(sw, k.legend); legend.append(sp); });
 
     const svg = d3.create("svg").attr("class", "wow-chart").attr("width", W).attr("height", Hh).attr("viewBox", [0, 0, W, Hh]).attr("role", "img").attr("aria-label", o.aria || "Line chart");
     timeAxis(svg.append("g").attr("transform", "translate(0," + (Hh - m.b) + ")"), x, t0, t1);
@@ -134,10 +159,13 @@
       if (s.pts.length > 1) svg.append("path").datum(s.pts).attr("fill", "none").attr("stroke-width", 2).style("stroke", s.color).attr("d", d3.line().x((p) => x(p.t)).y((p) => y(p.v)));
       svg.selectAll(null).data(s.pts.length > 60 ? [] : s.pts).join("circle").attr("cx", (p) => x(p.t)).attr("cy", (p) => y(p.v)).attr("r", 3.2).style("fill", s.color);
     });
-    const times = [...new Set(all.map((p) => p.t))].sort((a, b) => a - b);
+    const dia = d3.symbol().type(d3.symbolDiamond).size(78);
+    marks.forEach((k) => svg.append("path").attr("d", dia).attr("transform", "translate(" + x(k.at) + "," + y(k.v) + ")").style("fill", k.color).style("stroke", "rgba(10,12,18,.9)").style("stroke-width", 1.5));
+    const times = [...new Set(all.map((p) => p.t).concat(marks.map((k) => k.at)))].sort((a, b) => a - b);
     el.replaceChildren(legend, svg.node());
-    const tip = tooltip(el, svg, (t) => [line$(when(t))].concat(series.map((s) => {
+    const tip = tooltip(el, svg, (t) => [line$(daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
       const k = s.pts.findIndex((q) => q.t === t), p = s.pts[k];
+      if (!p && marks.some((m) => m.at === t)) return null;
       const row = line$(s.label + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
       if (o.tipextra && p) { const ex = o.tipextra(p); if (ex) row.append(...ex); }
       if (o.deltas && p) {
@@ -147,7 +175,8 @@
         row.append(")");
       }
       return row;
-    }).concat((ref || []).map((r) => { const row = line$(r.label + ": "); row.append((o.tipfmt || o.yfmt)(r.v)); row.style.opacity = ".9"; return row; }))));
+    }).filter(Boolean).concat((ref || []).map((r) => { const row = line$(r.label + ": "); row.append((o.tipfmt || o.yfmt)(r.v)); row.style.opacity = ".9"; return row; }),
+      marks.filter((m) => m.at === t).map((m) => { const row = line$(""); const sw = el$("i", "sw mark"); sw.style.background = m.color; row.append(sw, ...m.lines); return row; }))));
     const hl = svg.append("g").style("pointer-events", "none");
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent")
       .on("mousemove", (ev) => {
@@ -277,5 +306,5 @@
     glow(svg.selectAll("circle.run")).on("mousemove", (ev, r) => tip.show(ev, r)).on("mouseleave", tip.hide);
   }
 
-  window.WOWUI = { setIcons: (f) => { ICON.of = f; }, setTimeDomain: (f) => { TIME.domain = f; }, pal, el$, tone, coin, coinText, short, pct, num, when, ago, empty, lineChart, hbar, scatter, timeline, pie };
+  window.WOWUI = { setIcons: (f) => { ICON.of = f; }, setTimeDomain: (f) => { TIME.domain = f; }, setDaily: (f) => { TIME.daily = f; }, pal, el$, tone, coin, coinText, short, pct, num, when, ago, empty, lineChart, hbar, scatter, timeline, pie };
 })();
