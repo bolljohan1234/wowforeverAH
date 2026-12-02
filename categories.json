@@ -41831,6 +41831,15 @@ null,
 null,
 0
 ],
+"286318": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "2864": [
 "Armor",
 "Mail",
@@ -51839,6 +51848,15 @@ null,
 null,
 0
 ],
+"5422": [
+"Armor",
+"Leather",
+20,
+15,
+"Legs",
+"Binds when equipped",
+0
+],
 "5426": [
 "Weapon",
 "Axe",
@@ -60296,6 +60314,15 @@ null,
 47,
 42,
 "Two-Hand",
+"Binds when equipped",
+0
+],
+"820": [
+"Weapon",
+"Dagger",
+17,
+12,
+"One-Hand",
 "Binds when equipped",
 0
 ],
