@@ -972,7 +972,10 @@
   // header: sell calculator. Pick a held item, type a quantity: what it brings at today's lowest after the 5% cut, and against what it cost
   WOW.sc = WOW.sc || { id: "", qty: "" };
   dash.draw("sellcalc", (box) => {
-    if (D("ledger_pl").status !== "ok") { box.replaceChildren(); return; }
+    if (D("ledger_pl").status !== "ok") {   // no game file read yet: keep the calculator visible, disabled
+      const s0 = el$("select"); s0.disabled = true; s0.append(el$("option", "", "Waiting for your game file"));
+      const c0 = el$("div", "scctl"); c0.append(s0); box.replaceChildren(el$("span", "lbl", "Sell calculator"), c0); return;
+    }
     const rows = rowsOf("ledger_pl").filter((r) => r.qty > 0 && r.price != null).sort((a, b) => (b.value || 0) - (a.value || 0) || a.item.localeCompare(b.item));
     const lbl = el$("span", "lbl", "Sell calculator");
     lbl.title = "At today's lowest buyout per unit. The listing deposit is not included.";

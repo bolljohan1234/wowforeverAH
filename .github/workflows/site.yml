@@ -66,6 +66,12 @@ jobs:
           python tools/build_dashboard_data.py . site/data
           python tools/news_impact.py . site/data || echo '{"rows":[]}' > site/data/news_impact.json
           ls -la site/data
+      - name: Stamp the page's own files with this version (browsers fetch new code at once instead of an old cached copy)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          V=$(git rev-parse --short HEAD)
+          sed -i -E 's#(href|src)="(runtime\.css|app\.css|luaparse\.js|runtime\.js|calcs\.js|charts\.js|app\.js)"#\1="\2?v='"$V"'"#g' site/index.html
+          grep -n '?v=' site/index.html
 
       - uses: actions/configure-pages@v5
         if: steps.check.outputs.skip != 'true'
