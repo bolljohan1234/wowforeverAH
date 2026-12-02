@@ -347,3 +347,15 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .card, .wow .tile { border-top: 2px solid var(--ifk-blue); }
 .wow .tile[aria-pressed="true"] { border-top-color: var(--ifk-white); }
 .wow .tabs button[aria-selected="true"] { border-bottom-color: var(--ifk-white); background: linear-gradient(180deg, rgba(11,91,211,.10), rgba(11,91,211,.28)); }
+
+/* header: search + sell calculator side by side */
+.wow .hrow { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-start; }
+.wow .sellcalc { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; min-width: 300px; }
+.wow .sellcalc .lbl { cursor: help; }
+.wow .sellcalc .scctl { display: flex; gap: 6px; }
+.wow .sellcalc select { max-width: 280px; }
+.wow .sellcalc input[type=number] { width: 80px; }
+.wow .sellcalc .scout { font-size: var(--fs-ui); min-height: 1.3em; }
+.wow .sellcalc .scnet { color: var(--ifk-white, #fff); }
+.wow .sellcalc .scout [title] { cursor: help; }
+.wow .hrow .hsearch { flex: 0 1 360px; min-width: 260px; }
