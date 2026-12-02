@@ -13742,6 +13742,15 @@ null,
 "Binds when equipped",
 0
 ],
+"14464": [
+"Armor",
+"Cloth",
+64,
+59,
+"Chest",
+"Binds when equipped",
+0
+],
 "14465": [
 "Armor",
 "Cloth",
@@ -60458,6 +60467,15 @@ null,
 50,
 45,
 "Back",
+"Binds when equipped",
+0
+],
+"826": [
+"Weapon",
+"Axe",
+15,
+10,
+"Main Hand",
 "Binds when equipped",
 0
 ],
