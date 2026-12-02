@@ -969,6 +969,43 @@
     sel.value = rows.some((r) => r.id === WOW.id) ? String(WOW.id) : "";
     sel.onchange = () => { if (sel.value) select(+sel.value, false); };
   });
+  // header: sell calculator. Pick a held item, type a quantity: what it brings at today's lowest after the 5% cut, and against what it cost
+  WOW.sc = WOW.sc || { id: "", qty: "" };
+  dash.draw("sellcalc", (box) => {
+    if (D("ledger_pl").status !== "ok") { box.replaceChildren(); return; }
+    const rows = rowsOf("ledger_pl").filter((r) => r.qty > 0 && r.price != null).sort((a, b) => (b.value || 0) - (a.value || 0) || a.item.localeCompare(b.item));
+    const lbl = el$("span", "lbl", "Sell calculator");
+    lbl.title = "At today's lowest buyout per unit. The listing deposit is not included.";
+    const sel = el$("select"); sel.setAttribute("aria-label", "Item to sell");
+    const first = el$("option", "", rows.length ? "Pick an item" : "Nothing held yet"); first.value = "";
+    sel.append(first, ...rows.map((r) => { const o = el$("option", "", r.item + "  ×" + U.num(r.qty)); o.value = r.id; if (catMap().size) o.title = catText(r.id); return o; }));
+    const qty = el$("input"); qty.type = "number"; qty.min = "1"; qty.step = "1"; qty.placeholder = "Qty"; qty.setAttribute("aria-label", "Quantity");
+    const out = el$("div", "scout");
+    if (rows.some((r) => String(r.id) === String(WOW.sc.id))) { sel.value = String(WOW.sc.id); qty.value = WOW.sc.qty; } else WOW.sc = { id: "", qty: "" };
+    const calc = () => {
+      const r = rows.find((x) => String(x.id) === sel.value);
+      if (!r) { out.replaceChildren(); return; }
+      let q = Math.floor(+qty.value || 0);
+      if (q < 1) { q = r.qty; qty.value = q; }
+      WOW.sc = { id: sel.value, qty: qty.value };
+      const gross = r.price * q, net = Math.round(r.price * 0.95) * q;
+      const cost = r.qty ? Math.round(r.cost / r.qty * q) : 0, pl = net - cost;
+      const main = el$("b", "scnet"); main.append(U.coin(net, { trim: false }));
+      main.title = U.num(q) + " × " + U.coinText(r.price) + " = " + U.coinText(gross) + " before the cut" + (q > r.qty ? " (you hold " + U.num(r.qty) + ")" : "");
+      const parts = [main, el$("span", "sm muted", " after 5% cut")];
+      const vs = el$("span", "sm"); vs.append(" · ", U.coin(pl, { signed: true, tone: true, trim: true }), " vs paid");
+      vs.title = cost ? "What these " + U.num(q) + " cost you: " + U.coinText(cost) + " (collected and crafted units count as free)" : "Collected or crafted: they cost you nothing";
+      parts.push(vs);
+      if (r.vendor) { const v = el$("span", "sm muted"); v.append(" · vendor ", U.coin(r.vendor * q, { trim: true })); v.title = "What a vendor pays for " + U.num(q); parts.push(v); }
+      out.replaceChildren(...parts);
+    };
+    sel.onchange = () => { qty.value = ""; calc(); };
+    qty.oninput = () => { if (qty.value !== "") calc(); };
+    qty.onchange = calc;
+    const ctl = el$("div", "scctl"); ctl.append(sel, qty);
+    box.replaceChildren(lbl, ctl, out);
+    calc();
+  });
   dash.draw("pos_chips", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
     const rows = rowsS("ledger_pl");
