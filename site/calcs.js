@@ -72,15 +72,15 @@
   // What happened to items besides buying and selling on the AH (addon v0.5.0): vendored, used in crafting, used up, traded.
   dash.calc("item_flows", {
     title: "Where items went",
-    description: "Units per item that left your characters other than by an AH sale: vendored (minus buybacks), used in crafting, used up, traded, put in the guild bank. From the addon's events (v0.5.0 on).",
+    description: "Units per item that left your characters other than by an AH sale: vendored (minus buybacks), used in crafting, disenchanted, used up, traded, put in the guild bank; plus units made by crafting or disenchanting. From the addon's events (v0.5.0 on).",
     inputs: ["gamedb"],
     fn: (g) => {
       const db = g[0]; if (!db || !db.events) return [];
       const m = new Map();
       for (const e of Object.values(db.events)) {
-        const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", craft_made: "made", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
+        const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", craft_made: "made", disenchant: "disenchanted", de_made: "dmade", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
         if (!k || e.id == null) continue;
-        const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, made: 0, used: 0, traded: 0, guildbank: 0 };
+        const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, made: 0, disenchanted: 0, dmade: 0, used: 0, traded: 0, guildbank: 0 };
         r[k] += (e.kind === "buyback" ? -1 : 1) * (Number(e.qty) || 0);
         m.set(id, r);
       }
