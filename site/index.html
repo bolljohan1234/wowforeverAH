@@ -251,7 +251,7 @@
     <p class="note" data-draw="hd_msg"></p>
     <p class="note" data-draw="hold_note" data-source="holdings_saved hold_totals ledger_pl holdings_view"></p>
     <h4>Characters</h4>
-    <div class="scroll"><table class="tbl" data-source="holdings_chars" data-row-key="char"><thead><tr><th>Character</th><th>Class</th><th>Gold</th><th>Items</th><th>Items worth</th><th>Gold + items</th></tr></thead><tbody data-draw="hold_chars"></tbody></table></div>
+    <div class="scroll"><table class="tbl" data-tv="chars" data-source="holdings_chars" data-row-key="char"><thead><tr><th data-field="char">Character</th><th data-field="cls">Class</th><th data-field="money">Gold</th><th data-field="units">Items</th><th data-field="worth">Items worth</th><th data-field="total">Gold + items</th></tr></thead><tbody data-draw="hold_chars"></tbody></table></div>
     </details>
     <datalist id="itemlist" data-draw="itemlist"></datalist>
     <details class="fold" id="h-log" open><summary>Purchase log</summary>
