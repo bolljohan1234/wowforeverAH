@@ -48,6 +48,9 @@ def thin(snaps):
             continue
         seen.add(bucket); keep.append((t, rows))
     return keep
+# ---- price by hour of day, from ALL snapshots of the last 28 days (the thinned list above would favour the hours
+# where the 6-hourly buckets start); per item and UTC hour: mean lowest buyout and number of snapshots ----
+all_snaps = snaps
 snaps = thin(snaps)
 T = [s[0] for s in snaps]
 
@@ -88,6 +91,26 @@ hist_doc = {"rows": hist, "meta": [
 ]}
 json.dump(hist_doc, open(os.path.join(out, "history.json"), "w"), separators=(",", ":"))
 json.dump({"rows": [{"t": t * 1000} for t in T]}, open(os.path.join(out, "snaps.json"), "w"), separators=(",", ":"))
+cut = all_snaps[-1][0] - 28 * 24 * H if all_snaps else 0
+hsum, hcnt = {}, {}
+for t, rows in all_snaps:
+    if t < cut:
+        continue
+    h = (t // H) % 24
+    for i, r in rows.items():
+        mp = to_int(r.get("min_price"))
+        if not mp or r.get("num_listings") in ("0", "", None) or str(i) not in names:
+            continue
+        hsum.setdefault(i, [0] * 24)[h] += mp
+        hcnt.setdefault(i, [0] * 24)[h] += 1
+hrows = []
+for i in sorted(hsum):
+    c = hcnt[i]
+    if sum(1 for x in c if x) < 4:   # needs at least 4 different hours to say anything
+        continue
+    hrows.append({"id": i, "m": [round(hsum[i][h] / c[h]) if c[h] else None for h in range(24)], "c": c})
+json.dump({"rows": hrows, "meta": {"days": 28, "snapshots": sum(1 for t, _ in all_snaps if t >= cut)}}, open(os.path.join(out, "hourly.json"), "w"), separators=(",", ":"))
+print("hourly profiles:", len(hrows), "items from", sum(1 for t, _ in all_snaps if t >= cut), "snapshots")
 kept = {r["id"] for r in hist}
 vp = os.path.join(repo, "vendor.json")
 vendor = json.load(open(vp)) if os.path.exists(vp) else {}

@@ -8,7 +8,7 @@
 // Public auction house data comes from data/*.json next to this page (rebuilt by GitHub Actions after every collector run).
 // Your own data (holdings, gold, trades, professions, goal) is read straight from WoWForeverCompanion.lua on your PC and never leaves it.
 (function () {
-  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesprices", "expiredprices", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact"];
+  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesprices", "expiredprices", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact", "hourly"];
   const DS = new Map();      // dataset id -> {status, data, error}
   const CALC = new Map();    // calc id -> {inputs, fn}
   const CC = new Map();      // calc id -> cached result
@@ -89,6 +89,7 @@
 
   // ---------- your game file ----------
   set("gamedb", { status: "ok", data: [] });
+  const hm = (sec) => { const d = new Date(sec * 1000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   const day = (sec) => { const d = new Date(sec * 1000); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const E = (m) => window.LUA.entries(m);
   dash.calc("holdings_saved", {
@@ -171,7 +172,7 @@
           const vkey = "addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + vid + "|" + vq;
           if (seen.has(vkey)) continue;
           seen.add(vkey);
-          out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: Math.round(vu), qty: vq, date: day(Number(e.t) || Date.now() / 1000), how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
+          out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: Math.round(vu), qty: vq, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
           continue;
         }
         if (e.kind !== "buy" && e.kind !== "sell") continue;
@@ -183,7 +184,7 @@
         seen.add(key);
         // a sale is booked at what you received per item: the price minus the 5% auction cut
         const unit = e.kind === "sell" ? Math.round((total - (Number(e.cut) || 0)) / qty) : Math.round(total / qty);
-        out.push({ id: key, item: nm.get(id) || e.name || "Item " + id, item_id: id, unit: unit, qty: qty, date: day(Number(e.t) || Date.now() / 1000), how: e.kind === "sell" ? "sold" : "bought", src: "addon", char: e.char, key: key });
+        out.push({ id: key, item: nm.get(id) || e.name || "Item " + id, item_id: id, unit: unit, qty: qty, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "sell" ? "sold" : "bought", src: "addon", char: e.char, key: key });
       }
       return out;
     },

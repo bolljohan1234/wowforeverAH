@@ -133,7 +133,7 @@
   document.querySelectorAll("table[data-tv] tbody[data-draw]").forEach((tb) => { GROBS.observe(tb, { childList: true }); grpClick(tb, tb.closest("table").dataset.tv || tb.dataset.draw); });
 
   // ---------- category filter bar ----------
-  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
+  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "s_split", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
   function catChanged() { CAT_REDRAW.forEach((n) => dash.draw(n)); TVKEYS.forEach((k) => redrawTable(k)); }
   dash.draw("catsel", (el) => {
     // the variants list is read here, inside a drawing, so it loads once with the page; when it arrives the tables add their variant buttons
@@ -176,6 +176,43 @@
   });
   document.querySelectorAll(".chartbox[data-draw]").forEach((x) => chartRO.observe(x));
 
+  // ---------- expand button on every chart card: opens the card at 80% of the screen ----------
+  const EXPAND_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let modal = null;
+  function closeChart() {
+    if (!modal) return;
+    const { card, holder, ov, btn } = modal; modal = null;
+    holder.replaceWith(card); ov.remove(); document.body.classList.remove("cm-open");
+    btn.title = "Expand"; btn.setAttribute("aria-label", "Expand");
+  }
+  function openChart(card, btn) {
+    closeChart();
+    const fold = card.closest("details"), prev = card.previousElementSibling;
+    const titleEl = card.querySelector("h3,h4,summary") || (prev && prev.matches("h3,h4") ? prev : null) || (fold ? fold.querySelector(":scope > summary") : null);
+    const ov = el$("div", "chart-modal"), box = el$("div", "cm-box"), head = el$("div", "cm-head"), body = el$("div", "cm-body"), x = el$("button", "cm-close", "✕");
+    x.type = "button"; x.title = "Close (Esc)"; x.setAttribute("aria-label", "Close");
+    head.append(el$("span", "cm-title", titleEl ? titleEl.textContent.replace(/[▸▾]/g, "").trim() : "Chart"), x);
+    const holder = document.createComment("chart card");
+    card.replaceWith(holder); body.append(card); box.append(head, body); ov.append(box);
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+    (document.querySelector(".wow") || document.body).append(ov); document.body.classList.add("cm-open");   // inside the page root, so the card keeps its styles
+    btn.title = "Close"; btn.setAttribute("aria-label", "Close");
+    modal = { card: card, holder: holder, ov: ov, btn: btn };
+    x.addEventListener("click", closeChart);
+    ov.addEventListener("click", (e) => { if (e.target === ov) closeChart(); });
+    card.querySelectorAll(".chartbox[data-draw]").forEach((c) => dash.draw(c.dataset.draw));
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeChart(); });
+  document.querySelectorAll(".chartbox[data-draw]").forEach((cb) => {
+    // the card is the panel the chart sits in when it is the panel's only chart; otherwise a small frame around the chart
+    let card = cb.closest(".panel");
+    if (!card || card.querySelectorAll(".chartbox").length !== 1) { card = el$("div", "chartcard"); cb.replaceWith(card); card.append(cb); }
+    card.classList.add("has-expand");
+    const b = el$("button", "expand-btn"); b.type = "button"; b.title = "Expand"; b.setAttribute("aria-label", "Expand"); b.innerHTML = EXPAND_ICON;
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (modal && modal.card === card) closeChart(); else openChart(card, b); });
+    card.append(b);
+  });
+
   // ---------- "More" sections: redraw what is inside when opened (charts need their real width) ----------
   document.addEventListener("toggle", (e) => {
     const d = e.target;
@@ -184,9 +221,16 @@
   }, true);
 
   // ---------- tabs ----------
+  // Opportunities, Market and Crafting live under one "Upcoming features" tab, picked with the chips under the tabs
+  const UPCOMING = ["opps", "market", "margins"];
   function openTab(name) {
+    if (name === "upcoming") name = WOW.upSub || "opps";
+    const up = UPCOMING.includes(name);
+    if (up) WOW.upSub = name;
     document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== name; });
-    document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name || (up && b.dataset.tab === "upcoming"))));
+    const ub = document.querySelector(".upbar"); if (ub) ub.classList.toggle("off", !up);
+    document.querySelectorAll("[data-up]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.up === name)));
     const tb = document.querySelector(".timebar"); if (tb) tb.classList.toggle("off", !["portfolio", "explorer", "info"].includes(name));   // only tabs with time charts
     dash.setLink(name);
   }
@@ -195,6 +239,7 @@
     document.querySelectorAll("[data-subtab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.subtab === name)));
   }
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab)));
+  document.querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.up)));
   document.querySelectorAll("[data-subtab]").forEach((b) => b.addEventListener("click", () => openSub(b.dataset.subtab)));
   document.querySelectorAll("[data-morecols]").forEach((b) => b.addEventListener("click", () => {
     const t = document.querySelector('table[data-tv="' + b.dataset.morecols + '"]'); if (!t) return;
@@ -415,6 +460,11 @@
   }));
   setView();
   document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => { const [t, s] = b.dataset.goto.split(":"); openTab(t); if (s) openSub(s); }));
+  const scopeSel = document.getElementById("pfscope");
+  if (scopeSel) scopeSel.addEventListener("change", () => {
+    WOW.pfScope = scopeSel.value;
+    ["s_value", "s_profit", "s_iftoday", "s_split", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick"].forEach((n) => dash.draw(n));
+  });
   document.querySelectorAll("[data-pfscope]").forEach((b) => b.addEventListener("click", () => {
     WOW.pfScope = b.dataset.pfscope;
     document.querySelectorAll("[data-pfscope]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -440,6 +490,21 @@
       U.num(sumOf(rows, (r) => r.collected)), "", "", gold(sumOf(rows, (r) => r.real_total)), "", ""];
   };
   GSUM.sales = (rows) => ["Total", U.num(sumOf(rows, (r) => r.sold)), "", gold(sumOf(rows, (r) => r.revenue)), goldS(sumOf(rows, (r) => r.realized)), U.num(sumOf(rows, (r) => r.qty))];
+  const sourceOf = (r) => {
+    const f = (D("item_flows").status === "ok" ? rowsOf("item_flows") : []).find((x) => x.id === r.id) || {};
+    const b = r.bought || 0, made = f.made || 0, coll = Math.max(0, (r.collected || 0) - made);
+    const parts = [[b, "bought"], [made, "crafted"], [coll, "collected"]].filter((p) => p[0] > 0);
+    const kind = parts.length > 1 ? "mixed" : !parts.length ? "collected" : parts[0][1];
+    return { kind: kind, label: { bought: "Bought", crafted: "Crafted", collected: "Collected", mixed: "Mixed" }[kind], tip: parts.map((p) => U.num(p[0]) + " " + p[1]).join(" · ") || "No purchases recorded" };
+  };
+  const srcBadge = (r) => { const s = sourceOf(r), b = el$("span", "src src-" + s.kind, s.label); b.title = s.tip; return b; };
+  dash.draw("s_split", (el) => {
+    if (!ready(el, ["ledger_pl"])) return;
+    const L = rowsOf("ledger_pl").filter((r) => catOk(r.id));
+    const b = L.reduce((a, r) => a + (r.realized_b || 0), 0), c = L.reduce((a, r) => a + (r.realized_c || 0), 0);
+    if (WOW.pfScope !== "total" || (!b && !c)) { el.replaceChildren(); return; }
+    el.replaceChildren("bought ", U.coin(b, { signed: true, tone: true, trim: true }), " · crafted & collected ", U.coin(c, { signed: true, tone: true, trim: true }));
+  });
   dash.draw("ledger_rows", (tb) => {
     if (!ready(tb, ["ledger_pl", "advice", "latest", "trends", "portfolio"])) return;
     const Lm = new Map(rowsOf("latest").map((r) => [r.id, r])), Tm = new Map(rowsOf("trends").map((r) => [r.id, r])), Am = new Map(rowsOf("advice").map((r) => [r.id, r]));
@@ -459,7 +524,7 @@
     const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.paid, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
       (r) => (r.sold > 0 || r.paid > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
-    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.qty), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0),
+    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), r.qty > 0 ? U.num(r.qty) : el$("span", "muted", "0 (sold)"), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0),
       cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 ? U.coin(r.realized, { signed: true, tone: true }) : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
       r.dev7 == null ? "—" : pctNode(r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
@@ -472,7 +537,7 @@
   dash.draw("sales_rows", (tb) => {
     if (!ready(tb, ["ledger_pl"])) return;
     const rows = tv("sales", rowsS("ledger_pl").filter((r) => r.sold > 0), [(r) => r.item, (r) => r.sold, (r) => r.avg_sale, (r) => r.revenue, (r) => r.realized, (r) => r.qty], (r) => r.item);
-    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.sold), U.coin(r.avg_sale), U.coin(r.revenue), U.coin(r.realized, { signed: true, tone: true }), U.num(r.qty)], r.id))));
+    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), U.num(r.sold), U.coin(r.avg_sale), U.coin(r.revenue), U.coin(r.realized, { signed: true, tone: true }), U.num(r.qty)], r.id))));
     if (rows.length) tb.append(totRow(GSUM.sales(rows)));
   });
   GSUM.purch = (rows) => ["Total", U.num(sumOf(rows, (r) => r.bought)), "", gold(sumOf(rows, (r) => r.paid)), "", U.num(sumOf(rows, (r) => r.qty)), ""];
@@ -623,7 +688,13 @@
     tg.onclick = () => { WOW.pfOpen = !WOW.pfOpen; panel.hidden = !WOW.pfOpen; tg.setAttribute("aria-expanded", String(WOW.pfOpen)); if (WOW.pfOpen) find.focus(); };
     panel.append(find, bar, list); wrap.append(tg, panel); el.replaceChildren(wrap); applyFind();
   });
-  WOW.pfMode = "worth";   // worth only; price per unit against your avg buy price is the Explorer's price chart
+  // Worth (value of your units) or Price vs paid (lowest price per unit against your average buy price, dashed)
+  WOW.pfMode = "worth";
+  document.querySelectorAll("[data-pfmode]").forEach((b) => b.addEventListener("click", () => {
+    WOW.pfMode = b.dataset.pfmode;
+    document.querySelectorAll("[data-pfmode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    dash.draw("ch_pfseries");
+  }));
   // one time range for every time chart: 24 h, week or all time (from the first snapshot or first purchase, whichever is older), always ending now
   const TIME_CHARTS = ["ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs"];
   U.setTimeDomain(() => {
@@ -664,7 +735,11 @@
     if (times.length < 2) return U.empty(el, "Not enough snapshots in this period yet. Try a longer period.");
     // sums per series key and time
     const acc = new Map();   // key -> Map(t -> {v, q, n})
-    const add = (k, r) => { let m = acc.get(k); if (!m) acc.set(k, m = new Map()); let o = m.get(r.t); if (!o) m.set(r.t, o = { v: 0, q: 0, n: 0, pq: 0 }); if (r.value != null) { o.v += r.value; o.n++; o.pq += r.qty; } o.q += r.qty; };
+    // in Price vs paid, only the bought share of each item counts, so the market line and "paid" cover the same units
+    const FB = unit ? new Map(PL.map((r) => [r.id, r.fb || 0])) : null;
+    const add = (k, r) => { let m = acc.get(k); if (!m) acc.set(k, m = new Map()); let o = m.get(r.t); if (!o) m.set(r.t, o = { v: 0, q: 0, n: 0, pq: 0 });
+      const f = unit ? FB.get(r.id) || 0 : 1; if (unit && !f) return;
+      if (r.value != null) { o.v += r.value * f; o.n++; o.pq += r.qty * f; } o.q += r.qty * f; };
     const wantTotal = WOW.pf.has("total"), wantCls = new Set(), wantSub = new Set(), wantItem = new Set();
     for (const k of WOW.pf) { if (k.startsWith("c:")) wantCls.add(k.slice(2)); else if (k.startsWith("s:")) wantSub.add(k.slice(2)); else if (k[0] === "i") wantItem.add(+k.slice(1)); }
     const names = new Map();
@@ -676,7 +751,7 @@
       if (sub && wantSub.has(cls + "|" + sub)) add("s:" + cls + "|" + sub, r);
       if (wantItem.has(r.id)) add("i" + r.id, r);
     }
-    const toPts = (k) => { const m = acc.get(k); if (!m) return []; const pts = []; for (const t of times) { const o = m.get(t); if (o && o.n) pts.push({ t: t, v: unit ? o.v / Math.max(1, o.q) : o.v, q: o.q, pq: o.pq, one: k[0] === "i" }); } return pts; };
+    const toPts = (k) => { const m = acc.get(k); if (!m) return []; const pts = []; for (const t of times) { const o = m.get(t); if (o && o.n) pts.push({ t: t, v: unit ? o.v / Math.max(1, o.pq) : o.v, q: o.q, pq: o.pq, one: k[0] === "i" }); } return pts; };
     // hover: how many units the point covers and the price per unit (each for one item; the average per unit for Total and categories)
     const tipextra = (p) => { if (!(p.q > 0)) return null; const out = ["  · " + U.num(p.q) + (p.q === 1 ? " unit" : " units")]; if (p.pq > 0) out.push(" at ", U.coin(Math.round(p.v / p.pq), { trim: false }), p.one ? " each" : " avg per unit"); return out; };
     // per unit this is the avg buy price: what you paid divided by the bought units you still hold (collected units left out)
@@ -686,9 +761,9 @@
     let ci = 0; const nextCol = () => U.pal[ci++ % U.pal.length];
     const push = (label, k, color, paid, paidLabel, id) => {
       const ser = { id: id, label: label, color: color, pts: toPts(k), paid: paid }; series.push(ser);
-      if (paid != null) { refs.push({ label: paidLabel, v: paid, color: color }); avgOf.set(label, paid); }
+      if (paid != null) { refs.push({ label: paidLabel, v: paid, color: color, tag: unit ? "Paid " + U.coinText(Math.round(paid)) : null }); avgOf.set(label, paid); }
     };
-    if (wantTotal) { const pd = paidFor(() => true); push(unit ? "Total (average per unit)" : "Total", "total", nextCol(), pd, unit ? "Your avg buy price" : "What you still have invested"); }
+    if (wantTotal) { const pd = paidFor(() => true); push(unit ? "Total bought (lowest, average per unit)" : "Total", "total", nextCol(), pd, unit ? "Your avg buy price" : "What you still have invested"); }
     [...wantCls].sort().forEach((c) => { const pd = paidFor((r) => clsOf(r) === c); push(c, "c:" + c, nextCol(), pd, c + (unit ? ": your avg buy price" : ": what you have invested")); });
     [...wantSub].sort().forEach((sk) => { const pd = paidFor((r) => subOf(r) === sk); push(sk.replace("|", " › "), "s:" + sk, nextCol(), pd, sk.replace("|", " › ") + (unit ? ": your avg buy price" : ": what you have invested")); });
     [...wantItem].map((id) => [id, names.get(id) || "Item " + id]).sort((x, y) => x[1].localeCompare(y[1])).forEach(([id, nm]) => {
@@ -696,6 +771,7 @@
       const pd = p && p.qty > 0 ? (unit ? p.avg : p.cost > 0 ? p.cost : null) : null;
       push(nm, "i" + id, nextCol(), pd, nm + (unit ? ": your avg buy price" : ": what you have invested"), id);
     });
+    if (refs.length > 3) refs.forEach((r) => { r.tag = null; });
     U.lineChart(el, series, refs, { yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), tipextra: tipextra, deltas: true, aria: unit ? "Market price per unit over time against what you paid" : "Value of your positions over time" });
     const chg = (a, b) => (b > 0 ? (a - b) / b : null);
     const tb = el$("table", "tbl sumtab"), hd = el$("tr");
@@ -721,11 +797,11 @@
   });
   dash.draw("log_rows", (tb) => {
     if (!ready(tb, ["ledger_all"])) return;
-    const rows = tv("log", rowsOf("ledger_all").slice().reverse(), [(r) => r.date, (r) => r.item, (r) => r.how, (r) => r.qty, (r) => r.unit, null], (r) => r.item);
+    const rows = tv("log", rowsOf("ledger_all").slice().reverse(), [(r) => r.date + " " + (r.time || ""), (r) => r.item, (r) => r.how, (r) => r.qty, (r) => r.unit, null], (r) => r.item);
     tb.replaceChildren(...rows.map((r) => {
       const kind = r.how === "sold" || r.how === "vendored" ? "sell" : r.how === "collected" ? "coll" : "buy";
       const t = el$("span", "kind", ({ collected: "Collected", sold: "Sold", vendored: "Vendored", buyback: "Bought back" })[r.how] || "Bought");
-      const row = tr(r.key, [r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id);
+      const row = tr(r.key, [r.time ? r.date + " " + r.time : r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id);
       row.classList.add("lg-" + kind);
       return row;
     }));
@@ -1117,31 +1193,29 @@
   });
 
   // ---------- price by time of day ----------
+  // from hourly.json: every snapshot of the last 28 days (the price history itself is thinned, which favoured some hours)
+  const hourProfile = (id) => {
+    const r = rowsOf("hourly").find((x) => x.id === id); if (!r) return null;
+    const off = -new Date().getTimezoneOffset() / 60, byH = new Map();
+    for (let u = 0; u < 24; u++) if (r.c[u] && r.m[u] != null) byH.set(((u + off) % 24 + 24) % 24, { m: r.m[u], c: r.c[u] });
+    return byH;
+  };
   dash.draw("ch_hour", (el) => {
-    if (!ready(el, ["hist", "snaps"])) return;
+    if (!ready(el, ["hourly"])) return;
     if (waitSel()) return;
-    const S = itemSeries(WOW.id);
-    if (!S || !S.r) return U.empty(el, "No price history for this item yet.");
-    const byH = new Map();
-    S.T.forEach((t, k) => { const v = S.r.m[k]; if (v == null) return; const h = new Date(t).getHours(); if (!byH.has(h)) byH.set(h, []); byH.get(h).push(v); });
-    const all = [...byH.values()].flat();
-    if (all.length < 2) return U.empty(el, "Needs more snapshots.");
-    const mean = all.reduce((x, y) => x + y, 0) / all.length;
-    const rows = [...byH].sort((x, y) => x[0] - y[0]).map(([h, v]) => { const m = v.reduce((x, y) => x + y, 0) / v.length; return { label: String(h).padStart(2, "0") + ":00", v: m / mean - 1, color: m < mean ? "var(--color-ok)" : "var(--color-bad)", tip: [el$("div", "", String(h).padStart(2, "0") + ":00 · " + v.length + " snapshot(s)"), (() => { const d = el$("div", "", "Average lowest buyout "); d.append(U.coin(Math.round(m), { trim: false })); return d; })()] }; });
+    const byH = hourProfile(WOW.id);
+    if (!byH || byH.size < 2) return U.empty(el, "Needs snapshots from more hours of the day.");
+    let w = 0, sum = 0; byH.forEach((x) => { w += x.c; sum += x.m * x.c; });
+    const mean = sum / w;
+    const rows = [...byH].sort((x, y) => x[0] - y[0]).map(([h, x]) => ({ label: String(h).padStart(2, "0") + ":00", v: x.m / mean - 1, color: x.m < mean ? "var(--color-ok)" : "var(--color-bad)", tip: [el$("div", "", String(h).padStart(2, "0") + ":00 · " + x.c + " snapshot(s)"), (() => { const d = el$("div", "", "Average lowest buyout "); d.append(U.coin(x.m, { trim: false })); return d; })()] }));
     U.hbar(el, rows, { fmt: (v) => U.pct(v, true), aria: "Average price by hour of day against the item's average", empty: "" });
   });
   dash.draw("hour_note", (el) => {
-    if (D("hist").status !== "ok" || D("snaps").status !== "ok" || waitSel()) { el.textContent = ""; return; }
-    const S = itemSeries(WOW.id);
-    if (!S || !S.r) { el.textContent = ""; return; }
-    const byH = new Map(); let n = 0;
-    S.T.forEach((t, k) => { const v = S.r.m[k]; if (v == null) return; n++; const h = new Date(t).getHours(); if (!byH.has(h)) byH.set(h, []); byH.get(h).push(v); });
-    const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-    const mean = n ? avg([...byH.values()].flat()) : 0;
-    const hs = [...byH].map(([h, v]) => [h, avg(v) / mean - 1]).sort((x, y) => x[1] - y[1]);
-    const f = (h) => String(h).padStart(2, "0") + ":00";
-    const thin = n < 48 || byH.size < 12;
-    el.textContent = hs.length < 2 ? "Needs snapshots from more than one hour of the day." : thin ? "Too little data yet (" + n + " snapshots)." : "";
+    if (D("hourly").status !== "ok" || waitSel()) { el.textContent = ""; return; }
+    const byH = hourProfile(WOW.id);
+    if (!byH) { el.textContent = ""; return; }
+    let n = 0; byH.forEach((x) => { n += x.c; });
+    el.textContent = byH.size < 2 ? "Needs snapshots from more hours of the day." : n < 48 || byH.size < 12 ? "Too little data yet (" + n + " snapshots)." : "";
   });
 
   // ---------- stack check ----------
