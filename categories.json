@@ -7505,6 +7505,15 @@ null,
 null,
 0
 ],
+"129": [
+"Armor",
+"Cloth",
+1,
+0,
+"Feet",
+null,
+0
+],
 "12958": [
 "Recipe",
 "Alchemy",
@@ -31598,6 +31607,15 @@ null,
 null,
 0
 ],
+"2463": [
+"Armor",
+"Leather",
+37,
+32,
+"Chest",
+null,
+0
+],
 "2464": [
 "Armor",
 "Leather",
@@ -45458,6 +45476,15 @@ null,
 null,
 0
 ],
+"38": [
+"Armor",
+"Miscellaneous",
+1,
+0,
+"Shirt",
+null,
+0
+],
 "3800": [
 "Armor",
 "Leather",
@@ -50003,6 +50030,15 @@ null,
 "Binds when equipped",
 0
 ],
+"47": [
+"Armor",
+"Cloth",
+1,
+0,
+"Feet",
+null,
+0
+],
 "4700": [
 "Armor",
 "Leather",
@@ -50929,6 +50965,15 @@ null,
 "Non-equippable",
 null,
 1
+],
+"49": [
+"Armor",
+"Miscellaneous",
+1,
+0,
+"Shirt",
+null,
+0
 ],
 "4951": [
 "Armor",
