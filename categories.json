@@ -26864,6 +26864,15 @@ null,
 null,
 0
 ],
+"18610": [
+"Weapon",
+"Sword",
+6,
+1,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "18631": [
 "Trade Goods",
 "Parts",
@@ -27419,6 +27428,15 @@ null,
 58,
 53,
 "Feet",
+"Binds when equipped",
+0
+],
+"19057": [
+"Armor",
+"Plate",
+61,
+56,
+"Hands",
 "Binds when equipped",
 0
 ],
