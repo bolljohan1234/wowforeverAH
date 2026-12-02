@@ -503,10 +503,10 @@
   };
   const sourceOf = (r) => {
     const f = (D("item_flows").status === "ok" ? rowsOf("item_flows") : []).find((x) => x.id === r.id) || {};
-    const b = r.bought || 0, made = f.made || 0, coll = Math.max(0, (r.collected || 0) - made);
-    const parts = [[b, "bought"], [made, "crafted"], [coll, "collected"]].filter((p) => p[0] > 0);
+    const b = r.bought || 0, made = f.made || 0, dm = f.dmade || 0, coll = Math.max(0, (r.collected || 0) - made - dm);
+    const parts = [[b, "bought"], [made, "crafted"], [dm, "disenchanted"], [coll, "collected"]].filter((p) => p[0] > 0);
     const kind = parts.length > 1 ? "mixed" : !parts.length ? "collected" : parts[0][1];
-    return { kind: kind, label: { bought: "Bought", crafted: "Crafted", collected: "Collected", mixed: "Mixed" }[kind], tip: parts.map((p) => U.num(p[0]) + " " + p[1]).join(" · ") || "No purchases recorded" };
+    return { kind: kind, label: { bought: "Bought", crafted: "Crafted", disenchanted: "Disenchanted", collected: "Collected", mixed: "Mixed" }[kind], tip: parts.map((p) => U.num(p[0]) + " " + p[1]).join(" · ") || "No purchases recorded" };
   };
   const srcBadge = (r) => { const s = sourceOf(r), b = el$("span", "src src-" + s.kind, s.label); b.title = s.tip; return b; };
   dash.draw("s_split", (el) => {
@@ -581,7 +581,7 @@
     const fl = new Map(rowsOf("item_flows").map((f) => [f.id, f]));
     const sold = new Map(rowsOf("ledger_all").filter((l) => l.how === "sold").reduce((m, l) => m.set(l.id, (m.get(l.id) || 0) + l.qty), new Map()));
     // where the units you no longer hold went: sold on the AH, vendored, used in crafting, used up, traded (addon v0.5.0 on)
-    const went = (r) => { const f = fl.get(r.id) || {}, parts = [["sold", sold.get(r.id)], ["vendored", f.vendored], ["crafted", f.crafted], ["used", f.used], ["traded", f.traded], ["guild bank", f.guildbank]].filter((p) => p[1] > 0); return parts.map((p) => U.num(p[1]) + " " + p[0]).join(" · "); };
+    const went = (r) => { const f = fl.get(r.id) || {}, parts = [["sold", sold.get(r.id)], ["vendored", f.vendored], ["crafted", f.crafted], ["disenchanted", f.disenchanted], ["used", f.used], ["traded", f.traded], ["guild bank", f.guildbank]].filter((p) => p[1] > 0); return parts.map((p) => U.num(p[1]) + " " + p[0]).join(" · "); };
     const rows = tv("purch", rowsS("ledger_pl").filter((r) => r.bought > 0).map((r) => Object.assign({}, r, { last: last.get(r.id) || "", went: went(r) })), [(r) => r.item, (r) => r.bought, (r) => r.avg, (r) => r.paid, (r) => r.last, (r) => r.qty, (r) => r.went], (r) => r.item);
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.bought), U.coin(r.avg), U.coin(r.paid), r.last || "—", U.num(r.qty), r.went ? el$("span", "sm", r.went) : el$("span", "muted", "—")], r.id))));
     if (rows.length) tb.append(totRow(GSUM.purch(rows)));

@@ -309,6 +309,7 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .src { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; font-size: var(--fs-label); font-weight: 600; line-height: 1.5; vertical-align: 1px; cursor: help; }
 .wow .src-bought { color: #8fb8ff; background: rgba(110, 160, 255, .13); }
 .wow .src-crafted { color: #d6a8ff; background: rgba(190, 130, 255, .14); }
+.wow .src-disenchanted { color: #7fdbe8; background: rgba(110, 210, 230, .13); }
 .wow .src-collected { color: #b9c2cf; background: rgba(185, 194, 207, .11); }
 .wow .src-mixed { color: #e6c35c; background: rgba(230, 195, 92, .13); }
 .wow .tile .split { display: block; margin-top: 2px; }
