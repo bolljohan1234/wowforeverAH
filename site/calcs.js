@@ -78,9 +78,9 @@
       const db = g[0]; if (!db || !db.events) return [];
       const m = new Map();
       for (const e of Object.values(db.events)) {
-        const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
+        const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", craft_made: "made", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
         if (!k || e.id == null) continue;
-        const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, used: 0, traded: 0, guildbank: 0 };
+        const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, made: 0, used: 0, traded: 0, guildbank: 0 };
         r[k] += (e.kind === "buyback" ? -1 : 1) * (Number(e.qty) || 0);
         m.set(id, r);
       }
@@ -123,8 +123,9 @@
     inputs: ["ledger_saved"],
     fn: (fromPage) => {
       const out = [];
-      fromPage.forEach((r) => out.push({ key: "p" + r.id, how: ["collected", "sold", "vendored", "buyback"].includes(r.how) ? r.how : "bought", item: r.item, id: Number(r.item_id), unit: Number(r.unit) || 0, qty: Number(r.qty), date: r.date, doc: r.id, src: r.src || "" }));
-      return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+      fromPage.forEach((r) => out.push({ key: "p" + r.id, how: ["collected", "sold", "vendored", "buyback"].includes(r.how) ? r.how : "bought", item: r.item, id: Number(r.item_id), unit: Number(r.unit) || 0, qty: Number(r.qty), date: r.date, time: r.time || "", doc: r.id, src: r.src || "" }));
+      const at = (r) => r.date + " " + (r.time || "00:00");   // oldest first, by date and time
+      return out.sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : 0));
     },
   });
 

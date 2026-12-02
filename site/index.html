@@ -21,12 +21,11 @@
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="portfolio" aria-selected="true">Portfolio</button>
-    <button type="button" role="tab" data-tab="opps" aria-selected="false">Opportunities</button>
-    <button type="button" role="tab" data-tab="market" aria-selected="false">Market</button>
-    <button type="button" role="tab" data-tab="margins" aria-selected="false">Crafting</button>
     <button type="button" role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
     <button type="button" role="tab" data-tab="info" aria-selected="false">Info</button>
+    <button type="button" role="tab" data-tab="upcoming" aria-selected="false" title="Opportunities, Market and Crafting: still being built">Upcoming features</button>
   </nav>
+  <div class="tbar upbar chips off" role="group" aria-label="Upcoming features"><button type="button" class="chip" data-up="opps" aria-pressed="false">Opportunities</button><button type="button" class="chip" data-up="market" aria-pressed="false">Market</button><button type="button" class="chip" data-up="margins" aria-pressed="false">Crafting</button></div>
   <div class="tbar catbar" data-draw="catsel" data-source="cats variants"></div>
   <div class="tbar timebar chips" role="group" aria-label="Time range for every chart"><span class="lbl">Charts</span><button type="button" class="chip" data-pfrange="24h" aria-pressed="false">24 h</button><button type="button" class="chip" data-pfrange="week" aria-pressed="false">Week</button><button type="button" class="chip" data-pfrange="all" aria-pressed="true">All time</button></div>
 
@@ -35,13 +34,13 @@
     <h2 id="h-portfolio">My investments</h2>
     <div class="tiles hero">
       <button type="button" class="tile" data-tile="worth" aria-pressed="true" title="Everything you hold (soulbound left out) at today's lowest buyout"><span class="lbl">Net Worth</span><b class="big dash-skeleton" data-draw="s_value" data-source="portfolio" data-field="value" data-row="0">—</b></button>
-      <button type="button" class="tile" data-tile="after" aria-pressed="false" title="Everything received from sales (after the 5% cut) minus everything paid for purchases. Underneath: plus everything you hold, sold today after the cut."><span class="lbl">Profit</span><b class="big dash-skeleton" data-draw="s_profit" data-source="portfolio" data-field="realized" data-row="0">—</b><span class="sm">if sold today: <b class="dash-skeleton" data-draw="s_iftoday" data-source="portfolio" data-field="profit_today" data-row="0">—</b></span></button>
+      <button type="button" class="tile" data-tile="after" aria-pressed="false" title="Everything received from sales (after the 5% cut) minus everything paid for purchases. Underneath: plus everything you hold, sold today after the cut."><span class="lbl">Profit</span><b class="big dash-skeleton" data-draw="s_profit" data-source="portfolio" data-field="realized" data-row="0">—</b><span class="sm">if sold today: <b class="dash-skeleton" data-draw="s_iftoday" data-source="portfolio" data-field="profit_today" data-row="0">—</b></span><span class="sm split" data-draw="s_split" data-source="ledger_pl"></span></button>
       <button type="button" class="tile" data-goto="info:inputs" title="Gold on all characters. Underneath: gold plus Net Worth"><span class="lbl">Gold now</span><b class="big" data-draw="g_now" data-source="gold_saved">—</b><span class="sm">with items: <b data-draw="g_net" data-source="gold_saved portfolio">—</b></span></button>
       <button type="button" class="tile" data-goto="info:inputs" title="Your gold comes from the game file (Info, Inputs)"><span class="lbl">Goal progress</span><b class="big" data-draw="g_goal" data-source="gold_saved goal_saved">—</b><span class="sm">needs <b data-draw="g_pace" data-source="gold_saved goal_saved">—</b></span></button>
     </div>
     <section class="tiledetail" id="h-positions" aria-labelledby="h-pos">
     <h4 id="h-pos" data-draw="pos_title">—</h4>
-    <div class="tbar"><input class="tfilter" data-tv="pos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_pos"></span><button type="button" class="btn sm morebtn" data-morecols="pos" aria-pressed="false"><span class="off">More columns</span><span class="on">Fewer columns</span></button></div>
+    <div class="tbar"><input class="tfilter" data-tv="pos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Show</span><select id="pfscope" aria-label="Which items to show"><option value="total">All items</option><option value="invested">Bought</option><option value="collected">Crafted &amp; collected</option></select></label><span class="sm" data-draw="tv_pos"></span><button type="button" class="btn sm morebtn" data-morecols="pos" aria-pressed="false"><span class="off">More columns</span><span class="on">Fewer columns</span></button></div>
     <div class="scroll">
       <table class="tbl hidex view-worth" data-tv="pos" data-source="ledger_pl portfolio" data-row-key="item">
         <thead><tr><th data-field="item">Item</th><th data-field="qty" title="Units you hold">Qty held</th><th data-field="price" title="The cheapest listing per unit right now">Lowest now</th><th data-field="med" title="The middle listed price per unit right now">Median now</th><th data-field="avg" title="What you paid per unit on average (collected units excluded)">Your avg buy price</th><th data-field="paid" title="Everything you paid for this item">Paid total</th><th data-field="value" title="Your units at the lowest price now, before the 5% cut">Worth</th><th title="This item's part of your Net Worth">Share</th><th title="All your units sold at the lowest price now, after the 5% auction cut">After 5% cut (total)</th><th data-field="vendor" title="What an NPC vendor pays per unit">Vendor value (each)</th><th data-field="vendor_value" title="What an NPC vendor would pay for all the units you hold">Vendor value (total)</th><th data-field="realized" title="Received from sales (after the 5% cut) minus everything paid">Profit</th><th title="Profit plus the units you hold, sold at today's lowest price after the 5% cut">Profit if sold today</th><th title="Profit if sold today as a share of Paid total">Profit %</th><th title="Today's lowest price against its normal price (average over 7 days at most)">vs normal</th><th title="Change in the lowest price over about 24 hours">24 h</th><th title="A rule-of-thumb read: hold, sell or add more">Hold or sell?</th><th data-field="collected" title="Units you got for free (gathered, looted, crafted)">Collected</th><th title="One copper under the cheapest listing, so you are first in line">List at</th><th title="What you receive per unit after the 5% cut (or the vendor price if a vendor pays more)">After cut each</th><th title="What you would receive for all your units at the List at price">Realistic total</th><th title="Your units divided by how many the whole market sells per day">Days to sell</th><th>Sale note</th></tr></thead>
@@ -55,6 +54,7 @@
       <section class="panel" aria-labelledby="h-pie"><h3 id="h-pie">Share of portfolio</h3>
         <div class="chips" role="group" aria-label="Share by"><button type="button" class="chip" data-piemode="money" aria-pressed="true">Money invested</button><button type="button" class="chip" data-piemode="units" aria-pressed="false">Number of items</button><button type="button" class="chip" data-piemode="cat" aria-pressed="false">Money by category</button></div><div class="chartbox" data-source="ledger_pl" data-draw="ch_pie"></div></section>
       <section class="panel" aria-labelledby="h-pfseries"><h3 id="h-pfseries">Value over time</h3>
+        <div class="chips" role="group" aria-label="What to draw"><button type="button" class="chip" data-pfmode="worth" aria-pressed="true" title="What your units are worth at the lowest price">Worth</button><button type="button" class="chip" data-pfmode="unit" aria-pressed="false" title="Lowest price per unit over time against your average buy price (dashed)">Price vs paid</button></div>
         <div class="chips" data-draw="pfchips"></div>
         <div class="chartbox" data-source="pf_items ledger_pl" data-draw="ch_pfseries"></div></section>
     </div>
@@ -112,7 +112,7 @@
     </details>
     <details class="fold" id="h-ex-hour" open><summary>Price by time of day</summary>
     <p class="note" data-draw="hour_note"></p>
-    <div class="chartbox" data-source="hist snaps" data-draw="ch_hour"></div>
+    <div class="chartbox" data-source="hourly" data-draw="ch_hour"></div>
 
     </details>
     <details class="fold" id="h-ex-stack" open><summary>Stack check: buying or selling many units</summary>

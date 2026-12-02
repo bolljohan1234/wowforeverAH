@@ -78,6 +78,12 @@
   }
   const line$ = (t) => el$("div", "", t);
   // width the chart may really use: the box minus its padding and border
+  // in the expanded view (80% of the screen) a chart takes the height that is left under it
+  const fitH = (el, def) => {
+    const box = el.closest(".cm-body"); if (!box) return def;
+    const left = box.getBoundingClientRect().bottom - el.getBoundingClientRect().top - 48;
+    return Math.max(def, Math.round(left));
+  };
   const availW = (el) => { const cs = getComputedStyle(el); return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0); };
   const ICON = { of: null }; // set by the page: item id -> icon data URL
   // Faint glowing outline on whatever is highlighted
@@ -96,7 +102,7 @@
     series = series.map((s) => Object.assign({}, s, { pts: s.pts.filter((p) => p.t >= t0 && p.t <= t1) }));
     const all = series.flatMap((s) => s.pts);
     if (!all.length) return empty(el, "No data in this time range.");
-    const W = Math.max(280, availW(el)), Hh = (o.height || 240) + 14;
+    const W = Math.max(280, availW(el)), Hh = fitH(el, (o.height || 240) + 14);
     const vals = all.map((p) => p.v).concat((ref || []).map((r) => r.v));
     let lo = o.zero ? 0 : d3.min(vals), hi = d3.max(vals);
     const pad = (hi - lo) * 0.12 || hi * 0.15 || 1;
@@ -192,7 +198,7 @@
     slices = slices.filter((s) => s.v > 0);
     if (!slices.length) return empty(el, o.empty || "No data yet.");
     const total = d3.sum(slices, (s) => s.v);
-    const size = Math.min(210, Math.max(140, Math.floor(availW(el) * 0.44)));
+    const size = el.closest(".cm-body") ? Math.max(210, Math.min(Math.floor(availW(el) * 0.44), fitH(el, 210))) : Math.min(210, Math.max(140, Math.floor(availW(el) * 0.44)));
     const svg = d3.create("svg").attr("class", "wow-chart").attr("width", size).attr("height", size).attr("viewBox", [0, 0, size, size]).attr("role", "img").attr("aria-label", o.aria || "Pie chart");
     const g = svg.append("g").attr("transform", "translate(" + size / 2 + "," + size / 2 + ")");
     const arc = d3.arc().innerRadius(size * 0.2).outerRadius(size / 2 - 4);
@@ -220,7 +226,7 @@
   // pts: [{x,y,label}], opts: {xfmt,yfmt,xlabel,ylabel,label(n)}
   function scatter(el, pts, o) {
     if (!pts.length) return empty(el, o.empty || "No data yet.");
-    const W = Math.max(280, availW(el)), Hh = o.height || 300, m = { l: 52, r: 16, t: 28, b: 40 };
+    const W = Math.max(280, availW(el)), Hh = fitH(el, o.height || 300), m = { l: 52, r: 16, t: 28, b: 40 };
     const xe = d3.extent(pts, (p) => p.x), ye = d3.extent(pts, (p) => p.y);
     const x = d3.scaleLinear(o.xdomain || [Math.min(xe[0], 0), Math.max(xe[1], 0) || 1], [m.l, W - m.r]).nice();
     const ylo = o.ylog ? Math.max(1, Math.pow(10, Math.floor(Math.log10(Math.max(1, ye[0]))))) : 0;
@@ -252,7 +258,7 @@
   // runs: [{t,result,run,snap_t,note}] -> dots on a time axis
   function timeline(el, runs, o) {
     if (!runs.length) return empty(el, "No runs recorded yet.");
-    const W = Math.max(280, availW(el)), Hh = 124, m = { l: 72, r: 40, t: 14, b: 42 };
+    const W = Math.max(280, availW(el)), Hh = fitH(el, 124), m = { l: 72, r: 40, t: 14, b: 42 };
     const [t0, t1] = TIME.domain ? TIME.domain() : [d3.min(runs, (r) => r.t), Math.max(d3.max(runs, (r) => r.t), Date.now())];
     runs = runs.filter((r) => r.t >= t0 && r.t <= t1);
     const x = d3.scaleTime([new Date(t0), new Date(t1)], [m.l, W - m.r]);

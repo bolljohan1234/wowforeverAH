@@ -67,6 +67,8 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .catbar.off { display: none; }
 .wow .timebar { margin: -4px 0 10px; }
 .wow .timebar.off { display: none; }
+.wow .upbar { margin: -4px 0 10px; }
+.wow .upbar.off { display: none; }
 .wow p.note:empty { display: none; }
 .wow .catbar select { min-width: 190px; }
 .wow ul.checklist { list-style: none; padding: 0; margin: 6px 0 14px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-text); color: var(--color-fg-muted); }
@@ -303,3 +305,32 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow tr.lg-buy > td, .wow tr.lg-sell > td { transition: background-color .15s ease; }
 .wow tr.lg-buy:hover > td { background: rgba(240, 122, 118, .12); }
 .wow tr.lg-sell:hover > td { background: rgba(95, 207, 147, .13); }
+
+/* where an item came from: small badge after its name (breakdown on hover) */
+.wow .src { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; font-size: var(--fs-label); font-weight: 600; line-height: 1.5; vertical-align: 1px; cursor: help; }
+.wow .src-bought { color: #8fb8ff; background: rgba(110, 160, 255, .13); }
+.wow .src-crafted { color: #d6a8ff; background: rgba(190, 130, 255, .14); }
+.wow .src-collected { color: #b9c2cf; background: rgba(185, 194, 207, .11); }
+.wow .src-mixed { color: #e6c35c; background: rgba(230, 195, 92, .13); }
+.wow .tile .split { display: block; margin-top: 2px; }
+.wow .srcsel { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; }
+.wow .srcsel select { padding: 3px 6px; }
+
+/* expand button (top right of every chart card) and the 80% view */
+.wow .has-expand { position: relative; }
+.wow .chartcard { position: relative; }
+.wow .expand-btn { position: absolute; top: 8px; right: 8px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .10); background: rgba(20, 24, 32, .72); color: var(--color-fg-muted, #9aa4b5); cursor: pointer; opacity: .75; transition: opacity .15s, color .15s, border-color .15s; }
+.wow .expand-btn:hover, .wow .expand-btn:focus-visible { opacity: 1; color: #e6c35c; border-color: rgba(230, 195, 92, .55); }
+.wow .chartcard > .expand-btn { top: 0; right: 0; }
+body.cm-open { overflow: hidden; }
+.wow .chart-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(5, 7, 11, .72); backdrop-filter: blur(2px); animation: cmFade .15s ease; }
+.wow .chart-modal .cm-box { width: 80vw; height: 80vh; display: flex; flex-direction: column; background: #121722; border: 1px solid rgba(230, 195, 92, .28); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+.wow .chart-modal .cm-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.wow .chart-modal .cm-title { font-weight: 600; font-size: 16px; color: #e8ecf2; }
+.wow .chart-modal .cm-close { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .12); background: transparent; color: #b9c2cf; cursor: pointer; }
+.wow .chart-modal .cm-close:hover { color: #e6c35c; border-color: rgba(230, 195, 92, .55); }
+.wow .chart-modal .cm-body { flex: 1; overflow: auto; padding: 12px 16px; }
+.wow .chart-modal .cm-body > .panel { margin: 0; border: 0; background: transparent; box-shadow: none; }
+.wow .chart-modal .cm-body .expand-btn { display: none; }
+@keyframes cmFade { from { opacity: 0; } to { opacity: 1; } }
