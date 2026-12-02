@@ -335,3 +335,6 @@ body.cm-open { overflow: hidden; }
 @keyframes cmFade { from { opacity: 0; } to { opacity: 1; } }
 
 .wow .chartbox .sw.mark { transform: rotate(45deg) scale(.8); border-radius: 1px; }
+
+.wow .qtyh { cursor: help; border-bottom: 1px dotted rgba(185, 194, 207, .45); }
+.wow .chartbox .sumwrap { max-height: 300px; overflow-y: auto; }

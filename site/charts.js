@@ -166,7 +166,7 @@
     const tip = tooltip(el, svg, (t) => [line$(daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
       const k = s.pts.findIndex((q) => q.t === t), p = s.pts[k];
       if (!p && marks.some((m) => m.at === t)) return null;
-      const row = line$(s.label + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
+      const row = line$(s.label + (daily ? " (day average)" : "") + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
       if (o.tipextra && p) { const ex = o.tipextra(p); if (ex) row.append(...ex); }
       if (o.deltas && p) {
         const d = (b) => { const v = b && b.v > 0 ? (p.v - b.v) / b.v : null; const sp = el$("span", "", pct(v, true)); if (v) sp.dataset.tone = v > 0 ? "up" : "down"; return sp; };

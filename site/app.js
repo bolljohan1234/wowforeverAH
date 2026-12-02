@@ -326,7 +326,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
@@ -490,6 +490,17 @@
       U.num(sumOf(rows, (r) => r.collected)), "", "", gold(sumOf(rows, (r) => r.real_total)), "", ""];
   };
   GSUM.sales = (rows) => ["Total", U.num(sumOf(rows, (r) => r.sold)), "", gold(sumOf(rows, (r) => r.revenue)), goldS(sumOf(rows, (r) => r.realized)), U.num(sumOf(rows, (r) => r.qty))];
+  const PLACES = ["bags", "bank", "mail", "AH", "equipped"];
+  const holders = () => {
+    const m = new Map();
+    for (const c of rowsOf("holdings_tradeable")) for (const [k, v] of Object.entries(c.items || {})) {
+      const id = Number(k), n = v.reduce((a, b) => a + b, 0); if (!n) continue;
+      if (!m.has(id)) m.set(id, []);
+      m.get(id).push({ who: c.char.replace(/-[^-]+$/, ""), n: n, where: v.map((q, i) => (q ? q + " " + PLACES[i] : "")).filter(Boolean).join(", ") });
+    }
+    m.forEach((a) => a.sort((x, y) => y.n - x.n));
+    return m;
+  };
   const sourceOf = (r) => {
     const f = (D("item_flows").status === "ok" ? rowsOf("item_flows") : []).find((x) => x.id === r.id) || {};
     const b = r.bought || 0, made = f.made || 0, coll = Math.max(0, (r.collected || 0) - made);
@@ -524,7 +535,14 @@
     const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.paid, (r) => r.sold, (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
       (r) => (r.sold > 0 || r.paid > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
-    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), r.qty > 0 ? U.num(r.qty) : el$("span", "muted", r.sold > 0 ? "0 (sold)" : "0 (used)"), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
+    const HM = D("holdings_tradeable").status === "ok" ? holders() : new Map();
+    const qtyCell = (r) => {
+      if (!(r.qty > 0)) return el$("span", "muted", r.sold > 0 ? "0 (sold)" : "0 (used)");
+      const s = el$("span", "qtyh", U.num(r.qty)), h = HM.get(r.id);
+      if (h && h.length) s.title = h.map((x) => x.who + ": " + U.num(x.n) + " (" + x.where + ")").join("\n");
+      return s;
+    };
+    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
       cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 ? U.coin(r.realized, { signed: true, tone: true }) : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
       r.dev7 == null ? "—" : pctNode(r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
@@ -732,7 +750,7 @@
     for (const l of rowsOf("ledger_all")) {
       if (l.id !== id || !(l.unit > 0) || !["bought", "sold", "vendored"].includes(l.how)) continue;
       const t = new Date(l.date + "T" + (l.time || "12:00") + ":00").getTime(), buy = l.how === "bought";
-      out.push({ t: t, v: l.unit, color: buy ? "#e6c35c" : "#5fcf93", legend: buy ? "Your purchases" : "Your sales",
+      out.push({ id: id, t: t, v: l.unit, color: buy ? "#f07a76" : "#5fcf93", legend: buy ? "Your purchases" : "Your sales",
         lines: [prefix + (buy ? "Bought " : l.how === "vendored" ? "Vendored " : "Sold ") + U.num(l.qty) + " × ", U.coin(l.unit, { trim: false }), (buy ? "" : " (received)") + " · " + l.date + (l.time ? " " + l.time : "")] });
     }
     return out;
@@ -781,7 +799,7 @@
     // hover: how many units the point covers and the price per unit (each for one item; the average per unit for Total and categories)
     const tipextra = (p) => {
       if (!(p.q > 0)) return null;
-      const out = ["  · " + U.num(Math.round(p.q)) + (Math.round(p.q) === 1 ? " unit" : " units")];
+      const n = Math.round(p.q), out = ["  · " + U.num(n) + (unit ? (n === 1 ? " bought unit held" : " bought units held") : n === 1 ? " unit" : " units")];
       if (!unit && p.pq > 0) out.push(" at ", U.coin(Math.round(p.v / p.pq), { trim: false }), p.one ? " each" : " avg per unit");   // in Price vs paid the value already is per unit
       return out;
     };
@@ -794,25 +812,41 @@
       const ser = { id: id, label: label, color: color, pts: toPts(k), paid: paid }; series.push(ser);
       if (paid != null) { refs.push({ label: paidLabel, v: paid, color: color, tag: unit ? "Paid " + U.coinText(Math.round(paid)) : null }); avgOf.set(label, paid); }
     };
-    if (wantTotal) { const pd = paidFor(() => true); push(unit ? "Total bought (lowest, average per unit)" : "Total", "total", nextCol(), pd, unit ? "Your avg buy price" : "What you still have invested"); }
-    [...wantCls].sort().forEach((c) => { const pd = paidFor((r) => clsOf(r) === c); push(c, "c:" + c, nextCol(), pd, c + (unit ? ": your avg buy price" : ": what you have invested")); });
-    [...wantSub].sort().forEach((sk) => { const pd = paidFor((r) => subOf(r) === sk); push(sk.replace("|", " › "), "s:" + sk, nextCol(), pd, sk.replace("|", " › ") + (unit ? ": your avg buy price" : ": what you have invested")); });
     const single = (wantTotal ? 1 : 0) + wantCls.size + wantSub.size + wantItem.size === 1;
+    const names2 = (nm) => unit ? [single ? "Lowest now" : nm + ": lowest", single ? "Bought for (average)" : nm + ": bought for (average)"] : [single ? "Worth" : nm + ": worth", single ? "Paid in total" : nm + ": paid"];
+    if (wantTotal) { const pd = paidFor(() => true), [a, b] = names2("Total"); push(unit && single ? "Lowest now (average per bought unit)" : a, "total", nextCol(), pd, b); }
+    [...wantCls].sort().forEach((c) => { const pd = paidFor((r) => clsOf(r) === c), [a, b] = names2(c); push(a, "c:" + c, nextCol(), pd, b); });
+    [...wantSub].sort().forEach((sk) => { const pd = paidFor((r) => subOf(r) === sk), [a, b] = names2(sk.replace("|", " › ")); push(a, "s:" + sk, nextCol(), pd, b); });
     const marks = [];
     [...wantItem].map((id) => [id, names.get(id) || "Item " + id]).sort((x, y) => x[1].localeCompare(y[1])).forEach(([id, nm]) => {
       const p = PL.find((r) => r.id === id);
       const pd = p && p.qty > 0 ? (unit ? p.avg : p.cost > 0 ? p.cost : null) : null;
-      const col = nextCol();
-      if (unit) {
-        push(single ? "Lowest now" : nm + ": lowest", "i" + id, col, pd, single ? "Bought for (average)" : nm + ": bought for (average)", id);
-        tradeMarks(id, single ? "" : nm + ": ").forEach((k) => marks.push(k));
-      } else push(nm, "i" + id, col, pd, nm + ": what you have invested", id);
+      const col = nextCol(), [a, b] = names2(nm);
+      push(a, "i" + id, col, pd, b, id);
+      const ser = series[series.length - 1];
+      tradeMarks(id, single ? "" : nm + ": ").forEach((k) => {
+        if (!unit) {   // Worth: the marker sits on the worth line that day (or, before tracking, at what you had paid so far)
+          const near = ser.pts.reduce((b2, q) => (!b2 || Math.abs(q.t - k.t) < Math.abs(b2.t - k.t) ? q : b2), null);
+          k.v = near && Math.abs(near.t - k.t) < 36 * 3600e3 ? near.v : rowsOf("ledger_all").filter((l) => l.id === id && l.how === "bought" && new Date(l.date + "T" + (l.time || "12:00") + ":00").getTime() <= k.t).reduce((s2, l) => s2 + l.qty * l.unit, 0);
+        }
+        marks.push(k);
+      });
     });
     if (refs.length > 3) refs.forEach((r) => { r.tag = null; });
-    U.lineChart(el, series, refs, { marks: marks, yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), tipextra: tipextra, deltas: true, aria: unit ? "Market price per unit over time against what you paid" : "Value of your positions over time" });
+    // many lines in Price vs paid: each item as % above or below what you paid, so they share one scale and one break-even line
+    const asPct = unit && series.length > 3;
+    if (asPct) {
+      const chartSeries = series.filter((s) => s.paid > 0).map((s) => Object.assign({}, s, { label: s.label.replace(/: lowest$/, ""), pts: s.pts.map((p) => Object.assign({}, p, { raw: p.v, v: p.v / s.paid - 1 })) }));
+      const paidOf = new Map(series.map((s) => [s.id, s.paid]));
+      const pm = marks.filter((k) => paidOf.get(k.id) > 0).map((k) => Object.assign({}, k, { v: k.v / paidOf.get(k.id) - 1 }));
+      U.lineChart(el, chartSeries, [{ label: "What you paid (break-even)", v: 0, color: "#e6c35c", tag: "Break-even" }], { marks: pm, yfmt: (v) => U.pct(v, true), tipfmt: (v) => U.pct(v, true),
+        tipextra: (p) => ["  · lowest ", U.coin(Math.round(p.raw), { trim: false })], aria: "Each item's lowest price against what you paid for it" });
+    } else U.lineChart(el, series, refs, { marks: marks, yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), tipextra: tipextra, deltas: true, aria: unit ? "Market price per unit over time against what you paid" : "Value of your positions over time" });
     const chg = (a, b) => (b > 0 ? (a - b) / b : null);
     const tb = el$("table", "tbl sumtab"), hd = el$("tr");
-    ["", unit ? "Market per unit now" : "Now", "vs last", "vs start"].concat(unit ? ["Your avg buy price", "Market vs yours"] : ["vs paid"]).forEach((t) => hd.append(el$("th", "", t)));
+    const lastSnap = rowsOf("snaps").length ? U.when(rowsOf("snaps")[rowsOf("snaps").length - 1].t).slice(11) : "";
+    [["", ""], [unit ? "Lowest now" : "Worth now", "The latest snapshot" + (lastSnap ? " (" + lastSnap + ")" : "") + ", not the day's average shown in the chart"], ["vs last", "Against the snapshot before"], ["vs start", "Against the first snapshot"]]
+      .concat(unit ? [["Bought for (average)", ""], ["Now vs bought", ""]] : [["vs paid", ""]]).forEach(([t, ti]) => { const h = el$("th", "", t); if (ti) h.title = ti; hd.append(h); });
     const th = el$("thead"); th.append(hd); const bd = el$("tbody");
     series.forEach((s) => {
       if (!s.pts.length) return;
@@ -820,7 +854,7 @@
       const sw = el$("i", "sw"); sw.style.background = s.color;
       const name = el$("span"); name.append(sw);
       if (s.id != null) { const ic = iconImg(s.id); if (ic) name.append(ic, " "); name.dataset.tip = s.id; }
-      name.append(document.createTextNode(s.label));
+      name.append(document.createTextNode(single ? s.label : s.label.replace(/: (lowest|worth)$/, "")));
       const cell = (p) => { if (!p) return "—"; const v = chg(last.v, p.v); return v == null ? "—" : pctNode(v); };
       const cells = [name, U.coin(last.v), cell(prev), cell(first)];
       const m = avgOf.get(s.label);
@@ -829,7 +863,7 @@
       bd.append(tr(null, cells));
     });
     tb.append(th, bd);
-    const sc = el$("div", "scroll"); sc.append(tb);
+    const sc = el$("div", "scroll sumwrap"); sc.append(tb);   // long lists scroll inside the card
     el.append(sc);
   });
   dash.draw("log_rows", (tb) => {
@@ -877,7 +911,7 @@
   });
   dash.draw("hold_chars", (tb) => {
     if (!ready(tb, ["holdings_chars"])) return;
-    const rows = rowsOf("holdings_chars");
+    const rows = tv("chars", rowsOf("holdings_chars"), [(r) => r.char, (r) => CLASS[r.cls] || "", (r) => r.money, (r) => r.units, (r) => r.worth, (r) => r.money + r.worth], (r) => r.char);
     tb.replaceChildren(...rows.map((r) => tr(r.char, [r.char.replace(/-.*/, ""), CLASS[r.cls] || "—", U.coin(r.money, { trim: true }), U.num(r.units), U.coin(r.worth, { trim: true }), U.coin(r.money + r.worth, { trim: true })])));
     if (rows.length) tb.append(totRow(["Total", "", U.coin(sumOf(rows, (r) => r.money), { trim: true }), U.num(sumOf(rows, (r) => r.units)), U.coin(sumOf(rows, (r) => r.worth), { trim: true }), U.coin(sumOf(rows, (r) => r.money + r.worth), { trim: true })]));
   });
