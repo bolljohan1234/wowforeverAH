@@ -17,5 +17,5 @@
    "text": "We’ve added this section to the previous post.\nUser Interface and Accessibility\n- Swing Timer bar will no longer fade out due to distance until the swing finishes.\n- When combined bag is enabled, the background art of the inventory slots are updated to show which bag the slot is from.\n- Fixed an issue where Nameplates did not display Elite enemy status.\n- Debuff icons on the Nameplate can now be clicked through.\n- Spellbook and Talents frame now opens at the same height as other panels.\n- Combat mode for the Spellbook frame has been reduced in size.\n- PvP scoreboard display has been updated.\n- Killing a player while at Honor cap will no longer show honor gained in floating text or chat messages.\n- While in keybinds menu, hovering over an action bar keybind will now highlight the button on the action bar."
   }
  ],
- "checked_utc": "2026-12-02T08:27:18Z"
+ "checked_utc": "2026-12-02T12:14:34Z"
 }
