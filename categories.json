@@ -10169,6 +10169,15 @@ null,
 null,
 0
 ],
+"13899": [
+"Armor",
+"Miscellaneous",
+20,
+0,
+"Chest",
+null,
+0
+],
 "139": [
 "Armor",
 "Cloth",
@@ -40433,6 +40442,15 @@ null,
 35,
 30,
 "Head",
+"Binds when equipped",
+0
+],
+"277055": [
+"Armor",
+"Cloth",
+35,
+30,
+"Shoulder",
 "Binds when equipped",
 0
 ],
