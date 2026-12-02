@@ -9089,6 +9089,15 @@ null,
 null,
 0
 ],
+"13365": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "13367": [
 "Consumable",
 "Other",
@@ -33641,6 +33650,15 @@ null,
 null,
 0
 ],
+"251927": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "251928": [
 "Miscellaneous",
 "Junk",
@@ -40370,6 +40388,15 @@ null,
 35,
 30,
 "Head",
+"Binds when equipped",
+0
+],
+"277053": [
+"Armor",
+"Leather",
+35,
+30,
+"Shoulder",
 "Binds when equipped",
 0
 ],
