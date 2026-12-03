@@ -5516,6 +5516,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12003": [
+"Consumable",
+"Food & Drink",
+55,
+0,
+"Non-equippable",
+null,
+0
+],
 "12004": [
 "Armor",
 "Miscellaneous",
@@ -44726,6 +44735,15 @@ null,
 37,
 32,
 "Waist",
+null,
+0
+],
+"3594": [
+"Armor",
+"Cloth",
+37,
+32,
+"Wrist",
 null,
 0
 ],
