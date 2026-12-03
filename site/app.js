@@ -1012,6 +1012,28 @@
     box.replaceChildren(lbl, ctl, out);
     calc();
   });
+  // header: profession / item cooldowns per character, counting down (from the addon, v0.5.6)
+  const cdLeft = (ms) => { const m = Math.ceil(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + "d " : "") + (d || h ? h + "h " : "") + mm + "m"; };
+  dash.draw("cooldowns", (box) => {
+    const rows = D("cooldowns_saved").status === "ok" ? rowsOf("cooldowns_saved").slice() : [];
+    if (!rows.length) { box.replaceChildren(); return; }
+    rows.sort((a, b) => (a.ready || 0) - (b.ready || 0) || a.name.localeCompare(b.name));
+    const lbl = el$("span", "lbl", "Cooldowns");
+    const list = el$("div", "cdlist");
+    const paint = () => {
+      const now = Date.now();
+      list.replaceChildren(...rows.map((r) => {
+        const row = el$("div", "cdrow"), left = r.ready - now, ok = !(left > 0);
+        const who = r.char.replace(/-[^-]+$/, "");
+        row.append(el$("span", "cdname", r.name), el$("span", "sm muted", " · " + who + " · "), (() => { const b = el$("b", "cdleft", ok ? "Ready" : cdLeft(left)); if (ok) b.dataset.tone = "up"; return b; })());
+        row.title = (ok ? "Ready" : "Ready at " + U.when(r.ready)) + (r.dur ? " · cooldown " + cdLeft(r.dur * 1000) : "") + " · read in game " + (r.at ? U.when(r.at) : "–");
+        return row;
+      }));
+    };
+    paint();
+    clearInterval(WOW.cdTimer); WOW.cdTimer = setInterval(() => { if (box.isConnected) paint(); else clearInterval(WOW.cdTimer); }, 30000);
+    box.replaceChildren(lbl, list);
+  });
   dash.draw("pos_chips", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
     const rows = rowsS("ledger_pl");

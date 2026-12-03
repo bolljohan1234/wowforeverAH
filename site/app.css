@@ -359,3 +359,11 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .sellcalc .scnet { color: var(--ifk-white, #fff); }
 .wow .sellcalc .scout [title] { cursor: help; }
 .wow .hrow .hsearch { flex: 0 1 360px; min-width: 260px; }
+
+/* header: cooldown timers */
+.wow .cdbox { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; min-width: 220px; }
+.wow .cdbox .cdlist { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-ui); }
+.wow .cdbox .cdrow { cursor: help; white-space: nowrap; }
+.wow .cdbox .cdname { color: var(--ifk-white, #fff); }
+.wow .cdbox .cdleft { color: var(--gold-text, #fff); font-variant-numeric: tabular-nums; }
+.wow .cdbox .cdleft[data-tone="up"] { color: var(--color-ok); }
