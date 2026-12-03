@@ -149,6 +149,19 @@
       return [...best].map(([p, lvl]) => ({ id: p, p: p, lvl: lvl, src: "addon" }));
     },
   });
+  // profession and item cooldowns per character (addon v0.5.6: chars[name].cd[key] = {name, ready (epoch s, 0 = ready), dur, at})
+  dash.calc("cooldowns_saved", {
+    inputs: ["gamedb"],
+    fn: (g) => {
+      const db = g[0]; if (!db) return [];
+      const out = [];
+      for (const [name, c] of E(db.chars)) for (const [k, v] of E(c.cd)) {
+        if (!v || typeof v !== "object") continue;
+        out.push({ id: name + "|" + k, char: name, cls: c.class || null, key: k, name: String(v.name || k), ready: (Number(v.ready) || 0) * 1000, dur: Number(v.dur) || null, at: (Number(v.at) || 0) * 1000 });
+      }
+      return out;
+    },
+  });
   dash.calc("goal_saved", {
     inputs: ["gamedb"],
     fn: (g) => { const db = g[0], G = db && db.legacy && db.legacy.goal; return G && Number(G.target) > 0 ? [{ id: "goal", target: Number(G.target), by: G.by || "" }] : []; },
