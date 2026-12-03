@@ -10214,6 +10214,15 @@ null,
 null,
 0
 ],
+"13898": [
+"Armor",
+"Miscellaneous",
+50,
+0,
+"Chest",
+null,
+0
+],
 "13899": [
 "Armor",
 "Miscellaneous",
@@ -41585,6 +41594,15 @@ null,
 18,
 13,
 "Main Hand",
+"Binds when equipped",
+0
+],
+"2822": [
+"Weapon",
+"Sword",
+18,
+13,
+"Two-Hand",
 "Binds when equipped",
 0
 ],
