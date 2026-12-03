@@ -6029,6 +6029,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1212": [
+"Miscellaneous",
+"Junk",
+15,
+0,
+"Non-equippable",
+null,
+0
+],
 "1213": [
 "Armor",
 "Leather",
@@ -23084,6 +23093,15 @@ null,
 null,
 0
 ],
+"15903": [
+"Weapon",
+"Fist Weapon",
+25,
+20,
+"Main Hand",
+null,
+0
+],
 "15905": [
 "Weapon",
 "Fist Weapon",
@@ -23098,6 +23116,15 @@ null,
 "Fist Weapon",
 15,
 10,
+"Off Hand",
+null,
+0
+],
+"15907": [
+"Weapon",
+"Fist Weapon",
+25,
+20,
 "Off Hand",
 null,
 0
