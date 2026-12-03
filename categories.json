@@ -7289,6 +7289,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12798": [
+"Weapon",
+"Axe",
+63,
+58,
+"One-Hand",
+"Binds when equipped",
+0
+],
 "12799": [
 "Trade Goods",
 "Other",
@@ -40652,6 +40661,24 @@ null,
 "Binds when equipped",
 0
 ],
+"277049": [
+"Armor",
+"Mail",
+35,
+30,
+"Shoulder",
+"Binds when equipped",
+0
+],
+"277050": [
+"Armor",
+"Leather",
+35,
+30,
+"Head",
+"Binds when equipped",
+0
+],
 "277052": [
 "Armor",
 "Leather",
@@ -53540,6 +53567,15 @@ null,
 null,
 0
 ],
+"6150": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "6179": [
 "Armor",
 "Cloth",
@@ -59651,6 +59687,15 @@ null,
 null,
 0
 ],
+"8089": [
+"Armor",
+"Plate",
+50,
+45,
+"Feet",
+null,
+0
+],
 "809": [
 "Weapon",
 "Sword",
@@ -59658,6 +59703,15 @@ null,
 45,
 "Main Hand",
 "Binds when equipped",
+0
+],
+"8091": [
+"Armor",
+"Plate",
+50,
+45,
+"Hands",
+null,
 0
 ],
 "8093": [
