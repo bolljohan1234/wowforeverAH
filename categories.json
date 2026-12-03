@@ -9125,6 +9125,15 @@ null,
 null,
 0
 ],
+"13366": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "13367": [
 "Consumable",
 "Other",
@@ -58686,6 +58695,15 @@ null,
 33,
 "Main Hand",
 "Binds when equipped",
+0
+],
+"778": [
+"Weapon",
+"Axe",
+7,
+2,
+"Main Hand",
+null,
 0
 ],
 "7786": [
