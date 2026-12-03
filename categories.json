@@ -15074,6 +15074,15 @@ null,
 "Binds when equipped",
 0
 ],
+"147": [
+"Armor",
+"Cloth",
+1,
+1,
+"Legs",
+null,
+0
+],
 "1470": [
 "Container",
 "Bag",
@@ -48680,6 +48689,15 @@ null,
 null,
 0
 ],
+"44": [
+"Armor",
+"Cloth",
+1,
+1,
+"Legs",
+null,
+0
+],
 "4400": [
 "Trade Goods",
 "Parts",
@@ -49181,6 +49199,15 @@ null,
 35,
 0,
 "Bag",
+null,
+0
+],
+"45": [
+"Armor",
+"Miscellaneous",
+1,
+0,
+"Shirt",
 null,
 0
 ],
@@ -53231,6 +53258,15 @@ null,
 1,
 0,
 "Shirt",
+null,
+0
+],
+"6123": [
+"Armor",
+"Cloth",
+1,
+1,
+"Chest",
 null,
 0
 ],
