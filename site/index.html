@@ -21,6 +21,7 @@
     </div>
   </header>
   <div class="gamefile" id="gamefile"></div>
+  <div class="gamefile" id="addonsync"></div>
   <div class="strip" data-source="runs_summary snaps ladder" data-draw="status_strip"></div>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
@@ -303,7 +304,8 @@
           <li>Collected from Blizzard about once an hour.</li>
           <li>The site rebuilds after each collection; an open page checks every 5 minutes.</li>
           <li>Header <b>Prices from HH:MM</b> = how fresh they are.</li>
-          <li>In-game tooltips: Prices.lua or your own <b>Scan AH</b>, whichever is newer.</li>
+          <li>Header <b>Addon prices</b>: this page writes the newest Prices.lua into your addon folder (checked every 5 minutes while open).</li>
+          <li>In-game tooltips: Prices.lua (loaded at <code>/reload</code> or login) or your own <b>Scan AH</b>, whichever is newer.</li>
         </ul></section>
         <section><h3>Your own data</h3><ul>
           <li>Holdings, gold, trades, crafting, cooldowns.</li>
