@@ -302,5 +302,76 @@
   window.addEventListener("focus", again);
   document.addEventListener("visibilitychange", again);
   setInterval(again, 20000);
+
+  // ---------- addon prices: the page writes the newest Prices.lua into the addon folder (picked once, read + write) ----------
+  // The addon cannot reach the internet; WoW loads Prices.lua at the next /reload or login.
+  const canDir = "showDirectoryPicker" in window;
+  const A = { dir: null, state: "none", msg: "", fileT: 0, siteT: 0, wroteAt: 0, busy: false };
+  const stampOf = (text) => { const m = /\bt = (\d+),/.exec(text.slice(0, 2000)); return m ? Number(m[1]) : 0; };
+  const hmA = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+  async function syncPrices(ask) {
+    if (!A.dir || A.busy) return;
+    A.busy = true;
+    try {
+      let p = await A.dir.queryPermission({ mode: "readwrite" });
+      if (p !== "granted" && ask) p = await A.dir.requestPermission({ mode: "readwrite" });
+      if (p !== "granted") { A.state = "ask"; return; }
+      try { await A.dir.getFileHandle("WoWForeverCompanion.toc"); }
+      catch (e) { A.state = "error"; A.msg = "This is not the WoWForeverCompanion folder"; return; }
+      let cur = "";
+      try { cur = await (await (await A.dir.getFileHandle("Prices.lua")).getFile()).text(); } catch (e) { cur = ""; }
+      A.fileT = stampOf(cur);
+      const r = await fetch("data/Prices.lua?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("The site has no Prices.lua yet");
+      const text = await r.text();
+      A.siteT = stampOf(text);
+      if (!A.siteT) throw new Error("The site's Prices.lua has no time stamp");
+      if (A.siteT > A.fileT) {
+        const w = await (await A.dir.getFileHandle("Prices.lua", { create: true })).createWritable();
+        await w.write(text); await w.close();
+        A.fileT = A.siteT; A.wroteAt = Date.now();
+      }
+      A.state = "ok"; A.msg = "";
+    } catch (e) { A.state = "error"; A.msg = e && e.message ? e.message : String(e); }
+    finally { A.busy = false; paintA(); }
+  }
+  async function pickDir() {
+    try {
+      const d = await window.showDirectoryPicker({ id: "wowaddon", mode: "readwrite" });
+      A.dir = d; await IDB.put("addondir", d);
+      await syncPrices(true);
+    } catch (e) { if (e && e.name !== "AbortError") { A.state = "error"; A.msg = e.message; paintA(); } }
+  }
+  async function forgetDir() { await IDB.del("addondir"); A.dir = null; A.state = "none"; paintA(); }
+  function paintA() {
+    const el = document.getElementById("addonsync");
+    if (!el || !canDir) { if (el) el.replaceChildren(); return; }
+    const span = (cls, t) => { const s = document.createElement("span"); s.className = cls; s.textContent = t; return s; };
+    const kids = [span("lbl", "Addon prices")];
+    if (A.state === "ok") {
+      const s = span("pill", "✓ Prices.lua from " + hmA(A.fileT * 1000)); s.dataset.tone = "up";
+      s.title = "Written into your addon folder" + (A.wroteAt ? " " + hmA(A.wroteAt) : "") + ". Updated by this page whenever newer prices arrive. The game loads them at /reload or login.";
+      kids.push(s, btn("Forget the folder", forgetDir));
+    } else if (A.state === "ask") {
+      kids.push(btn("Allow updating addon prices", () => syncPrices(true)));
+    } else {
+      if (A.state === "error") { const s = span("pill", "Could not update: " + A.msg); s.dataset.tone = "down"; kids.push(s); }
+      const b = btn("Connect the addon folder", pickDir);
+      b.title = "Pick the WoWForeverCompanion folder (C:\\Users\\<you>\\WoWAddon\\WoWForeverCompanion) and allow editing on every visit.";
+      kids.push(b);
+    }
+    el.replaceChildren(...kids);
+  }
+  async function bootA() {
+    paintA();
+    if (!canDir) return;
+    try { A.dir = (await IDB.get("addondir")) || null; } catch (e) { A.dir = null; }
+    if (A.dir) await syncPrices(false);
+    paintA();
+  }
+  const againA = () => { if (document.visibilityState === "visible" && A.dir) syncPrices(false); };
+  window.addEventListener("focus", againA);
+  setInterval(againA, 5 * 60000);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootA); else bootA();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

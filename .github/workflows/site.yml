@@ -65,6 +65,7 @@ jobs:
           mkdir -p site/data
           python tools/build_dashboard_data.py . site/data
           python tools/news_impact.py . site/data || echo '{"rows":[]}' > site/data/news_impact.json
+          python tools/build_prices_lua.py . site/data/Prices.lua
           ls -la site/data
       - name: Stamp the page's own files with this version (browsers fetch new code at once instead of an old cached copy)
         if: steps.check.outputs.skip != 'true'
