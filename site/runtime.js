@@ -140,6 +140,17 @@
       return [{ t: Number(s.t) * 1000, auctions: s.auctions || null, p: p }];
     },
   });
+  // prices seen when you searched or browsed the AH (addon v0.5.7): seen[item id] = {lowest, units, listings, time}
+  dash.calc("seen_saved", {
+    inputs: ["gamedb"],
+    fn: (g) => {
+      const s = g[0] && g[0].seen;
+      if (!s) return [];
+      const p = new Map();
+      for (const [id, v] of E(s)) { const a = Array.isArray(v) ? v : [1, 2, 3, 4].map((i) => v[i]); if (Number(a[0]) > 0 && Number(a[3]) > 0) p.set(Number(id), { min: Number(a[0]), qty: Number(a[1]) || null, n: Number(a[2]) || null, t: Number(a[3]) * 1000 }); }
+      return p.size ? [{ p: p }] : [];
+    },
+  });
   dash.calc("skills_saved", {
     inputs: ["gamedb"],
     fn: (g) => {

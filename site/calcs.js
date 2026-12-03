@@ -13,17 +13,20 @@
   dash.calc("latest", {
     title: "Latest prices",
     description: "Newest prices: one row per item that has listings. From your own AH scan (addon) when it is newer than the collector's newest snapshot, otherwise from that snapshot.",
-    inputs: ["hist", "snaps", "names", "scan_saved"],
-    fn: (history, snaps, names, scan) => {
+    inputs: ["hist", "snaps", "names", "scan_saved", "seen_saved"],
+    fn: (history, snaps, names, scan, seen) => {
       const K = snaps.length;
       if (!K) return [];
       const last = K - 1, tNow = snaps[last].t;
       const nm = new Map(names.map((r) => [r.id, r.name])), vd = new Map(names.map((r) => [r.id, r.vendor == null ? null : Number(r.vendor)])), qm = new Map(names.map((r) => [r.id, r.q == null ? null : Number(r.q)]));
-      const out = [], S = scan[0] && scan[0].t > tNow ? scan[0] : null;   // items your scan did not see keep Blizzard's newest price
+      const out = [], S = scan[0] && scan[0].t > tNow ? scan[0] : null, SEEN = seen[0] ? seen[0].p : null;   // items your scan did not see keep Blizzard's newest price
       for (const r of history) {
         const base = { q: qm.has(r.id) ? qm.get(r.id) : null, id: r.id, name: nm.get(r.id) || "Item " + r.id, vendor: vd.has(r.id) ? vd.get(r.id) : null, sold: r.o[last], exp: r.x[last] };
         const s = S ? S.p.get(r.id) : null;
-        if (s && s[0] > 0) {
+        const v = SEEN ? SEEN.get(r.id) : null;   // a price seen at the AH (search or browse) wins when it is the newest
+        if (v && v.t > Math.max(tNow, S ? S.t : 0)) {
+          out.push(Object.assign(base, { min: v.min, med: r.d[last] != null ? r.d[last] : v.min, qty: v.qty != null ? v.qty : r.q[last], n: v.n != null ? v.n : r.n[last], t: v.t, src: "seen" }));
+        } else if (s && s[0] > 0) {
           out.push(Object.assign(base, { min: s[0], med: s[5] != null ? s[5] : r.d[last] != null ? r.d[last] : s[0], qty: s[3], n: s[4], t: S.t, src: "scan", scan: s }));
         } else {
           if (r.m[last] == null) continue;
