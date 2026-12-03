@@ -367,3 +367,12 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .cdbox .cdname { color: var(--ifk-white, #fff); }
 .wow .cdbox .cdleft { color: var(--gold-text, #fff); font-variant-numeric: tabular-nums; }
 .wow .cdbox .cdleft[data-tone="up"] { color: var(--color-ok); }
+
+/* Info > How it updates */
+.wow .howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md, 14px); margin-top: 8px; }
+.wow .howto section { background: var(--color-bg-raised, rgba(255,255,255,.03)); border: 1px solid var(--color-border, rgba(255,255,255,.1)); border-left: 3px solid var(--ifk-blue, #0b5bd3); border-radius: 6px; padding: 10px 14px; }
+.wow .howto h3 { margin: 0 0 6px; font-size: var(--fs-head); }
+.wow .howto ul { margin: 0; padding-left: 18px; font-size: var(--fs-text); line-height: 1.55; }
+.wow .howto p { margin: 0; font-size: var(--fs-body); }
+.wow .howto code { background: rgba(61,139,253,.15); padding: 0 4px; border-radius: 3px; }
+.wow .howto .howto-rule { border-left-color: var(--ifk-white, #fff); }

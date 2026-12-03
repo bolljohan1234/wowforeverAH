@@ -248,6 +248,7 @@
     <nav class="tabs sub" role="tablist" aria-label="Info sections">
       <button type="button" role="tab" data-subtab="inputs" aria-selected="true">Inputs</button>
       <button type="button" role="tab" data-subtab="runs" aria-selected="false">Runs &amp; snapshots</button>
+      <button type="button" role="tab" data-subtab="howto" aria-selected="false">How it updates</button>
     </nav>
 
     <div id="sub-inputs" data-subpanel="inputs">
@@ -294,6 +295,33 @@
       <div class="scroll"><table class="tbl" data-source="unnamed" data-row-key="id">
         <thead><tr><th>Item ID</th><th>Lowest now</th><th>Listings</th><th>Units</th></tr></thead>
         <tbody data-draw="unnamed_rows"></tbody></table></div>
+    </div>
+
+    <div id="sub-howto" data-subpanel="howto" hidden>
+      <div class="howto">
+        <section><h3>AH prices</h3><ul>
+          <li>Collected from Blizzard about once an hour.</li>
+          <li>The site rebuilds after each collection; an open page checks every 5 minutes.</li>
+          <li>Header <b>Prices from HH:MM</b> = how fresh they are.</li>
+          <li>In-game tooltips: Prices.lua or your own <b>Scan AH</b>, whichever is newer.</li>
+        </ul></section>
+        <section><h3>Your own data</h3><ul>
+          <li>Holdings, gold, trades, crafting, cooldowns.</li>
+          <li>Recorded while you play, written to disk only at <code>/reload</code>, logout or <b>Save for website</b>.</li>
+          <li>The site reads the file every 20 seconds.</li>
+          <li>Until you save, the site shows your last save.</li>
+          <li>Header <b>Your game file … saved HH:MM</b> = last save.</li>
+          <li>A character updates only while played. Bank, mailbox and AH need one visit each.</li>
+        </ul></section>
+        <section><h3>Addon updates</h3><ul>
+          <li>Claude writes new versions into your AddOns folder.</li>
+          <li><code>/reload</code> loads them; what they record shows after the next save.</li>
+        </ul></section>
+        <section><h3>Website updates</h3><ul>
+          <li>Live about 2 minutes after Claude merges. Press F5.</li>
+        </ul></section>
+        <section class="howto-rule"><h3>Quick rule</h3><p><code>/reload</code> (or <b>Save for website</b>) → wait 20 s → look.</p></section>
+      </div>
     </div>
 
   </section>
