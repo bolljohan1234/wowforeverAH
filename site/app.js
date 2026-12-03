@@ -520,7 +520,7 @@
     if (!ready(tb, ["ledger_pl", "advice", "latest", "trends", "portfolio"])) return;
     const Lm = new Map(rowsOf("latest").map((r) => [r.id, r])), Tm = new Map(rowsOf("trends").map((r) => [r.id, r])), Am = new Map(rowsOf("advice").map((r) => [r.id, r]));
     const tot = (rowsS("portfolio")[0] || {}).value || 0;
-    const base = rowsS("ledger_pl").filter((r) => r.qty > 0 || r.sold > 0 || r.paid > 0).map((r) => {   // everything held, sold or paid for (bought and used up too, so the totals match the Profit tile), with worth, profit, the hold-or-sell read and the realistic sale value
+    const base = rowsS("ledger_pl").filter((r) => r.qty > 0 || (WOW.tile === "after" && (r.sold > 0 || r.paid > 0))).map((r) => {   // Net Worth: only what you hold; Profit: also sold or used-up items   // everything held, sold or paid for (bought and used up too, so the totals match the Profit tile), with worth, profit, the hold-or-sell read and the realistic sale value
       const L = Lm.get(r.id), T = Tm.get(r.id) || {}, A = Am.get(r.id), vend = r.vendor || 0, held = r.qty > 0 && r.value != null;
       const listAt = L ? Math.max(1, L.min - 1) : null, net = listAt ? Math.round(listAt * 0.95) : 0, useV = vend > net, each = useV ? vend : net;
       const days = T.sold_day > 0 && r.qty > 0 ? r.qty / T.sold_day : null;
