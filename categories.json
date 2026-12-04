@@ -6074,6 +6074,15 @@ null,
 null,
 0
 ],
+"1218": [
+"Weapon",
+"Mace",
+21,
+16,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "12184": [
 "Trade Goods",
 "Cooking",
@@ -13253,6 +13262,15 @@ null,
 31,
 26,
 "Feet",
+"Binds when equipped",
+0
+],
+"1440": [
+"Weapon",
+"Mace",
+19,
+14,
+"Main Hand",
 "Binds when equipped",
 0
 ],
