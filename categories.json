@@ -7271,6 +7271,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12783": [
+"Weapon",
+"Dagger",
+63,
+58,
+"One-Hand",
+"Binds when equipped",
+0
+],
 "12792": [
 "Weapon",
 "Mace",
@@ -36900,6 +36909,15 @@ null,
 0
 ],
 "260817": [
+"Consumable",
+"Explosives",
+60,
+1,
+"Non-equippable",
+null,
+0
+],
+"260818": [
 "Consumable",
 "Explosives",
 60,
