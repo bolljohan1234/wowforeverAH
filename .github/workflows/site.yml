@@ -71,8 +71,8 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: |
           V=$(git rev-parse --short HEAD)
-          sed -i -E 's#(href|src)="(runtime\.css|app\.css|luaparse\.js|runtime\.js|calcs\.js|charts\.js|app\.js)"#\1="\2?v='"$V"'"#g' site/index.html
-          grep -n '?v=' site/index.html
+          sed -i -E 's#(href|src)="(runtime\.css|app\.css|luaparse\.js|runtime\.js|calcs\.js|charts\.js|app\.js|fund\.css|fund\.js)"#\1="\2?v='"$V"'"#g' site/index.html site/fund.html
+          grep -n '?v=' site/index.html site/fund.html
 
       - uses: actions/configure-pages@v5
         if: steps.check.outputs.skip != 'true'
