@@ -251,6 +251,7 @@
       <button type="button" role="tab" data-subtab="runs" aria-selected="false">Runs &amp; snapshots</button>
       <button type="button" role="tab" data-subtab="howto" aria-selected="false">How it updates</button>
       <button type="button" role="tab" data-subtab="food" aria-selected="false">Food buffs</button>
+      <button type="button" role="tab" data-subtab="camp" aria-selected="false">Campsite stations</button>
     </nav>
 
     <div id="sub-inputs" data-subpanel="inputs">
@@ -327,6 +328,34 @@
       </div>
     </div>
 
+    <div id="sub-camp" data-subpanel="camp" hidden>
+    <div class="tbar"><input class="tfilter" data-tv="camp" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Profession</span><select id="campprof" aria-label="Which profession to show"><option value="">All professions</option></select></label><span class="sm" data-draw="tv_camp"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="camp" data-source="camp_view" data-row-key="k">
+      <thead><tr><th data-field="prof">Profession</th><th data-field="tier" title="Tier 2 and 3 are placed over the tier 1 station and keep its buff">Tier</th><th data-field="name">Station</th><th data-field="skill" title="Profession skill needed">Skill</th><th data-field="from" title="Tier 1: the Camping 101 quest. Tier 2-3: the blueprint drops from this NPC">From</th><th data-field="where">Where</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The station's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="effect">Effect</th></tr></thead>
+      <tbody data-draw="camp_rows"></tbody></table></div>
+    <p class="note" data-draw="camp_note"></p>
+    <details class="fold more" id="h-campbasics"><summary>Camping basics</summary>
+      <div class="howto">
+        <section><h3>Unlock</h3><ul>
+          <li>Quest <b>The Great Outdoors</b> at about level 5: <code>/sit</code> at the quest giver's campfire.</li>
+          <li>Train Cooking, buy Simple Wood and Flint and Tinder from the Cooking trainer, craft a Basic Campfire.</li>
+          <li>Each profession gives a <b>Camping 101</b> quest; turn it in at its trainer for the tier 1 station.</li>
+        </ul></section>
+        <section><h3>Rules</h3><ul>
+          <li>Every tier 1 station needs a campfire nearby.</li>
+          <li>Basic Campfire: 3 features, Journeyman 5, Expert 10.</li>
+          <li>Tier 2-3 go over the tier 1 station and keep its buff.</li>
+          <li>Station cooldown 1 h, campfire 5 min.</li>
+          <li>Stations can be traded; placing one needs the profession skill. Anyone gets the buffs.</li>
+        </ul></section>
+        <section><h3>Legacy perks</h3><ul>
+          <li><b>Reagent Economy</b>: tier 1 stations cost no reagents.</li>
+          <li><b>Field Guide</b> (3 ranks): 8% shorter cooldown for adding camp features.</li>
+          <li><b>Permanence</b> (2 ranks): camp rested benefits last 50% longer.</li>
+        </ul></section>
+      </div>
+    </details>
+    </div>
     <div id="sub-food" data-subpanel="food" hidden>
     <div class="tbar"><input class="tfilter" data-tv="food" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Buff</span><select id="foodstat" aria-label="Which buff to show"><option value="">All buffs</option></select></label><label class="srcsel"><span class="lbl">Show</span><select id="foodfish" aria-label="Fish or all food"><option value="">All food</option><option value="fish">Made from fish</option></select></label><span class="sm" data-draw="tv_food"></span></div>
     <div class="scroll"><table class="tbl" data-tv="food" data-source="food_view" data-row-key="k">

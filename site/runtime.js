@@ -8,7 +8,7 @@
 // Public auction house data comes from data/*.json next to this page (rebuilt by GitHub Actions after every collector run).
 // Your own data (holdings, gold, trades, professions, goal) is read straight from WoWForeverCompanion.lua on your PC and never leaves it.
 (function () {
-  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesprices", "expiredprices", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact", "hourly", "food", "fish"];
+  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesprices", "expiredprices", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact", "hourly", "food", "fish", "camp"];
   const DS = new Map();      // dataset id -> {status, data, error}
   const CALC = new Map();    // calc id -> {inputs, fn}
   const CC = new Map();      // calc id -> cached result
