@@ -168,6 +168,32 @@ if os.path.exists(pp):
 json.dump({"rows": rec_rows}, open(os.path.join(out, "recipes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("recipes:", len(rec_rows))
 
+# food buffs (Info > Food buffs): the user's list of cooking buffs (reference/food_buffs.csv), matched to Blizzard's cooking recipes by name
+# (the made item's name first, then the recipe's name), and fishing spots keyed by Blizzard item id (reference/fishing.csv) -> food.json, fish.json
+ref = os.path.join(repo, "reference")
+food_rows, fish_rows = [], []
+if os.path.exists(os.path.join(ref, "food_buffs.csv")) and os.path.exists(pp):
+    cook = [(rid, rec) for rid, rec in pd.get("recipes", {}).items() if rec.get("p") == "Cooking" and rec.get("o") is not None]
+    by_out = {names.get(str(rec["o"])): (rid, rec) for rid, rec in cook if names.get(str(rec["o"]))}
+    by_rec = {rec.get("n"): (rid, rec) for rid, rec in cook if rec.get("n")}
+    for k, row in enumerate(csv.DictReader(open(os.path.join(ref, "food_buffs.csv"), encoding="utf-8"))):
+        hit = by_out.get(row["recipe"]) or by_rec.get(row["recipe"])
+        rid, rec = hit if hit else (None, {})
+        out_id = rec.get("o")
+        food_rows.append({"k": k, "name": names.get(str(out_id)) or rec.get("n") or row["recipe"], "rid": int(rid) if rid else None, "id": out_id,
+                          "cook": to_int(row["cooking"]), "stat": row["stat"], "val": float(row["value"]), "buff": row["buff"],
+                          "r": json.dumps([[i, q, names.get(str(i))] for i, q in rec.get("r") or []], separators=(",", ":"), ensure_ascii=False)})
+    miss = [r["name"] for r in food_rows if r["rid"] is None]
+    print("food buffs:", len(food_rows), "not matched to a Blizzard recipe:", miss or "none")
+if os.path.exists(os.path.join(ref, "fishing.csv")):
+    for row in csv.DictReader(open(os.path.join(ref, "fishing.csv"), encoding="utf-8")):
+        i = int(row["id"])
+        fish_rows.append({"id": i, "name": names.get(str(i)) or "Item " + str(i), "water": row["water"], "where": row["where"],
+                          "cast": to_int(row["cast"]), "nomiss": to_int(row["nomiss"]), "season": row["season"] or None, "time": row["time"] or None, "src": row["source"]})
+json.dump({"rows": food_rows}, open(os.path.join(out, "food.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+json.dump({"rows": fish_rows}, open(os.path.join(out, "fish.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+print("fish:", len(fish_rows))
+
 # price ladders (optional): cheapest price levels per item, only for kept items
 import gzip
 lad_rows = []

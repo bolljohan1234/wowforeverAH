@@ -1,0 +1,102 @@
+recipe,cooking,stat,value,buff
+Brilliant Smallfish,1,Attack Power,2,+2 Attack Power
+Slitherskin Mackerel,50,Attack Power,6,+6 Attack Power
+Longjaw Mud Snapper,50,Attack Power,10,+10 Attack Power
+Mithril Head Trout,175,Attack Power,20,+20 Attack Power
+Cooked Glossy Mightfish,225,Attack Power,30,+30 Attack Power
+Poached Sunscale Salmon,250,Attack Power,40,+40 Attack Power
+Mightfish Steak,275,Attack Power,40,+40 Attack Power
+Rainbow Fin Albacore,50,Spell Damage,1,+1 Spell Damage
+Smoked Sagefish,80,Spell Damage,4,+4 Spell Damage
+Sagefish Delight,175,Spell Damage,7,+7 Spell Damage
+Briny Seafood Stew,200,Spell Damage,14,+14 Spell Damage
+Briny Seafood Stew,225,Spell Damage,22,+22 Spell Damage
+Nightfin Soup,250,Spell Damage,22,+22 Spell Damage
+Baked Salmon,250,Spell Damage,28,+28 Spell Damage
+Sunny Tea,200,Spell Damage,33,+33 Spell Damage
+Peace Tea,25,Healing Power,2,+2 Healing Power
+Royal Tea,100,Healing Power,7,+7 Healing Power
+Root Tea,125,Healing Power,11,+11 Healing Power
+Triage Tea,180,Healing Power,22,+22 Healing Power
+Lobster Stew,275,Healing Power,28,+28 Healing Power
+Sage's Tea,250,Healing Power,44,+44 Healing Power
+Herb Baked Egg,1,Stamina,1,+1 Stamina
+Kaldorei Spider Kabob,10,Stamina,1,+1 Stamina
+Skywall Souffle,25,Stamina,1,+1 Stamina
+Murloc Fin Soup,90,Stamina,1,+1 Stamina
+Breakfast Omelette,75,Stamina,3,+3 Stamina
+Crispy Lizard Tail,100,Stamina,3,+3 Stamina
+Carrion Surprise,175,Stamina,3,+3 Stamina
+Curiously Tasty Omelet,130,Stamina,5,+5 Stamina
+Gooey Spider Cake,110,Stamina,5,+5 Stamina
+Soothing Turtle Bisque,175,Stamina,5,+5 Stamina
+Mystery Stew,175,Stamina,5,+5 Stamina
+Giant Scrambled Eggs,175,Stamina,10,+10 Stamina
+Giant Clam Scorcho,175,Stamina,10,+10 Stamina
+Heavy Kodo Stew,200,Stamina,10,+10 Stamina
+Monster Omelet,225,Stamina,15,+15 Stamina
+Spider Sausage,200,Stamina,15,+15 Stamina
+Savory Turtle Stew,275,Stamina,20,+20 Stamina
+Westfall Stew,75,Movement Speed,15,15% Movement Speed
+Sweetpaw Jam,275,Movement Speed,15,15% Movement Speed
+Grilled Squid,240,Critical Strike,1,+1% Critical Strike Chance
+Hot Smoked Bass,240,Critical Strike,1,+1% Critical Strike Chance
+Plated Armorfish,225,Armor,150,+150 Armor
+Loch Frenzy Delight,100,Fishing,3,+3 Fishing
+Fillet of Frenzy,50,Fishing,5,+5 Fishing
+Bristle Whisker Catfish,100,Fishing,8,+8 Fishing
+Rockscale Cod,100,Fishing,12,+12 Fishing
+Spinefin Halibut,100,Fishing,18,+18 Fishing
+Filet of Redgill,225,Fishing,18,+18 Fishing
+Goldthorn Tea,100,Herbalism,15,+15 Herbalism
+Beer Basted Boar Ribs,25,Strength,1,+1 Strength
+Smoked Bear Meat,40,Strength,1,+1 Strength
+Roasted Boar Meat,50,Strength,1,+1 Strength
+Goretusk Liver Pie,50,Strength,3,+3 Strength
+Blood Sausage,60,Strength,3,+3 Strength
+Big Bear Steak,110,Strength,3,+3 Strength
+Dry Pork Ribs,110,Strength,3,+3 Strength
+Succulent Pork Ribs,110,Strength,5,+5 Strength
+Lean Venison,110,Strength,5,+5 Strength
+Bear Brisket,175,Strength,10,+10 Strength
+Plain Ol' Paletusk,185,Strength,10,+10 Strength
+Savory Stag Sliders,225,Strength,15,+15 Strength
+Bear Bruscitti,275,Strength,20,+20 Strength
+Steaming Stag Steak,275,Strength,20,+20 Strength
+Smoked Desert Dumplings,285,Strength,20,+20 Strength
+Spiced Wolf Meat,25,Agility,1,+1 Agility
+Coyote Steak,50,Agility,3,+3 Agility
+Crocolisk Steak,80,Agility,3,+3 Agility
+Seasoned Wolf Kabob,100,Agility,5,+5 Agility
+Hot Lion Chops,100,Agility,5,+5 Agility
+Crocolisk Gumbo,125,Agility,5,+5 Agility
+Lean Wolf Steak,125,Agility,5,+5 Agility
+Hot Wolf Ribs,175,Agility,10,+10 Agility
+Heavy Crocolisk Stew,150,Agility,10,+10 Agility
+Jungle Stew,125,Agility,15,+15 Agility
+Tender Wolf Steak,225,Agility,15,+15 Agility
+Swiftstrike Steak,275,Agility,20,+20 Agility
+Flank au Poivre,275,Agility,20,+20 Agility
+Crispy Bat Wing,1,Intellect,1,+1 Intellect
+Tasty Raptor Bites,25,Intellect,1,+1 Intellect
+Pincer Bites,35,Intellect,1,+1 Intellect
+Strider Stew,50,Intellect,1,+1 Intellect
+Cooked Crab Claw,85,Intellect,1,+1 Intellect
+Crab Cake,75,Intellect,3,+3 Intellect
+Redridge Goulash,100,Intellect,3,+3 Intellect
+Twice-Spiced Raptor Slice,75,Intellect,3,+3 Intellect
+Roast Raptor,175,Intellect,5,+5 Intellect
+Barbecued Buzzard Wing,175,Intellect,10,+10 Intellect
+Spiced Chili Crab,225,Intellect,10,+10 Intellect
+Raging Raptor Ribs,275,Intellect,10,+10 Intellect
+Raptor Rouladen,225,Intellect,15,+15 Intellect
+Runn Tum Tuber Surprise,275,Intellect,15,+15 Intellect
+Soaring Pamplona,275,Intellect,20,+20 Intellect
+Bat Hachee,175,Intellect,20,+20 Intellect
+Prehistoric Pulled Raptor,275,Intellect,20,+20 Intellect
+Venomous Smoothie,25,Spirit,1,+1 Spirit
+Slimy Smoothie,100,Spirit,3,+3 Spirit
+Mrrggl Smrrthle,125,Spirit,5,+5 Spirit
+Calcified Smoothie,125,Spirit,10,+10 Spirit
+Spicy Smoothie,200,Spirit,15,+15 Spirit
+Wicked Smoothie,250,Spirit,20,+20 Spirit

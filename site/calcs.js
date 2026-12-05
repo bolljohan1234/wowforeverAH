@@ -614,4 +614,40 @@
       });
     },
   });
+
+  // Seasonal fish: Summer Bass bites from about 20 June to 21 September, Winter Squid the rest of the year
+  const summerNow = (d) => { const m = d.getMonth() + 1, day = d.getDate(); return (m > 6 && m < 9) || (m === 6 && day >= 20) || (m === 9 && day <= 21); };
+  const inSeason = (s, d) => !s || (s === "summer" ? summerNow(d) : !summerNow(d));
+
+  dash.calc("fish_view", {
+    title: "Fish",
+    description: "Where each fish used in the food list is caught and the Fishing skill needed (to cast, and to never lose a catch), with today's lowest price.",
+    inputs: ["fish", "food", "latest"],
+    fn: (fish, food, latest) => {
+      const P = new Map(latest.map((r) => [r.id, r])), now = new Date();
+      return fish.map((f) => {
+        const used = food.filter((r) => (typeof r.r === "string" ? JSON.parse(r.r) : r.r).some((x) => x[0] === f.id));
+        const p = P.get(f.id);
+        return Object.assign({}, f, { used: [...new Set(used.map((r) => r.name))].join(", "), min: p ? p.min : null, n: p ? p.n : null, on: inSeason(f.season, now) });
+      });
+    },
+  });
+
+  dash.calc("food_view", {
+    title: "Food buffs",
+    description: "Each food with its buff and Cooking skill, what it is made of (Blizzard's recipe), the reagents' lowest prices, the food's lowest price, the margin after the 5% cut, and where its fish is caught.",
+    inputs: ["food", "fish_view", "latest"],
+    fn: (food, fish, latest) => {
+      const P = new Map(latest.map((r) => [r.id, r.min])), F = new Map(fish.map((f) => [f.id, f]));
+      return food.map((r) => {
+        const rg = (typeof r.r === "string" ? JSON.parse(r.r) : r.r).map(([id, q, nm]) => ({ id: id, q: q, name: nm || "Item " + id, min: P.has(id) ? P.get(id) : null }));
+        const missing = rg.filter((x) => x.min == null);
+        const cost = rg.length && !missing.length ? rg.reduce((a, x) => a + x.min * x.q, 0) : null;
+        const price = r.id != null && P.has(r.id) ? P.get(r.id) : null;
+        const fx = rg.map((x) => F.get(x.id)).filter(Boolean)[0] || null;
+        return { k: r.k, id: r.id, name: r.name, stat: r.stat, val: r.val, buff: r.buff, cook: r.cook, rg: rg, missing: missing.map((x) => x.name), cost: cost,
+          price: price, margin: price != null && cost != null ? Math.round(price * 0.95) - cost : null, fish: fx };
+      });
+    },
+  });
 })();
