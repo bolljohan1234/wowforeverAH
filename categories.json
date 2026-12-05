@@ -14300,6 +14300,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1455": [
+"Weapon",
+"Axe",
+24,
+19,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "14551": [
 "Armor",
 "Mail",
@@ -28761,6 +28770,15 @@ null,
 0,
 "Non-equippable",
 "Binds to Account",
+0
+],
+"2040": [
+"Armor",
+"Shield",
+48,
+43,
+"Off Hand",
+"Binds when equipped",
 0
 ],
 "20404": [
