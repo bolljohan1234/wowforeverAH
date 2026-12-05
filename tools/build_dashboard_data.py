@@ -190,6 +190,18 @@ if os.path.exists(os.path.join(ref, "fishing.csv")):
         i = int(row["id"])
         fish_rows.append({"id": i, "name": names.get(str(i)) or "Item " + str(i), "water": row["water"], "where": row["where"],
                           "cast": to_int(row["cast"]), "nomiss": to_int(row["nomiss"]), "season": row["season"] or None, "time": row["time"] or None, "src": row["source"]})
+# campsite stations (Info > Campsite stations): reference/camping.csv names Blizzard's recipe id for each station, with tier, skill, where its blueprint comes from and its effect
+camp_rows = []
+if os.path.exists(os.path.join(ref, "camping.csv")) and os.path.exists(pp):
+    allrec = pd.get("recipes", {})
+    for k, row in enumerate(csv.DictReader(open(os.path.join(ref, "camping.csv"), encoding="utf-8"))):
+        rec = allrec.get(row["recipe"], {})
+        out_id = rec.get("o")
+        camp_rows.append({"k": k, "prof": row["profession"], "tier": to_int(row["tier"]), "skill": to_int(row["skill"]), "rid": int(row["recipe"]), "id": out_id,
+                          "name": names.get(str(out_id)) or rec.get("n") or "Recipe " + row["recipe"], "from": row["from"], "where": row["where"], "effect": row["effect"],
+                          "r": json.dumps([[i, q, names.get(str(i))] for i, q in rec.get("r") or []], separators=(",", ":"), ensure_ascii=False)})
+    print("camp stations:", len(camp_rows), "not in Blizzard's recipes:", [r["rid"] for r in camp_rows if r["id"] is None] or "none")
+json.dump({"rows": camp_rows}, open(os.path.join(out, "camp.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 json.dump({"rows": food_rows}, open(os.path.join(out, "food.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 json.dump({"rows": fish_rows}, open(os.path.join(out, "fish.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("fish:", len(fish_rows))

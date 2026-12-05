@@ -326,7 +326,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
@@ -1371,6 +1371,22 @@
     tb.replaceChildren(...rows.map((r) => { const ws = el$("span", "", r.where); ws.title = "Sources: " + r.src;
       return tr(r.id, [nameCell(r.name, r.id), r.used || "—", r.water, ws, r.cast == null ? "—" : U.num(r.cast), r.nomiss == null ? "—" : U.num(r.nomiss), fishWhen(r) || "—", r.min == null ? "not listed" : U.coin(r.min)], r.id); }));
   });
+
+  // ---------- Info > Campsite stations ----------
+  WOW.campProf = "";
+  { const s = document.querySelector("#campprof"); if (s) s.addEventListener("change", () => { WOW.campProf = s.value; redrawTable("camp"); }); }
+  dash.draw("camp_rows", (tb) => {
+    if (!ready(tb, ["camp_view"])) return;
+    const all = rowsOf("camp_view"), sel = document.querySelector("#campprof");
+    if (sel && sel.options.length === 1) [...new Set(all.map((r) => r.prof))].forEach((p) => { const o = el$("option", "", p); o.value = p; sel.append(o); });
+    const rows = tv("camp", all.filter((r) => !WOW.campProf || r.prof === WOW.campProf), [(r) => r.prof, (r) => r.tier, (r) => r.name, (r) => r.skill, (r) => r.from, (r) => r.where, (r) => r.rg.map((x) => x.name).join(", "), (r) => r.cost, (r) => r.price, (r) => r.margin, (r) => r.effect],
+      (r) => r.prof + " " + r.name + " " + r.from + " " + r.where + " " + r.effect);
+    tb.replaceChildren(...rows.map((r) => {
+      let cost = U.coin(r.cost); if (r.cost == null && r.missing.length) { cost = tn("—"); cost.title = "Not listed now: " + r.missing.join(", "); }
+      return tr(r.k, [r.prof, U.num(r.tier), nameCell(r.name, r.id), U.num(r.skill), r.from, r.where, madeFrom(r.rg), cost, r.price == null ? "not listed" : U.coin(r.price), U.coin(r.margin, { signed: true, tone: true }), r.effect], r.id);
+    }));
+  });
+  dash.draw("camp_note", (el) => { const d = D("camp_view"); el.textContent = d.status === "ok" && !d.data.length ? "No station list found yet." : ""; });
 
   // ---------- price by time of day ----------
   // from hourly.json: every snapshot of the last 28 days (the price history itself is thinned, which favoured some hours)
