@@ -30563,6 +30563,15 @@ null,
 null,
 0
 ],
+"2234": [
+"Armor",
+"Cloth",
+30,
+25,
+"Chest",
+"Binds when equipped",
+0
+],
 "2235": [
 "Weapon",
 "Dagger",
@@ -53816,6 +53825,15 @@ null,
 13,
 8,
 "Hands",
+"Binds when equipped",
+0
+],
+"6203": [
+"Armor",
+"Shield",
+13,
+8,
+"Off Hand",
 "Binds when equipped",
 0
 ],
