@@ -1,0 +1,37 @@
+/* Fund report: the CIO's results slide. Tool bar (not exported) on the site's dark base; the slide itself is white like the deck. */
+body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.tools { max-width: 1100px; margin: 0 auto; padding: 12px 16px 4px; }
+.tools .back { color: #9cc2ff; text-decoration: none; font-size: 14px; }
+.tools .trow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; font-size: 14px; }
+.tools select { background: #0f1a2e; color: #fff; border: 1px solid #2f7fe6; border-radius: 4px; padding: 3px 6px; }
+.tools .btn { background: #0b5bd3; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+.tools .btn.sm { padding: 3px 8px; font-size: 12.5px; background: #24406e; }
+.tools .btn:disabled { opacity: .5; cursor: default; }
+.tools .sm { font-size: 12.5px; color: #b7c3d6; }
+.tools .lbl { font-size: 12.5px; color: #b7c3d6; }
+.tools .pill { font-size: 12.5px; padding: 2px 8px; border-radius: 10px; background: #24406e; }
+.tools .pill[data-tone="up"] { background: #1d4d33; }
+.tools .pill[data-tone="down"] { background: #5a2323; }
+.wow .gamefile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 2px; }
+#slide-wrap { padding: 12px 16px 40px; }
+
+/* ---------- slide (also written into the downloaded file) ---------- */
+.slide { box-sizing: border-box; max-width: 1080px; margin: 0 auto; background: #fff; color: #14213d; padding: 36px 56px 22px; font-family: "Helvetica Neue", Arial, sans-serif; box-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.slide .top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #8a8f99; padding-bottom: 12px; }
+.slide .brand { display: flex; align-items: center; gap: 12px; font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+.slide .fund { font-family: Georgia, serif; font-size: 10px; letter-spacing: .25em; color: #8a8f99; }
+.slide .kicker { margin: 26px 0 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .25em; color: #9a7b4f; }
+.slide h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 34px; }
+.slide .lead { margin: 8px 0 14px; font-size: 14px; color: #3a4252; }
+.slide [contenteditable="true"] { outline: 1px dashed transparent; }
+.slide [contenteditable="true"]:hover, .slide [contenteditable="true"]:focus { outline-color: #c9b48f; }
+.slide svg.chart { width: 100%; height: auto; display: block; }
+.slide .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #d9dce2; margin-top: 6px; }
+.slide .stats div { padding: 10px 12px 4px 0; }
+.slide .stats .k { font-size: 10px; letter-spacing: .2em; color: #8a8f99; text-transform: uppercase; }
+.slide .stats .v { font-family: Georgia, serif; font-size: 20px; margin-top: 4px; }
+.slide .up { color: #1e8a4c; }
+.slide .down { color: #c0392b; }
+.slide .note { font-size: 12px; color: #5b6272; margin: 14px 0 0; }
+.slide .foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #8a8f99; margin-top: 26px; }
+@media (max-width: 700px) { .slide { padding: 22px 18px 16px; } .slide h1 { font-size: 26px; } .slide .stats { grid-template-columns: repeat(2, 1fr); } }

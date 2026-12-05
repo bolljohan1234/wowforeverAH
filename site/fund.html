@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund report · AH Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23e6c35c%27 stroke=%27%238a6d1f%27 stroke-width=%273%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%235a4410%27%3Eg%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="runtime.css">
+<link rel="stylesheet" href="fund.css">
+</head>
+<body>
+<div class="wow tools">
+  <a class="back" href="./">← AH Tracker</a>
+  <div class="gamefile" id="gamefile"></div>
+  <div class="trow">
+    <label title="Number of equal periods from your first purchase until now">Periods <select id="f-periods"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></label>
+    <button type="button" class="btn" id="f-download" disabled title="Saves this slide as one HTML file with the numbers in it. It opens anywhere, no game file needed.">Download for sharing</button>
+    <span class="sm" id="f-status">Waiting for prices and your game file…</span>
+  </div>
+</div>
+
+<div id="slide-wrap"><article class="slide" id="slide"></article></div>
+
+<script src="luaparse.js"></script>
+<script src="runtime.js"></script>
+<script src="calcs.js"></script>
+<script src="fund.js"></script>
+</body>
+</html>

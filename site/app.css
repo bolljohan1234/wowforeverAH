@@ -379,3 +379,4 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 /* Info > Food buffs: long reagent and place lists wrap instead of widening the table */
 .wow table[data-tv="food"] td:nth-child(4), .wow table[data-tv="food"] td:nth-child(9) { white-space: normal; min-width: 180px; max-width: 280px; }
 .wow table[data-tv="fish"] td:nth-child(4) { white-space: normal; min-width: 260px; max-width: 420px; }
+.wow header .sub a { color: #9cc2ff; }
