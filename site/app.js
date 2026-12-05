@@ -326,7 +326,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
@@ -1327,6 +1327,49 @@
     if (d.status !== "ok") { el.textContent = ""; return; }
     el.textContent = d.data.length ? ""
       : "No writ items found yet.";
+  });
+
+  // ---------- Info > Food buffs ----------
+  WOW.foodStat = ""; WOW.foodFish = "";
+  [["#foodstat", "foodStat"], ["#foodfish", "foodFish"]].forEach(([sel, k]) => { const s = document.querySelector(sel); if (s) s.addEventListener("change", () => { WOW[k] = s.value; redrawTable("food"); }); });
+  const fishWhen = (f) => {
+    if (!f) return null;
+    if (f.season) return tn((f.season === "summer" ? "Summer" : "Winter") + (f.on ? ", in season" : ", out of season"), f.on ? "up" : "down");
+    if (f.time) return tn(f.time === "night" ? "Mostly at night" : "Mostly by day");
+    return null;
+  };
+  const whereCell = (f) => {
+    const w = el$("span", "", f.where); w.title = "Sources: " + f.src;
+    const b = fishWhen(f); if (b) { const s = el$("span", "sm"); s.append(" · ", b); w.append(s); }
+    return w;
+  };
+  const fishSkill = (f) => { if (f.nomiss == null) return tn("Not fished"); const s = el$("span", "", U.num(f.nomiss)); s.title = "To cast: " + (f.cast == null ? "unknown" : U.num(f.cast)) + " · no misses: " + U.num(f.nomiss); return s; };
+  const madeFrom = (rg) => {
+    const w = el$("span");
+    rg.forEach((x, i) => { if (i) w.append(", "); const s = el$("span", "", x.name + " ×" + x.q); s.title = x.min == null ? "Not listed now" : "Lowest now " + U.coinText(x.min) + " each"; w.append(s); });
+    return w;
+  };
+  const buffKey = (r) => r.stat.padEnd(20) + String(Math.round(r.val * 10)).padStart(6, "0");
+  dash.draw("food_rows", (tb) => {
+    if (!ready(tb, ["food_view"])) return;
+    const all = rowsOf("food_view"), sel = document.querySelector("#foodstat");
+    if (sel && sel.options.length === 1) [...new Set(all.map((r) => r.stat))].forEach((st) => { const o = el$("option", "", st); o.value = st; sel.append(o); });
+    const base = all.filter((r) => (!WOW.foodStat || r.stat === WOW.foodStat) && (!WOW.foodFish || r.fish));
+    const rows = tv("food", base, [(r) => r.name, buffKey, (r) => r.cook, (r) => r.rg.map((x) => x.name).join(", "), (r) => r.cost, (r) => r.price, (r) => r.margin, (r) => (r.fish ? r.fish.name : null), (r) => (r.fish ? r.fish.where : null), (r) => (r.fish ? r.fish.nomiss : null)],
+      (r) => r.name + " " + r.buff + " " + (r.fish ? r.fish.name + " " + r.fish.where : ""));
+    tb.replaceChildren(...rows.map((r) => {
+      const buff = el$("span", "", r.buff); buff.title = r.stat;
+      let cost = U.coin(r.cost); if (r.cost == null && r.missing.length) { cost = tn("—"); cost.title = "Not listed now: " + r.missing.join(", "); }
+      return tr(r.k, [nameCell(r.name, r.id), buff, U.num(r.cook), madeFrom(r.rg), cost, r.price == null ? "not listed" : U.coin(r.price), U.coin(r.margin, { signed: true, tone: true }),
+        r.fish ? nameCell(r.fish.name, r.fish.id) : "—", r.fish ? whereCell(r.fish) : "—", r.fish ? fishSkill(r.fish) : "—"], r.id);
+    }));
+  });
+  dash.draw("food_note", (el) => { const d = D("food_view"); el.textContent = d.status === "ok" && !d.data.length ? "No food list found yet." : ""; });
+  dash.draw("fish_rows", (tb) => {
+    if (!ready(tb, ["fish_view"])) return;
+    const rows = tv("fish", rowsOf("fish_view"), [(r) => r.name, (r) => r.used, (r) => r.water, (r) => r.where, (r) => r.cast, (r) => r.nomiss, (r) => r.season || r.time, (r) => r.min], (r) => r.name + " " + r.where + " " + r.used);
+    tb.replaceChildren(...rows.map((r) => { const ws = el$("span", "", r.where); ws.title = "Sources: " + r.src;
+      return tr(r.id, [nameCell(r.name, r.id), r.used || "—", r.water, ws, r.cast == null ? "—" : U.num(r.cast), r.nomiss == null ? "—" : U.num(r.nomiss), fishWhen(r) || "—", r.min == null ? "not listed" : U.coin(r.min)], r.id); }));
   });
 
   // ---------- price by time of day ----------

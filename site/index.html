@@ -250,6 +250,7 @@
       <button type="button" role="tab" data-subtab="inputs" aria-selected="true">Inputs</button>
       <button type="button" role="tab" data-subtab="runs" aria-selected="false">Runs &amp; snapshots</button>
       <button type="button" role="tab" data-subtab="howto" aria-selected="false">How it updates</button>
+      <button type="button" role="tab" data-subtab="food" aria-selected="false">Food buffs</button>
     </nav>
 
     <div id="sub-inputs" data-subpanel="inputs">
@@ -324,6 +325,20 @@
         </ul></section>
         <section class="howto-rule"><h3>Quick rule</h3><p><code>/reload</code> (or <b>Save for website</b>) → wait 20 s → look.</p></section>
       </div>
+    </div>
+
+    <div id="sub-food" data-subpanel="food" hidden>
+    <div class="tbar"><input class="tfilter" data-tv="food" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Buff</span><select id="foodstat" aria-label="Which buff to show"><option value="">All buffs</option></select></label><label class="srcsel"><span class="lbl">Show</span><select id="foodfish" aria-label="Fish or all food"><option value="">All food</option><option value="fish">Made from fish</option></select></label><span class="sm" data-draw="tv_food"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="food" data-source="food_view" data-row-key="k">
+      <thead><tr><th data-field="name">Food</th><th data-field="buff" title="Well Fed buff while eating; sorts by size within each stat">Buff</th><th data-field="cook" title="Cooking skill needed">Cooking</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The food's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="fish" title="Fish in the recipe">Fish</th><th data-field="where" title="Where to catch it (Horde spots first); sources on hover">Where</th><th data-field="fishing" title="Fishing skill to never lose a catch; skill to cast on hover">Fishing</th></tr></thead>
+      <tbody data-draw="food_rows"></tbody></table></div>
+    <p class="note" data-draw="food_note"></p>
+    <details class="fold more" id="h-fish"><summary>Fish</summary>
+    <div class="tbar"><input class="tfilter" data-tv="fish" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fish"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="fish" data-source="fish_view" data-row-key="id">
+      <thead><tr><th data-field="name">Fish</th><th data-field="used">Used in</th><th data-field="water">Water</th><th data-field="where" title="Horde spots first; sources on hover">Where</th><th data-field="cast" title="Fishing skill needed to cast there">To cast</th><th data-field="nomiss" title="Fishing skill at which no fish gets away">No misses</th><th data-field="season" title="Seasonal or day/night catches">When</th><th data-field="min">Lowest now</th></tr></thead>
+      <tbody data-draw="fish_rows"></tbody></table></div>
+    </details>
     </div>
 
   </section>

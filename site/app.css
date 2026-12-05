@@ -376,3 +376,6 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .howto p { margin: 0; font-size: var(--fs-body); }
 .wow .howto code { background: rgba(61,139,253,.15); padding: 0 4px; border-radius: 3px; }
 .wow .howto .howto-rule { border-left-color: var(--ifk-white, #fff); }
+/* Info > Food buffs: long reagent and place lists wrap instead of widening the table */
+.wow table[data-tv="food"] td:nth-child(4), .wow table[data-tv="food"] td:nth-child(9) { white-space: normal; min-width: 180px; max-width: 280px; }
+.wow table[data-tv="fish"] td:nth-child(4) { white-space: normal; min-width: 260px; max-width: 420px; }
