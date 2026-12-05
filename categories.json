@@ -33236,6 +33236,15 @@ null,
 "Binds when equipped",
 0
 ],
+"250484": [
+"Armor",
+"Mail",
+26,
+21,
+"Legs",
+"Binds when equipped",
+0
+],
 "250485": [
 "Armor",
 "Mail",
@@ -53780,6 +53789,15 @@ null,
 19,
 14,
 "Back",
+"Binds when equipped",
+0
+],
+"6180": [
+"Armor",
+"Mail",
+15,
+10,
+"Chest",
 "Binds when equipped",
 0
 ],
