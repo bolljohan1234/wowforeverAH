@@ -28988,6 +28988,15 @@ null,
 "Binds when equipped",
 0
 ],
+"2054": [
+"Weapon",
+"Axe",
+4,
+1,
+"Main Hand",
+null,
+0
+],
 "20541": [
 "Quest",
 "Quest",
@@ -29559,6 +29568,15 @@ null,
 "Armor",
 "Leather",
 4,
+1,
+"Chest",
+null,
+0
+],
+"2109": [
+"Armor",
+"Mail",
+5,
 1,
 "Chest",
 null,
