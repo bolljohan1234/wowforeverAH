@@ -31,10 +31,10 @@
 
   // ---------- the numbers ----------
   function compute(P) {
-    const need = ["ledger_all", "hist", "snaps", "latest", "hold_totals", "gamedb"].map(D);
+    const need = ["ledger_all", "hist", "snaps", "latest", "hold_totals", "gamedb", "recipes"].map(D);
     if (need.some((d) => d.status === "error")) return { err: "Could not load the data: " + (need.find((d) => d.status === "error").error || {}).message };
     if (need.some((d) => d.status !== "ok")) return null;
-    const [ledger, hist, snaps, latest, htot, gdb] = need.map((d) => d.data);
+    const [ledger, hist, snaps, latest, htot, gdb] = need.map((d) => d.data), t0 = snaps.length ? snaps[0].t : Infinity;
     const db = gdb[0];
     if (!db) return { err: "Connect your game file above." };
     const toT = (date, time) => new Date(date + "T" + (time || "12:00") + ":00").getTime();
@@ -46,6 +46,27 @@
     for (const e of Object.values(db.events || {})) {
       if (!e || e.id == null || !(Number(e.qty) > 0)) continue;
       if (FLOW_OUT[e.kind] || FLOW_IN[e.kind]) ev.push({ t: Number(e.t) * 1000, kind: e.kind, id: Number(e.id), q: Number(e.qty), batch: e.craft != null ? String(e.craft) : null });
+    }
+    // crafts saved before addon v0.5.6 can lack their craft_made event (the first unit of an item never held before was missed):
+    // when a batch used reagents but made nothing, and exactly one of Blizzard's recipes uses exactly those reagents, its result is added
+    const recipes = D("recipes").status === "ok" ? D("recipes").data : [];
+    const used = new Map(), made = new Set();
+    for (const e of ev) {
+      if (!e.batch) continue;
+      if (FLOW_IN[e.kind]) made.add(e.batch);
+      else if (e.kind === "craft_use") { const u = used.get(e.batch) || { t: 0, r: new Map() }; u.t = Math.max(u.t, e.t); u.r.set(e.id, (u.r.get(e.id) || 0) + e.q); used.set(e.batch, u); }
+    }
+    for (const [b, u] of used) {
+      if (made.has(b)) continue;
+      const hits = recipes.filter((rc) => {
+        const r = typeof rc.r === "string" ? JSON.parse(rc.r) : rc.r || [];
+        return r.length === u.r.size && r.every(([id, n]) => u.r.has(Number(id)) && u.r.get(Number(id)) % n === 0 && u.r.get(Number(id)) / n === u.r.get(Number(r[0][0])) / r[0][1]);
+      });
+      const outs = new Set(hits.map((h) => Number(h.out)));
+      if (outs.size !== 1) continue;
+      const h = hits[0], r0 = (typeof h.r === "string" ? JSON.parse(h.r) : h.r)[0];
+      const crafts = u.r.get(Number(r0[0])) / r0[1];
+      ev.push({ t: u.t + 1, kind: "craft_made", id: Number(h.out), q: Math.max(1, Math.round(crafts * (Number(h.q) || 1))), batch: b, added: true });
     }
     const ORDER = { bought: 0, collected: 0, buyback: 0, sold: 1, vendored: 1, craft_use: 1, disenchant: 1, used: 1, traded: 1, guildbank: 1, craft_made: 2, de_made: 2 };
     ev.sort((a, b) => a.t - b.t || ORDER[a.kind] - ORDER[b.kind]);
@@ -67,17 +88,18 @@
     function stateAt(T, final) {
       const S = new Map(), batch = new Map();
       let paid = 0, rev = 0;
-      const st = (id) => { let s = S.get(id); if (!s) { s = { b: 0, c: 0 }; S.set(id, s); } return s; };
+      const st = (id) => { let s = S.get(id); if (!s) { s = { b: 0, c: 0, cost: 0 }; S.set(id, s); } return s; };
       const take = (s, q) => {   // removes q units; returns the bought share of them
         if (s.b + s.c < q) s.c += q - (s.b + s.c);   // units held before tracking
         const fb = s.b + s.c > 0 ? s.b / (s.b + s.c) : 0;
+        if (s.b > 0) s.cost *= Math.max(0, 1 - q * fb / s.b);
         s.b -= q * fb; s.c -= q * (1 - fb);
         return fb;
       };
       for (const e of ev) {
         if (e.t > T) break;
         const s = st(e.id);
-        if (e.kind === "bought") { s.b += e.q; paid += e.q * e.u; }
+        if (e.kind === "bought") { s.b += e.q; s.cost += e.q * e.u; paid += e.q * e.u; }
         else if (e.kind === "collected") s.c += e.q;
         else if (e.kind === "sold" || e.kind === "vendored") rev += e.q * e.u * take(s, e.q);
         else if (e.kind === "buyback") { const fb = s.b + s.c > 0 ? s.b / (s.b + s.c) : 0; rev -= e.q * e.u * fb; s.b += e.q * fb; s.c += e.q * (1 - fb); }
@@ -89,7 +111,7 @@
           s.b += e.q * sh; s.c += e.q * (1 - sh);
         }
       }
-      let value = 0, unpriced = 0;
+      let value = 0, unpriced = 0, atCost = 0;
       for (const [id, s] of S) {
         let b = s.b;
         if (final && held) {   // what the game shows now wins: units gone without a record leave in proportion
@@ -97,11 +119,13 @@
           if (tot > H) b = tot > 0 ? s.b * H / tot : 0;
         }
         if (b < 1e-6) continue;
-        const p = priceAt(id, T, final);
-        if (p == null) { unpriced++; continue; }
+        // before Blizzard's prices were tracked, or for an item never listed: held at what was paid (crafted results carry no cost)
+        const p = T < t0 ? null : priceAt(id, T, final);
+        if (p == null) { atCost += s.b > 0 ? s.cost * b / s.b : 0; if (T >= t0) unpriced++; continue; }
         value += b * Math.round(p * 0.95);
       }
-      return { T: T, paid: paid, rev: rev, value: value, mult: paid > 0 ? (rev + value) / paid : null, unpriced: unpriced };
+      value += atCost;
+      return { T: T, pre: T < t0, atCost: atCost, paid: paid, rev: rev, value: value, mult: paid > 0 ? (rev + value) / paid : null, unpriced: unpriced };
     }
 
     const start = buys[0].t, end = Date.now(), pts = [];
@@ -136,7 +160,7 @@
       s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">Period ' + (i + 1) + "</text>";
       s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + ymd(p.from).slice(5) + " – " + ymd(p.to).slice(5) + "</text>";
       if (p.mult == null) return;
-      const tip = "Period " + (i + 1) + ": " + ymdhm(p.from) + " – " + ymdhm(p.to) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nReceived from sales " + gsc(p.rev) + "\nHeld, after the 5% cut " + gsc(p.value);
+      const tip = "Period " + (i + 1) + ": " + ymdhm(p.from) + " – " + ymdhm(p.to) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nReceived from sales " + gsc(p.rev) + "\nHeld, after the 5% cut " + gsc(p.value) + (p.atCost ? " (of which " + gsc(p.atCost) + " at what was paid: no price tracked " + (p.pre ? "yet" : "for those items") + ")" : "");
       const col = p.mult >= 1 ? "#1e8a4c" : "#c0392b";
       s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/>';
       s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
