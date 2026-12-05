@@ -14462,6 +14462,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1457": [
+"Weapon",
+"Mace",
+22,
+17,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "14570": [
 "Armor",
 "Leather",
@@ -53514,6 +53523,15 @@ null,
 0
 ],
 "6096": [
+"Armor",
+"Miscellaneous",
+1,
+0,
+"Shirt",
+null,
+0
+],
+"6097": [
 "Armor",
 "Miscellaneous",
 1,
