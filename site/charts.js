@@ -132,11 +132,12 @@
     const pad = (hi - lo) * 0.12 || hi * 0.15 || 1;
     if (!o.zero) lo = lo < 0 ? lo - pad : Math.max(0, lo - pad);   // losses go below zero
     hi += pad;
+    if (o.ydomain) [lo, hi] = o.ydomain;   // fixed scale, e.g. 00:00-24:00
     const probe = d3.scaleLinear([lo, hi], [Hh - 28, 8]).nice(5);
     const maxLab = d3.max(probe.ticks(5), (v) => o.yfmt(v).length) || 4;
     const m = { l: Math.max(72, Math.round(maxLab * 6.8 + 14)), r: 40, t: 8, b: 42 };   // same edges on every chart, so times line up
     const x = d3.scaleTime([new Date(t0), new Date(t1)], [m.l, W - m.r]);
-    const y = d3.scaleLinear([lo, hi], [Hh - m.b, m.t]).nice(5);
+    const y = o.ydomain ? d3.scaleLinear([lo, hi], [Hh - m.b, m.t]) : d3.scaleLinear([lo, hi], [Hh - m.b, m.t]).nice(5);
 
     const legend = el$("div", "legend");
     series.forEach((s) => { const sp = el$("span"); const sw = el$("i", "sw"); sw.style.background = s.color; sp.append(sw);
@@ -150,7 +151,7 @@
     const svg = d3.create("svg").attr("class", "wow-chart").attr("width", W).attr("height", Hh).attr("viewBox", [0, 0, W, Hh]).attr("role", "img").attr("aria-label", o.aria || "Line chart");
     timeAxis(svg.append("g").attr("transform", "translate(0," + (Hh - m.b) + ")"), x, t0, t1);
     svg.append("g").attr("transform", "translate(" + m.l + ",0)")
-      .call(d3.axisLeft(y).ticks(5).tickFormat(o.yfmt).tickSize(-(W - m.l - m.r)))
+      .call((o.yticks ? d3.axisLeft(y).tickValues(o.yticks) : d3.axisLeft(y).ticks(5)).tickFormat(o.yfmt).tickSize(-(W - m.l - m.r)))
       .call((g) => g.select(".domain").remove())
       .call((g) => g.selectAll(".tick line").style("stroke", "var(--cds-chart-grid)"));
     (ref || []).forEach((r) => {
@@ -165,10 +166,10 @@
     marks.forEach((k) => svg.append("path").attr("d", dia).attr("transform", "translate(" + x(k.at) + "," + y(k.v) + ")").style("fill", k.color).style("stroke", "rgba(10,12,18,.9)").style("stroke-width", 1.5));
     const times = [...new Set(all.map((p) => p.t).concat(marks.map((k) => k.at)))].sort((a, b) => a - b);
     el.replaceChildren(legend, svg.node());
-    const tip = tooltip(el, svg, (t) => [line$(daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
+    const tip = tooltip(el, svg, (t) => [line$(o.dayhead ? fmtDay(new Date(t)) : daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
       const k = s.pts.findIndex((q) => q.t === t), p = s.pts[k];
       if (!p && marks.some((m) => m.at === t)) return null;
-      const row = line$((s.tip || s.label) + (daily ? " (day average)" : "") + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
+      const row = line$((s.tip || s.label) + (daily && !o.dayhead ? " (day average)" : "") + ": "); row.append(p ? (o.tipfmt || o.yfmt)(p.v) : "—");
       if (o.tipextra && p) { const ex = o.tipextra(p); if (ex) row.append(...ex); }
       if (o.deltas && p) {
         const d = (b) => { const v = b && b.v > 0 ? (p.v - b.v) / b.v : null; const sp = el$("span", "", pct(v, true)); if (v) sp.dataset.tone = v > 0 ? "up" : "down"; return sp; };

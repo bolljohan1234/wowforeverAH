@@ -111,6 +111,39 @@ for i in sorted(hsum):
     hrows.append({"id": i, "m": [round(hsum[i][h] / c[h]) if c[h] else None for h in range(24)], "c": c})
 json.dump({"rows": hrows, "meta": {"days": 28, "snapshots": sum(1 for t, _ in all_snaps if t >= cut)}}, open(os.path.join(out, "hourly.json"), "w"), separators=(",", ":"))
 print("hourly profiles:", len(hrows), "items from", sum(1 for t, _ in all_snaps if t >= cut), "snapshots")
+# ---- day by day: when the lowest buyout was at its lowest and highest each day (Stockholm days), from ALL snapshots of the
+# last 28 days; per item one row per day: [day, low, low minute, low ties, high, high minute, high ties, snapshots].
+# Split into 64 files by item id (site/data/daily/<id % 64>.json) so the page only loads the one it needs ----
+from zoneinfo import ZoneInfo
+STO = ZoneInfo("Europe/Stockholm")
+dayx = {}
+for t, rows in all_snaps:
+    if t < cut:
+        continue
+    lt = datetime.fromtimestamp(t, STO)
+    day, minute = lt.strftime("%Y-%m-%d"), lt.hour * 60 + lt.minute
+    for i, r in rows.items():
+        mp = to_int(r.get("min_price"))
+        if not mp or r.get("num_listings") in ("0", "", None) or i not in hsum:
+            continue
+        dayx.setdefault(i, {}).setdefault(day, []).append((minute, mp))
+ddir = os.path.join(out, "daily")
+os.makedirs(ddir, exist_ok=True)
+shards = {}
+for i, days in dayx.items():
+    rows_ = []
+    for day in sorted(days):
+        pts = sorted(days[day])
+        if len(pts) < 6:   # too few snapshots that day to say when it was cheapest
+            continue
+        lo, hi = min(p for _, p in pts), max(p for _, p in pts)
+        lom = next(m for m, p in pts if p == lo); him = next(m for m, p in pts if p == hi)
+        rows_.append([day, lo, lom, sum(1 for _, p in pts if p == lo) - 1, hi, him, sum(1 for _, p in pts if p == hi) - 1, len(pts)])
+    if rows_:
+        shards.setdefault(int(i) % 64, {})[str(i)] = rows_
+for k in range(64):
+    json.dump(shards.get(k, {}), open(os.path.join(ddir, f"{k}.json"), "w"), separators=(",", ":"))
+print("daily extremes:", sum(len(v) for v in shards.values()), "items in 64 files,", sum(os.path.getsize(os.path.join(ddir, f)) for f in os.listdir(ddir)) // 1024, "KB")
 kept = {r["id"] for r in hist}
 vp = os.path.join(repo, "vendor.json")
 vendor = json.load(open(vp)) if os.path.exists(vp) else {}

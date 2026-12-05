@@ -727,7 +727,7 @@
     dash.draw("ch_pfseries");
   }));
   // one time range for every time chart: 24 h, week or all time (from the first snapshot or first purchase, whichever is older), always ending now
-  const TIME_CHARTS = ["ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs"];
+  const TIME_CHARTS = ["ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs", "ch_dayext"];
   U.setDaily(() => WOW.pfRange !== "24h");   // Week and All time: one point per day (the day's average); 24 h: every snapshot
   U.setTimeDomain(() => {
     const t1 = Date.now(), H = 3600e3;
@@ -931,7 +931,7 @@
 
   // ---------- picking an item (any row, any table) ----------
   // picking an item redraws only the Explorer; the highlighted row and chip in other tables are switched without rebuilding them
-  const redrawItem = () => ["istats", "chart", "chart_gap", "chart_supply", "chart_sold", "ch_hour", "hour_note", "stack_panel", "calc_panel"].forEach((n) => dash.draw(n));
+  const redrawItem = () => ["istats", "chart", "chart_gap", "chart_supply", "chart_sold", "ch_hour", "hour_note", "ch_dayext", "dayext_note", "stack_panel", "calc_panel"].forEach((n) => dash.draw(n));
   function markSelected(id) {
     document.querySelectorAll("tr.sel").forEach((r) => r.classList.remove("sel"));
     document.querySelectorAll('tr[data-item="' + id + '"]').forEach((r) => r.classList.add("sel"));
@@ -1412,6 +1412,53 @@
     if (!byH) { el.textContent = ""; return; }
     let n = 0; byH.forEach((x) => { n += x.c; });
     el.textContent = byH.size < 2 ? "Needs snapshots from more hours of the day." : n < 48 || byH.size < 12 ? "Too little data yet (" + n + " snapshots)." : "";
+  });
+
+  // ---------- day by day: when was it cheapest / dearest (data/daily/<id % 64>.json, loaded when an item is picked) ----------
+  // row: [YYYY-MM-DD (Stockholm), low, low minute, low ties, high, high minute, high ties, snapshots]
+  const DAYX = {};
+  const dayxRows = (id) => {
+    const k = id % 64;
+    if (DAYX[k] === undefined) {
+      DAYX[k] = null;
+      const snaps = rowsOf("snaps"), v = snaps.length ? snaps[snaps.length - 1].t : Date.now();
+      fetch("data/daily/" + k + ".json?v=" + v).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { DAYX[k] = j; dash.draw("ch_dayext"); dash.draw("dayext_note"); });
+    }
+    return DAYX[k] === null ? null : (DAYX[k][String(id)] || []);
+  };
+  const SWING = 0.03;   // below a 3% gap between the day's lowest and highest the "when" means little
+  const dxHM = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const dxDay = (d) => { const [y, mo, da] = d.split("-").map(Number); return new Date(y, mo - 1, da).getTime(); };
+  dash.draw("ch_dayext", (el) => {
+    if (waitSel()) return;
+    const rows = dayxRows(WOW.id);
+    if (rows === null) return U.empty(el, "Loading…");
+    if (!rows.length) return U.empty(el, "Needs at least 6 snapshots on a day.");
+    const P = (r, lo) => ({ t: dxDay(r[0]), v: (lo ? r[2] : r[5]) / 60, r: r, lo: lo });
+    const ties = (n) => (n ? " (+" + n + " more time" + (n > 1 ? "s" : "") + " at this price)" : "");
+    const extra = (p) => {
+      const r = p.r, sw = r[1] ? (r[4] - r[1]) / r[1] : 0;
+      const out = [" · "]; out.push(U.coin(p.lo ? r[1] : r[4], { trim: false }));
+      out.push(p.lo ? ties(r[3]) : ties(r[6]));
+      if (p.lo) out.push(" · spread " + U.pct(sw, false) + (sw < SWING ? ", barely moved" : "") + " · " + r[7] + " snapshots");
+      return out;
+    };
+    U.lineChart(el, [
+      { label: "Cheapest hour", tip: "Lowest at", color: "var(--color-ok)", pts: rows.map((r) => P(r, true)) },
+      { label: "Dearest hour", tip: "Highest at", color: "var(--color-bad)", pts: rows.map((r) => P(r, false)) },
+    ], [], { raw: true, dayhead: true, ydomain: [0, 24], yticks: [0, 6, 12, 18, 24], yfmt: (v) => String(Math.round(v)).padStart(2, "0") + ":00",
+      tipfmt: (v) => dxHM(Math.round(v * 60)), tipextra: extra, height: 240, aria: "Hour of the day's lowest and highest price, day by day" });
+  });
+  dash.draw("dayext_note", (el) => {
+    el.textContent = "";
+    if (waitSel()) return;
+    const rows = dayxRows(WOW.id); if (!rows || !rows.length) return;
+    const real = rows.filter((r) => r[1] && (r[4] - r[1]) / r[1] >= SWING);
+    if (real.length < 3) { el.textContent = "Too few days with a 3%+ swing yet (" + real.length + " of " + rows.length + ")."; return; }
+    const top = (i) => { const c = new Array(24).fill(0); real.forEach((r) => c[Math.floor(r[i] / 60)]++); const h = c.indexOf(Math.max(...c)); return [h, c[h]]; };
+    const [lh, ln] = top(2), [hh, hn] = top(5), f = (h) => String(h).padStart(2, "0") + ":00-" + String((h + 1) % 24).padStart(2, "0") + ":00";
+    el.textContent = "Cheapest most often " + f(lh) + " (" + ln + " of " + real.length + " days) · dearest most often " + f(hh) + " (" + hn + " of " + real.length + " days)";
+    el.title = "Days where the highest was at least 3% above the lowest; Stockholm time";
   });
 
   // ---------- stack check ----------
