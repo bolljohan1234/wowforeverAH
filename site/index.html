@@ -120,6 +120,11 @@
     <div class="chartbox" data-source="hourly" data-draw="ch_hour"></div>
 
     </details>
+    <details class="fold" id="h-ex-week" open><summary>Price by day of the week</summary>
+    <div class="chips" role="group" aria-label="Which items"><button type="button" class="chip" data-wkmode="item" aria-pressed="true" title="The item picked above">This item</button><button type="button" class="chip" data-wkmode="all" aria-pressed="false" title="Median over every item with enough data">All items</button></div>
+    <p class="note" data-draw="week_note"></p>
+    <div class="chartbox" data-source="weekday" data-draw="ch_week"></div>
+    </details>
     <details class="fold" id="h-ex-dayext" open><summary>Cheapest and dearest hour, day by day</summary>
     <p class="note" data-draw="dayext_note"></p>
     <div class="chartbox" data-source="snaps" data-draw="ch_dayext"></div>

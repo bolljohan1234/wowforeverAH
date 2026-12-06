@@ -931,7 +931,7 @@
 
   // ---------- picking an item (any row, any table) ----------
   // picking an item redraws only the Explorer; the highlighted row and chip in other tables are switched without rebuilding them
-  const redrawItem = () => ["istats", "chart", "chart_gap", "chart_supply", "chart_sold", "ch_hour", "hour_note", "ch_dayext", "dayext_note", "stack_panel", "calc_panel"].forEach((n) => dash.draw(n));
+  const redrawItem = () => ["istats", "chart", "chart_gap", "chart_supply", "chart_sold", "ch_hour", "hour_note", "ch_dayext", "dayext_note", "ch_week", "week_note", "stack_panel", "calc_panel"].forEach((n) => dash.draw(n));
   function markSelected(id) {
     document.querySelectorAll("tr.sel").forEach((r) => r.classList.remove("sel"));
     document.querySelectorAll('tr[data-item="' + id + '"]').forEach((r) => r.classList.add("sel"));
@@ -1429,6 +1429,60 @@
     el.textContent = byH.size < 2 ? "Needs snapshots from more hours of the day." : n < 48 || byH.size < 12 ? "Too little data yet (" + n + " snapshots)." : "";
   });
 
+  // ---------- price by day of the week (this item from data/daily, all items from weekday.json) ----------
+  // each day's mean lowest buyout against the median of the item's days within 3 days either side; bars are centred on the week
+  WOW.wkMode = "item";
+  document.querySelectorAll("[data-wkmode]").forEach((b) => b.addEventListener("click", () => {
+    WOW.wkMode = b.dataset.wkmode;
+    document.querySelectorAll("[data-wkmode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    dash.draw("ch_week"); dash.draw("week_note");
+  }));
+  const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const wdOf = (d) => { const [y, m, dd] = d.split("-").map(Number); return (new Date(y, m - 1, dd).getDay() + 6) % 7; };
+  const weekProfile = () => {
+    if (WOW.wkMode === "all") {
+      if (D("weekday").status !== "ok") return null;
+      return rowsOf("weekday").map((r) => ({ wd: r.wd, dev: r.dev, n: r.days, items: r.items, price: null }));
+    }
+    if (WOW.id == null) return null;
+    const rows = dayxRows(WOW.id); if (rows === null) return null;
+    const out = WD.map((_, w) => ({ wd: w, devs: [], prices: [] }));
+    rows.forEach((r) => { if (r[9] == null) return; const o = out[wdOf(r[0])]; o.devs.push(r[9]); o.prices.push(r[8]); });
+    return out.map((o) => ({ wd: o.wd, dev: o.devs.length ? o.devs.reduce((a, b) => a + b, 0) / o.devs.length : null, n: o.devs.length, price: o.prices.length ? Math.round(o.prices.reduce((a, b) => a + b, 0) / o.prices.length) : null }));
+  };
+  const weekBest = (P) => {
+    const ok = P.filter((p) => p.dev != null); if (ok.length < 7) return null;
+    const mean = ok.reduce((a, p) => a + p.dev, 0) / ok.length;
+    const c = ok.map((p) => Object.assign({}, p, { v: p.dev - mean }));
+    const buy = c.reduce((a, p) => (p.v < a.v ? p : a)), sell = c.reduce((a, p) => (p.v > a.v ? p : a));
+    return { c: c, buy: buy, sell: sell, spread: sell.v - buy.v };
+  };
+  dash.draw("ch_week", (el) => {
+    if (WOW.wkMode === "item" && waitSel()) return;
+    const P = weekProfile();
+    if (P === null) return U.empty(el, "Loading…");
+    const B = weekBest(P);
+    if (!B) return U.empty(el, "Needs every day of the week with enough snapshots.");
+    const all = WOW.wkMode === "all", flat = B.spread < 0.01;
+    const rows = B.c.map((p) => {
+      const tag = flat ? "" : p === B.buy ? " · buy" : p === B.sell ? " · sell" : "";
+      const tip = [el$("div", "", WD[p.wd] + " · " + (all ? "median of " + U.num(p.items) + " items over " + p.n + " day(s)" : p.n + " day(s)"))];
+      if (p.price != null) { const d = el$("div", "", "Average lowest buyout "); d.append(U.coin(p.price, { trim: false })); tip.push(d); }
+      return { label: WD[p.wd] + tag, v: p.v, color: p.v < 0 ? "var(--color-ok)" : "var(--color-bad)", tip: tip };
+    });
+    U.hbar(el, rows, { fmt: (v) => U.pct(v, true), aria: "Price by day of the week against the week's average" + (all ? ", all items" : ""), empty: "" });
+  });
+  dash.draw("week_note", (el) => {
+    el.textContent = ""; el.title = "";
+    if (WOW.wkMode === "item" && WOW.id == null) return;
+    const P = weekProfile(); if (!P) return;
+    const B = weekBest(P); if (!B) return;
+    const minN = Math.min(...P.map((p) => p.n));
+    el.textContent = (B.spread < 0.01 ? "Under 1% between days: no best day" : "Best to buy " + WD[B.buy.wd] + " (" + U.pct(B.buy.v, true) + ") · best to sell " + WD[B.sell.wd] + " (+" + U.pct(B.sell.v, false) + ")")
+      + (minN < 3 ? " · only " + minN + " day(s) behind some weekdays" : "");
+    el.title = "Each day's average lowest buyout against the days around it (trend removed), Stockholm days";
+  });
+
   // ---------- day by day: when was it cheapest / dearest (data/daily/<id % 64>.json, loaded when an item is picked) ----------
   // row: [YYYY-MM-DD (Stockholm), low, low minute, low ties, high, high minute, high ties, snapshots]
   const DAYX = {};
@@ -1437,7 +1491,7 @@
     if (DAYX[k] === undefined) {
       DAYX[k] = null;
       const snaps = rowsOf("snaps"), v = snaps.length ? snaps[snaps.length - 1].t : Date.now();
-      fetch("data/daily/" + k + ".json?v=" + v).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { DAYX[k] = j; dash.draw("ch_dayext"); dash.draw("dayext_note"); });
+      fetch("data/daily/" + k + ".json?v=" + v).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { DAYX[k] = j; dash.draw("ch_dayext"); dash.draw("dayext_note"); dash.draw("ch_week"); dash.draw("week_note"); });
     }
     return DAYX[k] === null ? null : (DAYX[k][String(id)] || []);
   };
