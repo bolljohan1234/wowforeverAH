@@ -27,6 +27,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="portfolio" aria-selected="true">Portfolio</button>
     <button type="button" role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
+    <button type="button" role="tab" data-tab="fund" aria-selected="false" title="The joint fund run on Satus Enskildabank">Blackrock Capital</button>
     <button type="button" role="tab" data-tab="info" aria-selected="false">Info</button>
     <button type="button" role="tab" data-tab="upcoming" aria-selected="false" title="Opportunities, Market and Crafting: still being built">Upcoming features</button>
   </nav>
@@ -249,6 +250,32 @@
       <thead><tr><th data-field="name">Item</th><th data-field="price" title="The cheapest listing of the item right now">Item lowest now</th><th data-field="n">Item listings</th><th data-field="writ_price" title="The cheapest listing of the writ right now">Writ lowest now</th><th data-field="writ_n">Writ listings</th><th data-field="craft_cost">Cheapest craft cost</th><th data-field="sold_day">Item sold / day</th><th data-field="writ_sold">Writ sold / day</th></tr></thead>
       <tbody data-draw="writ_rows"></tbody></table></div>
     </details>
+    </details>
+  </section>
+
+  <!-- ============ BLACKROCK CAPITAL (joint fund on one character, investors in Legacy.lua) ============ -->
+  <section id="fund" class="tabpanel" data-panel="fund" aria-labelledby="h-fund" hidden>
+    <h2 id="h-fund">Blackrock Capital</h2>
+    <p class="note" data-draw="fund_note"></p>
+    <div class="tiles hero" data-draw="fund_tiles" data-source="fund_sum fund_inv"></div>
+    <section aria-labelledby="h-fpos">
+      <h3 id="h-fpos">Positions</h3>
+      <div class="tbar"><input class="tfilter" data-tv="fpos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fpos"></span></div>
+      <div class="scroll"><table class="tbl" data-tv="fpos" data-source="fund_pos" data-row-key="id">
+        <thead><tr><th data-field="id">Item</th><th data-field="qty" title="Units the fund character holds now (soulbound left out)">Qty held</th><th data-field="bought">Bought</th><th data-field="avg" title="Average price paid per unit">Avg buy price</th><th data-field="cost">Paid</th><th data-field="sold" title="Units sold on the AH or to a vendor">Sold</th><th data-field="received" title="After the 5% auction cut">Received</th><th data-field="low">Lowest now</th><th data-field="worth" title="Qty held at today's lowest price, after the 5% cut">Worth</th><th data-field="profit" title="Received + Worth − Paid">Profit if sold today</th></tr></thead>
+        <tbody data-draw="fpos_rows"></tbody></table></div>
+    </section>
+    <details class="fold more" id="h-fmore"><summary>More</summary>
+      <details class="fold" id="h-finv" open><summary>Investors</summary>
+        <div class="scroll"><table class="tbl" data-tv="finv" data-source="fund_inv" data-row-key="id">
+          <thead><tr><th data-field="name">Investor</th><th data-field="date">Paid in on</th><th data-field="paid">Paid in</th><th data-field="share" title="Paid in ÷ everything paid in">Share</th><th data-field="value" title="Share × fund value">Value now</th><th data-field="gain">Gain</th></tr></thead>
+          <tbody data-draw="finv_rows"></tbody></table></div>
+      </details>
+      <details class="fold" id="h-ftrades" open><summary>Trades</summary>
+        <div class="scroll"><table class="tbl" data-tv="ftr" data-source="ledger_saved fund_saved" data-row-key="id">
+          <thead><tr><th data-field="date">When</th><th data-field="how">Type</th><th data-field="item">Item</th><th data-field="qty">Qty</th><th data-field="unit" title="Per unit; sales after the 5% cut">Each</th><th data-field="total">Total</th></tr></thead>
+          <tbody data-draw="ftr_rows"></tbody></table></div>
+      </details>
     </details>
   </section>
 

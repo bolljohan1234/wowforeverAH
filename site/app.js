@@ -326,7 +326,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp", "fpos", "ftr"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
@@ -1385,6 +1385,52 @@
     const rows = tv("fish", rowsOf("fish_view"), [(r) => r.name, (r) => r.used, (r) => r.water, (r) => r.where, (r) => r.cast, (r) => r.nomiss, (r) => r.season || r.time, (r) => r.min], (r) => r.name + " " + r.where + " " + r.used);
     tb.replaceChildren(...rows.map((r) => { const ws = el$("span", "", r.where); ws.title = "Sources: " + r.src;
       return tr(r.id, [nameCell(r.name, r.id), r.used || "—", r.water, ws, r.cast == null ? "—" : U.num(r.cast), r.nomiss == null ? "—" : U.num(r.nomiss), fishWhen(r) || "—", r.min == null ? "not listed" : U.coin(r.min)], r.id); }));
+  });
+
+  // ---------- Blackrock Capital: the joint fund on one character (investors in Legacy.lua) ----------
+  const fundMeta = () => rowsOf("fund_saved").find((r) => r.kind === "meta");
+  const iname = (id) => { const n = rowsOf("names").find((r) => r.id === id); return n ? n.name : "Item " + id; };
+  dash.draw("fund_note", (el) => {
+    el.textContent = "";
+    if (!rowsOf("gamedb").length) { el.textContent = "Waiting for your game file."; return; }
+    const m = fundMeta(); if (!m) { el.textContent = "No fund in the game file yet: /reload in game once."; return; }
+    const S = rowsOf("fund_sum")[0];
+    if (S && !S.seen) el.textContent = m.char.replace(/-PvP$/, "") + " has not been seen by the addon yet: log in on it once.";
+  });
+  dash.draw("fund_tiles", (el) => {
+    const S = rowsOf("fund_sum")[0];
+    if (!S) { el.replaceChildren(); return; }
+    const tile = (label, big, sub, title) => { const t = el$("div", "tile"); if (title) t.title = title; const b = el$("b", "big"); b.append(big); t.append(el$("span", "lbl", label), b); if (sub) { const s2 = el$("span", "sm"); s2.append(...[].concat(sub)); t.append(s2); } return t; };
+    const out = [
+      tile("Fund value", gold(S.nav), ["gold ", gold(S.gold), " · items ", gold(S.items)], "Gold on " + S.char.replace(/-PvP$/, "") + " + its items at today's lowest price, after the 5% cut" + (S.at ? " · read " + U.when(S.at) : "")),
+      tile("Result", goldS(S.result), [(S.multiple == null ? "—" : S.multiple.toFixed(2) + "x") + " of ", gold(S.paid), " paid in"], "Fund value − everything paid in"),
+    ];
+    rowsOf("fund_inv").forEach((r) => out.push(tile(r.name + " · " + U.pct(r.share, false), gold(r.value), ["paid ", gold(r.paid), " · ", goldS(r.gain)], "Share = paid in ÷ everything paid in" + (r.date ? " · paid in " + r.date : ""))));
+    el.replaceChildren(...out);
+  });
+  dash.draw("fpos_rows", (tb) => {
+    if (!ready(tb, ["fund_pos"])) return;
+    const rows = tv("fpos", rowsOf("fund_pos"), [(r) => iname(r.id), (r) => r.qty, (r) => r.bought, (r) => r.avg, (r) => r.cost, (r) => r.sold, (r) => r.received, (r) => r.low, (r) => r.worth, (r) => r.profit], (r) => iname(r.id));
+    if (!rows.length) { tb.replaceChildren(); const td = el$("td", "muted", fundMeta() ? "No items yet." : ""); td.colSpan = 10; const r0 = el$("tr"); r0.append(td); tb.append(r0); return; }
+    tb.replaceChildren(...rows.map((r) => tr(r.id, [nameCell(iname(r.id), r.id), U.num(r.qty), r.bought ? U.num(r.bought) : "—", r.avg == null ? "—" : gold(r.avg), r.cost ? gold(r.cost) : "—", r.sold ? U.num(r.sold) : "—", r.received ? gold(r.received) : "—", r.low == null ? "not listed" : gold(r.low), gold(r.worth), goldS(r.profit)], r.id)));
+    const sum = (f) => rows.reduce((a, r) => a + (f(r) || 0), 0);
+    tb.append(totRow(["Total (" + rows.length + " items)", U.num(sum((r) => r.qty)), U.num(sum((r) => r.bought)), "", gold(sum((r) => r.cost)), U.num(sum((r) => r.sold)), gold(sum((r) => r.received)), "", gold(sum((r) => r.worth)), goldS(sum((r) => r.profit))]));
+  });
+  dash.draw("finv_rows", (tb) => {
+    if (!ready(tb, ["fund_inv"])) return;
+    const rows = rowsOf("fund_inv");
+    tb.replaceChildren(...rows.map((r) => tr(r.id, [r.name, r.date || "—", gold(r.paid), U.pct(r.share, false), gold(r.value), goldS(r.gain)])));
+    if (rows.length) { const sum = (f) => rows.reduce((a, r) => a + f(r), 0); tb.append(totRow(["Total (" + rows.length + ")", "", gold(sum((r) => r.paid)), "100.0%", gold(sum((r) => r.value)), goldS(sum((r) => r.gain))])); }
+  });
+  dash.draw("ftr_rows", (tb) => {
+    if (!ready(tb, ["ledger_saved", "fund_saved"])) return;
+    const m = fundMeta();
+    const base = m ? rowsOf("ledger_saved").filter((r) => r.char === m.char).map((r) => Object.assign({}, r, { key: r.id, id: r.item_id })) : [];
+    const when = (r) => r.date + (r.time ? " " + r.time : "");
+    const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty], (r) => r.item + " " + r.how);
+    if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 6; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }
+    const TY = { bought: "Bought", sold: "Sold", vendored: "Vendored", buyback: "Bought back" };
+    tb.replaceChildren(...rows.map((r) => { const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty), gold(r.unit), gold(r.unit * r.qty)], r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
   });
 
   // ---------- Info > Campsite stations ----------

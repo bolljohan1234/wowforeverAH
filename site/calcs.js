@@ -633,6 +633,55 @@
     },
   });
 
+  // ---------- Blackrock Capital: the joint fund run on one character (Legacy.lua fund) ----------
+  // positions: what the fund character holds (soulbound left out) plus everything it has traded, at today's lowest price
+  dash.calc("fund_pos", {
+    title: "Fund positions",
+    description: "Items the fund character holds or has traded: units, what it paid and received, worth at today's lowest price after the 5% cut.",
+    inputs: ["fund_saved", "holdings_tradeable", "latest", "ledger_saved"],
+    fn: (fund, hold, latest, ledger) => {
+      const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
+      const P = new Map(latest.map((r) => [r.id, r.min])), M = new Map();
+      const get = (id) => { if (!M.has(id)) M.set(id, { id: id, qty: 0, bought: 0, cost: 0, sold: 0, received: 0 }); return M.get(id); };
+      const c = hold.find((h) => h.char === meta.char);
+      if (c) for (const [k, v] of Object.entries(c.items || {})) { const n = v.slice(0, 4).reduce((a, x) => a + (Number(x) || 0), 0); if (n > 0) get(Number(k)).qty += n; }
+      for (const r of ledger) {
+        if (r.char !== meta.char) continue;
+        const x = get(Number(r.item_id));
+        if (r.how === "bought" || r.how === "buyback") { x.bought += r.qty; x.cost += r.unit * r.qty; }
+        else if (r.how === "sold" || r.how === "vendored") { x.sold += r.qty; x.received += r.unit * r.qty; }
+      }
+      return [...M.values()].map((x) => {
+        const low = P.has(x.id) ? P.get(x.id) : null, worth = low == null ? 0 : Math.round(low * 0.95) * x.qty;
+        return Object.assign(x, { low: low, worth: worth, avg: x.bought ? Math.round(x.cost / x.bought) : null, profit: x.received + worth - x.cost });
+      }).sort((a, b) => b.worth - a.worth || b.cost - a.cost);
+    },
+  });
+  // one row: gold, items, fund value (gold + items after the cut), paid in, result and multiple
+  dash.calc("fund_sum", {
+    title: "Fund value",
+    inputs: ["fund_saved", "holdings_tradeable", "fund_pos"],
+    fn: (fund, hold, pos) => {
+      const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
+      const c = hold.find((h) => h.char === meta.char), gold = c ? Number(c.money) || 0 : 0;
+      const items = pos.reduce((a, p) => a + p.worth, 0), paid = fund.filter((r) => r.kind === "inv").reduce((a, r) => a + r.paid, 0), nav = gold + items;
+      return [{ id: "fund", name: meta.name, char: meta.char, start: meta.start, seen: !!c, at: c ? c.at : null, gold: gold, items: items, nav: nav, paid: paid,
+        result: nav - paid, multiple: paid ? nav / paid : null, cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0) }];
+    },
+  });
+  // investors: share of the fund = what they paid in / everything paid in (all money came in at the start; see roadmap if that changes)
+  dash.calc("fund_inv", {
+    title: "Investors",
+    inputs: ["fund_saved", "fund_sum"],
+    fn: (fund, sum) => {
+      const S = sum[0]; if (!S) return [];
+      return fund.filter((r) => r.kind === "inv").map((r) => {
+        const share = S.paid ? r.paid / S.paid : 0, value = Math.round(share * S.nav);
+        return { id: r.id, name: r.name, date: r.date, paid: r.paid, share: share, value: value, gain: value - r.paid };
+      });
+    },
+  });
+
   dash.calc("camp_view", {
     title: "Campsite stations",
     description: "Every camp station per profession and tier: skill, where its blueprint comes from, what it is made of (Blizzard's recipe), the reagents at today's lowest prices, the station's own lowest price, the margin after the 5% cut, and its effect.",

@@ -177,6 +177,16 @@
     inputs: ["gamedb"],
     fn: (g) => { const db = g[0], G = db && db.legacy && db.legacy.goal; return G && Number(G.target) > 0 ? [{ id: "goal", target: Number(G.target), by: G.by || "" }] : []; },
   });
+  // joint fund (Blackrock Capital): Legacy.lua fund = { name, char, start, investors = { { name, gold (copper), date }, ... } }
+  dash.calc("fund_saved", {
+    inputs: ["gamedb"],
+    fn: (g) => {
+      const db = g[0], F = db && db.legacy && db.legacy.fund; if (!F || !F.char) return [];
+      const out = [{ id: "meta", kind: "meta", name: String(F.name || "Fund"), char: String(F.char), start: String(F.start || "") }];
+      for (const [k, v] of E(F.investors)) if (v && Number(v.gold) > 0) out.push({ id: "inv-" + k, kind: "inv", name: String(v.name || "?"), paid: Number(v.gold), date: String(v.date || "") });
+      return out;
+    },
+  });
   // purchases and sales from the auction house mails the addon read, plus the ones typed in before the addon existed
   dash.calc("ledger_saved", {
     inputs: ["gamedb", "names"],
