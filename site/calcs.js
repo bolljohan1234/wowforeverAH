@@ -43,7 +43,15 @@
     title: "What you hold that can be sold",
     description: "The game file's holdings without soulbound items: equipped gear, items that bind when picked up or to the account, quest items, and units the addon reports as bound.",
     inputs: ["holdings_saved", "cats"],
-    fn: (saved, cats) => {
+    fn: (saved, cats) => tradeableOnly(saved, cats),
+  });
+  // the same for the fund character only (Blackrock Capital)
+  dash.calc("fund_hold", {
+    title: "What the fund character holds that can be sold",
+    inputs: ["holdings_all", "cats"],
+    fn: (all, cats) => tradeableOnly(all.filter((c) => c.fund), cats),
+  });
+  function tradeableOnly(saved, cats) {
       const BOUND = new Set(cats.filter((c) => c.bind === "Binds when picked up" || c.bind === "Binds to Account" || c.cls === "Quest").map((c) => c.id));
       return saved.map((c) => {
         const items = typeof c.items === "string" ? JSON.parse(c.items) : c.items || {}, bound = c.bound || {}, out = {};
@@ -56,8 +64,7 @@
         }
         return Object.assign({}, c, { items: out });
       });
-    },
-  });
+  }
 
   dash.calc("hold_totals", {
     title: "Units in the game, per item",
@@ -638,7 +645,7 @@
   dash.calc("fund_pos", {
     title: "Fund positions",
     description: "Items the fund character holds or has traded: units, what it paid and received, worth at today's lowest price after the 5% cut.",
-    inputs: ["fund_saved", "holdings_tradeable", "latest", "ledger_saved"],
+    inputs: ["fund_saved", "fund_hold", "latest", "ledger_fund"],
     fn: (fund, hold, latest, ledger) => {
       const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
       const P = new Map(latest.map((r) => [r.id, r.min])), M = new Map();
@@ -660,23 +667,26 @@
   // one row: gold, items, fund value (gold + items after the cut), paid in, result and multiple
   dash.calc("fund_sum", {
     title: "Fund value",
-    inputs: ["fund_saved", "holdings_tradeable", "fund_pos"],
+    inputs: ["fund_saved", "fund_hold", "fund_pos"],
     fn: (fund, hold, pos) => {
       const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
       const c = hold.find((h) => h.char === meta.char), gold = c ? Number(c.money) || 0 : 0;
       const items = pos.reduce((a, p) => a + p.worth, 0), paid = fund.filter((r) => r.kind === "inv").reduce((a, r) => a + r.paid, 0), nav = gold + items;
+      // management fee: a share of the profit, only when there is profit; investors own what is left
+      const profit = nav - paid, fee = profit > 0 ? Math.round(profit * meta.fee) : 0, net = nav - fee;
       return [{ id: "fund", name: meta.name, char: meta.char, start: meta.start, seen: !!c, at: c ? c.at : null, gold: gold, items: items, nav: nav, paid: paid,
-        result: nav - paid, multiple: paid ? nav / paid : null, cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0) }];
+        result: profit, multiple: paid ? nav / paid : null, feeRate: meta.fee, fee: fee, net: net, netResult: net - paid, netMultiple: paid ? net / paid : null,
+        cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0) }];
     },
   });
-  // investors: share of the fund = what they paid in / everything paid in (all money came in at the start; see roadmap if that changes)
+  // investors: share of the fund = what they paid in / everything paid in (everyone pays in before the fund buys anything: user 2026-12-07)
   dash.calc("fund_inv", {
     title: "Investors",
     inputs: ["fund_saved", "fund_sum"],
     fn: (fund, sum) => {
       const S = sum[0]; if (!S) return [];
       return fund.filter((r) => r.kind === "inv").map((r) => {
-        const share = S.paid ? r.paid / S.paid : 0, value = Math.round(share * S.nav);
+        const share = S.paid ? r.paid / S.paid : 0, value = Math.round(share * S.net);   // after the management fee
         return { id: r.id, name: r.name, date: r.date, paid: r.paid, share: share, value: value, gain: value - r.paid };
       });
     },

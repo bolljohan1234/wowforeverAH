@@ -13,13 +13,14 @@
   <a class="back" href="./">← AH Tracker</a>
   <div class="gamefile" id="gamefile"></div>
   <div class="trow">
-    <label title="Number of equal periods from your first purchase until now">Periods <select id="f-periods"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></label>
-    <button type="button" class="btn" id="f-download" disabled title="Saves this slide as one HTML file with the numbers in it. It opens anywhere, no game file needed.">Download for sharing</button>
+    <label title="Number of equal periods from the fund's start until now">Periods <select id="f-periods"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></label>
+    <button type="button" class="btn" id="f-pdf" disabled title="Saves both pages as a PDF (landscape A4)">Download PDF</button>
+    <button type="button" class="btn sm" id="f-download" disabled title="Saves both pages as one HTML file with the numbers in it. It opens anywhere, no game file needed.">Download HTML</button>
     <span class="sm" id="f-status">Waiting for prices and your game file…</span>
   </div>
 </div>
 
-<div id="slide-wrap"><article class="slide" id="slide"></article></div>
+<div id="slide-wrap"><div id="slides"></div></div>
 
 <script src="luaparse.js"></script>
 <script src="runtime.js"></script>
