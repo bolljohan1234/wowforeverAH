@@ -1402,7 +1402,7 @@
     if (!S) { el.replaceChildren(); return; }
     const tile = (label, big, sub, title) => { const t = el$("div", "tile"); if (title) t.title = title; const b = el$("b", "big"); b.append(big); t.append(el$("span", "lbl", label), b); if (sub) { const s2 = el$("span", "sm"); s2.append(...[].concat(sub)); t.append(s2); } return t; };
     const out = [
-      tile("Fund value", gold(S.nav), ["gold ", gold(S.gold), " · items ", gold(S.items)], "Gold on " + S.char.replace(/-PvP$/, "") + " + its items at today's lowest price, after the 5% cut" + (S.at ? " · read " + U.when(S.at) : "")),
+      tile("Fund value", gold(S.nav), ["gold ", gold(S.gold), " · items ", gold(S.items)], "Gold on " + S.char.replace(/-PvP$/, "") + " + its items at today's lowest price, after the 5% cut" + (S.left ? " · " + U.coinText(S.left) + " from vendoring its starting items left out" : "") + (S.at ? " · read " + U.when(S.at) : "")),
       tile("Result", goldS(S.result), [(S.multiple == null ? "—" : S.multiple.toFixed(2) + "x") + " of ", gold(S.paid), " paid in"], "Fund value − everything paid in, before the management fee"),
       tile("Management fee · " + U.pct(S.feeRate, false), gold(S.fee), ["investors: ", goldS(S.netResult), " · " + (S.netMultiple == null ? "—" : S.netMultiple.toFixed(2) + "x")], U.pct(S.feeRate, false) + " of the profit, only when there is profit. Investors share what is left"),
     ];
@@ -1424,9 +1424,10 @@
     if (rows.length) { const sum = (f) => rows.reduce((a, r) => a + f(r), 0); tb.append(totRow(["Total (" + rows.length + ")", "", gold(sum((r) => r.paid)), "100.0%", gold(sum((r) => r.value)), goldS(sum((r) => r.gain))])); }
   });
   dash.draw("ftr_rows", (tb) => {
-    if (!ready(tb, ["ledger_fund", "fund_saved"])) return;
+    if (!ready(tb, ["ledger_fund", "fund_saved", "fund_excl"])) return;
     const m = fundMeta();
-    const base = rowsOf("ledger_fund").map((r) => Object.assign({}, r, { key: r.id, id: r.item_id }));
+    const out = new Set(rowsOf("fund_excl").map((r) => r.id));   // the starter food's vendor sales are not fund trades
+    const base = rowsOf("ledger_fund").filter((r) => !out.has(r.id)).map((r) => Object.assign({}, r, { key: r.id, id: r.item_id }));
     const when = (r) => r.date + (r.time ? " " + r.time : "");
     const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty], (r) => r.item + " " + r.how);
     if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 6; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }

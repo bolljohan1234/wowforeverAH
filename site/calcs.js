@@ -667,17 +667,27 @@
       }).sort((a, b) => b.worth - a.worth || b.cost - a.cost);
     },
   });
+  // trades of items that are not fund positions (the starter food the character had from the start): vendoring them must not add to the fund (user 2026-12-07)
+  dash.calc("fund_excl", {
+    title: "Fund trades left out",
+    inputs: ["ledger_fund", "fund_pos"],
+    fn: (ledger, pos) => {
+      const ids = new Set(pos.map((p) => p.id));
+      return ledger.filter((r) => !ids.has(Number(r.item_id))).map((r) => ({ id: r.id, item_id: Number(r.item_id), how: r.how, qty: r.qty, date: r.date, time: r.time,
+        total: (r.how === "sold" || r.how === "vendored" ? 1 : -1) * r.unit * r.qty }));   // gold it brought in (+) or cost (−)
+    },
+  });
   // one row: gold, items, fund value (gold + items after the cut), paid in, result and multiple
   dash.calc("fund_sum", {
     title: "Fund value",
-    inputs: ["fund_saved", "fund_hold", "fund_pos"],
-    fn: (fund, hold, pos) => {
+    inputs: ["fund_saved", "fund_hold", "fund_pos", "fund_excl"],
+    fn: (fund, hold, pos, excl) => {
       const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
-      const c = hold.find((h) => h.char === meta.char), gold = c ? Number(c.money) || 0 : 0;
+      const c = hold.find((h) => h.char === meta.char), left = excl.reduce((a, r) => a + r.total, 0), gold = (c ? Number(c.money) || 0 : 0) - left;   // gold without what the starter items brought in
       const items = pos.reduce((a, p) => a + p.worth, 0), paid = fund.filter((r) => r.kind === "inv").reduce((a, r) => a + r.paid, 0), nav = gold + items;
       // management fee: a share of the profit, only when there is profit; investors own what is left
       const profit = nav - paid, fee = profit > 0 ? Math.round(profit * meta.fee) : 0, net = nav - fee;
-      return [{ id: "fund", name: meta.name, char: meta.char, start: meta.start, seen: !!c, at: c ? c.at : null, gold: gold, items: items, nav: nav, paid: paid,
+      return [{ id: "fund", name: meta.name, char: meta.char, start: meta.start, seen: !!c, at: c ? c.at : null, gold: gold, left: left, items: items, nav: nav, paid: paid,
         result: profit, multiple: paid ? nav / paid : null, feeRate: meta.fee, fee: fee, net: net, netResult: net - paid, netMultiple: paid ? net / paid : null,
         cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0) }];
     },

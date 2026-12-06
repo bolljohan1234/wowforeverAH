@@ -40,7 +40,7 @@
 
   // ---------- the numbers ----------
   function compute(P) {
-    const need = ["fund_saved", "fund_sum", "fund_pos", "fund_inv", "fund_gold", "ledger_fund", "hist", "snaps", "latest", "gamedb", "recipes", "names"].map(D);
+    const need = ["fund_saved", "fund_sum", "fund_pos", "fund_inv", "fund_gold", "ledger_fund", "fund_excl", "hist", "snaps", "latest", "gamedb", "recipes", "names"].map(D);
     if (need.some((d) => d.status === "error")) return { err: "Could not load the data: " + (need.find((d) => d.status === "error").error || {}).message };
     if (need.some((d) => d.status !== "ok")) return null;
     const db = rows("gamedb")[0];
@@ -87,8 +87,9 @@
       for (let i = k; i >= 0; i--) if (h.m[i] != null) return h.m[i];
       return null;
     };
-    const goldLog = rows("fund_gold");
-    const goldAt = (T) => { const d = ymd(T); let g = null; for (const r of goldLog) if (r.date <= d) g = r.amount; return g; };
+    const goldLog = rows("fund_gold"), excl = rows("fund_excl").map((r) => ({ t: toT(r.date, r.time), total: r.total }));
+    // gold that day, without what vendoring the starting items brought in up to then
+    const goldAt = (T) => { const d = ymd(T); let g = null; for (const r of goldLog) if (r.date <= d) g = r.amount; return g == null ? null : g - excl.filter((x) => x.t <= T).reduce((a, x) => a + x.total, 0); };
     const inv = rows("fund_inv").concat([]), invRaw = rows("fund_saved").filter((r) => r.kind === "inv");
     const paidAt = (T) => invRaw.filter((r) => !r.date || toT(r.date, "00:00") <= T).reduce((a, r) => a + r.paid, 0);
 
