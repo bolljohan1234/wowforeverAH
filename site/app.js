@@ -1149,21 +1149,36 @@
     const id = selId();
     if (id == null) return;
     const L = rowsOf("latest").find((r) => r.id === id), T = rowsOf("trends").find((r) => r.id === id), SC = rowsOf("scanner").find((r) => r.id === id);
-    if (!L) { el.replaceChildren(el$("span", "muted", "This item has no current listings or is not tracked here.")); return; }
+    // how many you own (tradeable units in bags, bank, mail, AH and the warband bank), first in the card, also when it is 0
+    const ownedCell = () => {
+      const d = el$("div", "mine"), v = el$("b");
+      if (D("holdings_tradeable").status !== "ok" || !rowsOf("gamedb").length) { v.textContent = "—"; v.title = "Waiting for your game file"; }
+      else {
+        const h = holders().get(id) || [], n = h.reduce((a, x) => a + x.n, 0);
+        v.textContent = U.num(n);
+        v.title = n ? h.map((x) => x.who + ": " + U.num(x.n) + " (" + x.where + ")").join("\n") : "None in bags, bank, mail, on the AH or in the warband bank (soulbound and guild bank not counted)";
+      }
+      d.append(el$("span", "lbl", "Owned"), v); return d;
+    };
+    if (!L) {
+      const g0 = el$("div", "mini"); g0.append(ownedCell());
+      const h0 = el$("h3"); const nm0 = (rowsOf("names").find((r) => r.id === id) || {}).name; h0.append(nameCell(nm0 || "Item " + id, id));
+      el.replaceChildren(h0, g0, el$("span", "muted", "No current listings, or not tracked here.")); return;
+    }
     const cell = (label, node, src, field) => {
       const d = el$("div"), v = el$("b"); v.append(node);
       v.dataset.source = src; v.dataset.field = field; v.dataset.where = "id=" + id;
       d.append(el$("span", "lbl", label), v); return d;
     };
     const grid = el$("div", "mini");
-    grid.append(cell("Lowest now", U.coin(L.min), "latest", "min"), cell("Median now", U.coin(L.med), "latest", "med"),
+    grid.append(ownedCell(), cell("Lowest now", U.coin(L.min), "latest", "min"), cell("Median now", U.coin(L.med), "latest", "med"),
       cell("Listings", U.num(L.n), "latest", "n"), cell("Units for sale", U.num(L.qty), "latest", "qty"),
       cell("Vendor value", SC && SC.vendor != null ? U.coin(SC.vendor) : document.createTextNode("—"), "scanner", "vendor"));
     if (SC && SC.vs_vendor != null) grid.append(cell("Lowest now vs vendor", pctNode(SC.vs_vendor), "scanner", "vs_vendor"));
     const HP = rowsOf("ledger_pl").find((r) => r.id === id);
     if (HP && HP.qty > 0) {
       const mine = (label, node) => { const d = el$("div", "mine"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); d.append(el$("span", "lbl", label), v); return d; };
-      grid.append(mine("You hold", U.num(HP.qty) + " units"), mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Paid total", U.coin(HP.cost)),
+      grid.append(mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Paid total", U.coin(HP.cost)),
         mine("After 5% cut (total)", HP.after == null ? "—" : U.coin(HP.after)), mine("Profit if sold today", U.coin((HP.realized || 0) + (HP.qty > 0 && HP.after != null ? HP.after : 0), { signed: true, tone: true })));
     }
     if (T) {
