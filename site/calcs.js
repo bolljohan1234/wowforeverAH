@@ -644,10 +644,13 @@
   // positions: what the fund character holds (soulbound left out) plus everything it has traded, at today's lowest price
   dash.calc("fund_pos", {
     title: "Fund positions",
-    description: "Items the fund character holds or has traded: units, what it paid and received, worth at today's lowest price after the 5% cut.",
-    inputs: ["fund_saved", "fund_hold", "latest", "ledger_fund"],
-    fn: (fund, hold, latest, ledger) => {
+    description: "Items the fund character has bought, sold or made: units held, what it paid and received, worth at today's lowest price after the 5% cut. Items it had from the start are left out.",
+    inputs: ["fund_saved", "fund_hold", "latest", "ledger_fund", "gamedb"],
+    fn: (fund, hold, latest, ledger, gdb) => {
       const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
+      // only items the fund traded or made count (user 2026-12-07): what the character had from the start (starter food, hearthstone) is left out
+      const made = new Set();
+      for (const e of Object.values((gdb[0] && gdb[0].events) || {})) if (e && e.char === meta.char && (e.kind === "craft_made" || e.kind === "de_made") && e.id != null) made.add(Number(e.id));
       const P = new Map(latest.map((r) => [r.id, r.min])), M = new Map();
       const get = (id) => { if (!M.has(id)) M.set(id, { id: id, qty: 0, bought: 0, cost: 0, sold: 0, received: 0 }); return M.get(id); };
       const c = hold.find((h) => h.char === meta.char);
@@ -656,9 +659,9 @@
         if (r.char !== meta.char) continue;
         const x = get(Number(r.item_id));
         if (r.how === "bought" || r.how === "buyback") { x.bought += r.qty; x.cost += r.unit * r.qty; }
-        else if (r.how === "sold" || r.how === "vendored") { x.sold += r.qty; x.received += r.unit * r.qty; }
+        else if (r.how === "sold" || r.how === "vendored") { x.sold += r.qty; x.received += r.unit * r.qty; if (r.how === "sold") x.ah = true; }
       }
-      return [...M.values()].map((x) => {
+      return [...M.values()].filter((x) => x.bought || x.ah || made.has(x.id)).map((x) => {   // vendoring the starter food doesn't bring it back
         const low = P.has(x.id) ? P.get(x.id) : null, worth = low == null ? 0 : Math.round(low * 0.95) * x.qty;
         return Object.assign(x, { low: low, worth: worth, avg: x.bought ? Math.round(x.cost / x.bought) : null, profit: x.received + worth - x.cost });
       }).sort((a, b) => b.worth - a.worth || b.cost - a.cost);
