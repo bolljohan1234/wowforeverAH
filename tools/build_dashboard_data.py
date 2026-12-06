@@ -130,6 +130,11 @@ for t, rows in all_snaps:
 ddir = os.path.join(out, "daily")
 os.makedirs(ddir, exist_ok=True)
 shards = {}
+from datetime import date as _date
+def _med(v):
+    v = sorted(v); n = len(v)
+    return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+wk_devs = [[] for _ in range(7)]   # per weekday (Mon = 0): each item's average deviation, for the all-items view
 for i, days in dayx.items():
     rows_ = []
     for day in sorted(days):
@@ -138,11 +143,33 @@ for i, days in dayx.items():
             continue
         lo, hi = min(p for _, p in pts), max(p for _, p in pts)
         lom = next(m for m, p in pts if p == lo); him = next(m for m, p in pts if p == hi)
-        rows_.append([day, lo, lom, sum(1 for _, p in pts if p == lo) - 1, hi, him, sum(1 for _, p in pts if p == hi) - 1, len(pts)])
+        rows_.append([day, lo, lom, sum(1 for _, p in pts if p == lo) - 1, hi, him, sum(1 for _, p in pts if p == hi) - 1, len(pts), round(sum(p for _, p in pts) / len(pts))])
+    # weekday effect: each day's mean against the median of the item's daily means within 3 days either side (removes the trend);
+    # row[9] = that deviation, only when 4+ days are in the window
+    ords = [_date.fromisoformat(r[0]).toordinal() for r in rows_]
+    per_wd = [[] for _ in range(7)]
+    for k, r in enumerate(rows_):
+        win = [rows_[j][8] for j in range(len(rows_)) if abs(ords[j] - ords[k]) <= 3]
+        dev = None
+        ref = _med(win) if len(win) >= 4 else None
+        if ref:
+            dev = round(r[8] / ref - 1, 4)
+            per_wd[_date.fromisoformat(r[0]).weekday()].append(dev)
+        r.append(dev)
+    if len(rows_) >= 7:
+        for w in range(7):
+            if per_wd[w]:
+                wk_devs[w].append(sum(per_wd[w]) / len(per_wd[w]))
     if rows_:
         shards.setdefault(int(i) % 64, {})[str(i)] = rows_
 for k in range(64):
     json.dump(shards.get(k, {}), open(os.path.join(ddir, f"{k}.json"), "w"), separators=(",", ":"))
+wk_days = [0] * 7   # how many calendar days of each weekday the data covers
+for d in sorted({day for days in dayx.values() for day in days}):
+    wk_days[_date.fromisoformat(d).weekday()] += 1
+json.dump({"rows": [{"wd": w, "dev": None if _med(wk_devs[w]) is None else round(_med(wk_devs[w]), 4), "items": len(wk_devs[w]), "days": wk_days[w]} for w in range(7)]},
+          open(os.path.join(out, "weekday.json"), "w"), separators=(",", ":"))
+print("weekday (all items):", [(r, len(wk_devs[r])) for r in range(7)])
 print("daily extremes:", sum(len(v) for v in shards.values()), "items in 64 files,", sum(os.path.getsize(os.path.join(ddir, f)) for f in os.listdir(ddir)) // 1024, "KB")
 kept = {r["id"] for r in hist}
 vp = os.path.join(repo, "vendor.json")
