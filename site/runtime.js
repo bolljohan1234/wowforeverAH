@@ -92,7 +92,9 @@
   const hm = (sec) => { const d = new Date(sec * 1000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   const day = (sec) => { const d = new Date(sec * 1000); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const E = (m) => window.LUA.entries(m);
-  dash.calc("holdings_saved", {
+  // the joint fund's character (Legacy.lua fund.char) is kept apart: its gold, items and trades never count as yours
+  const fundChar = (db) => (db && db.legacy && db.legacy.fund && db.legacy.fund.char ? String(db.legacy.fund.char) : null);
+  dash.calc("holdings_all", {
     inputs: ["gamedb"],
     fn: (g) => {
       const db = g[0]; if (!db) return [];
@@ -106,25 +108,38 @@
       }
       const W = db.warband && db.warband.items;
       if (W && E(W).length) { const items = {}; for (const [id, n] of E(W)) items[id] = [0, Number(n) || 0, 0, 0, 0]; out.push({ id: "warband", char: "Warband bank", cls: null, money: 0, items: items, at: db.warband.at ? db.warband.at * 1000 : null, src: "addon" }); }
-      return out;
+      const F = fundChar(db);
+      return out.map((r) => (r.char === F ? Object.assign(r, { fund: true }) : r));
     },
   });
+  dash.calc("holdings_saved", { inputs: ["holdings_all"], fn: (h) => h.filter((r) => !r.fund) });
   // one total per day: each character's gold that day, or the last known amount before it
   dash.calc("gold_saved", {
     inputs: ["gamedb"],
     fn: (g) => {
       const db = g[0]; if (!db) return [];
       const log = E(db.moneyLog).map(([d, m]) => [String(d), m]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-      const last = new Map(), out = [];
+      const last = new Map(), out = [], F = fundChar(db);
       for (const [d, m] of log) {
-        for (const [k, v] of E(m)) last.set(k, Number(v) || 0);
+        for (const [k, v] of E(m)) if (k !== F) last.set(k, Number(v) || 0);
         let sum = 0; for (const v of last.values()) sum += v;
         out.push({ id: d, date: d, amount: sum, src: "addon" });
       }
       // today's figure from what every character holds now (characters that never logged gold are counted too)
-      const now = E(db.chars).reduce((s, [, c]) => s + (Number(c.money) || 0), 0), today = day(Date.now() / 1000);
+      const now = E(db.chars).reduce((s, [k, c]) => s + (k === F ? 0 : Number(c.money) || 0), 0), today = day(Date.now() / 1000);
       const t = out.find((r) => r.date === today);
       if (t) t.amount = now; else out.push({ id: today, date: today, amount: now, src: "addon" });
+      return out;
+    },
+  });
+  // the fund character's gold per day (last known amount on or before each day), for the fund report
+  dash.calc("fund_gold", {
+    inputs: ["gamedb"],
+    fn: (g) => {
+      const db = g[0], F = fundChar(db); if (!F) return [];
+      const out = E(db.moneyLog).filter(([, m]) => m && m[F] != null).map(([d, m]) => ({ id: String(d), date: String(d), amount: Number(m[F]) || 0 })).sort((a, b) => (a.date < b.date ? -1 : 1));
+      const c = db.chars && db.chars[F], today = day(Date.now() / 1000);
+      if (c) { const t = out.find((r) => r.date === today); if (t) t.amount = Number(c.money) || 0; else out.push({ id: today, date: today, amount: Number(c.money) || 0 }); }
       return out;
     },
   });
@@ -182,13 +197,13 @@
     inputs: ["gamedb"],
     fn: (g) => {
       const db = g[0], F = db && db.legacy && db.legacy.fund; if (!F || !F.char) return [];
-      const out = [{ id: "meta", kind: "meta", name: String(F.name || "Fund"), char: String(F.char), start: String(F.start || "") }];
+      const out = [{ id: "meta", kind: "meta", name: String(F.name || "Fund"), char: String(F.char), start: String(F.start || ""), fee: Number(F.fee) > 0 && Number(F.fee) < 1 ? Number(F.fee) : 0 }];
       for (const [k, v] of E(F.investors)) if (v && Number(v.gold) > 0) out.push({ id: "inv-" + k, kind: "inv", name: String(v.name || "?"), paid: Number(v.gold), date: String(v.date || "") });
       return out;
     },
   });
   // purchases and sales from the auction house mails the addon read, plus the ones typed in before the addon existed
-  dash.calc("ledger_saved", {
+  dash.calc("ledger_all_chars", {
     inputs: ["gamedb", "names"],
     fn: (g, names) => {
       const db = g[0]; if (!db) return [];
@@ -223,6 +238,8 @@
       return out;
     },
   });
+  dash.calc("ledger_saved", { inputs: ["ledger_all_chars", "gamedb"], fn: (l, g) => { const F = fundChar(g[0]); return F ? l.filter((r) => r.char !== F) : l; } });
+  dash.calc("ledger_fund", { inputs: ["ledger_all_chars", "gamedb"], fn: (l, g) => { const F = fundChar(g[0]); return F ? l.filter((r) => r.char === F) : []; } });
 
   // ---------- connecting the file: picked once, remembered by this browser, read again on every visit and when you come back to the tab ----------
   const IDB = {
