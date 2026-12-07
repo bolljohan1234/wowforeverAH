@@ -748,7 +748,7 @@
     dash.draw("ch_pfseries");
   }));
   // one time range for every time chart: 24 h, week or all time (from the first snapshot or first purchase, whichever is older), always ending now
-  const TIME_CHARTS = ["ch_fund", "ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs", "ch_dayext"];
+  const TIME_CHARTS = ["ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs", "ch_dayext"];
   U.setDaily(() => WOW.pfRange !== "24h");   // Week and All time: one point per day (the day's average); 24 h: every snapshot
   U.setTimeDomain(() => {
     const t1 = Date.now(), H = 3600e3;
@@ -1432,6 +1432,8 @@
     el.replaceChildren(...out);
   });
   // fund value over time: cash (paid in − bought + sold) + items held, at each snapshot's lowest price after the 5% cut
+  const ymdLocal = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
+  const hmLocal = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, "0"); return z(d.getHours()) + ":" + z(d.getMinutes()); };
   dash.draw("ch_fund", (el) => {
     if (!ready(el, ["fund_sum", "ledger_fund", "fund_saved", "hist", "snaps"])) return;
     const m = fundMeta(), S = rowsOf("fund_sum")[0];
@@ -1442,14 +1444,9 @@
     const snaps = rowsOf("snaps"), byId = new Map(rowsOf("hist").map((r) => [r.id, r]));
     const start = Math.min(toT(m.start, "00:00"), inv.length ? inv[0].t : Infinity), now = Date.now();
     const priceAt = (id, k) => { const h = byId.get(id); if (!h) return null; for (let i = k; i >= 0; i--) if (h.m[i] != null) return h.m[i]; return null; };
-    const times = new Set([start, now]);
-    snaps.forEach((s) => { if (s.t >= start && s.t <= now) times.add(s.t); });
-    ev.forEach((e) => { if (e.t > start) { times.add(e.t - 1); times.add(e.t); } });   // the chart starts at the fund's start with what was paid in
-    inv.forEach((r) => { if (r.t > start) { times.add(r.t - 1); times.add(r.t); } });
-    const T = [...times].sort((a, b) => a - b), val = [], paid = [];
-    let k = -1;
-    for (const t of T) {
-      while (k + 1 < snaps.length && snaps[k + 1].t <= t) k++;
+    // value at time t: cash (paid in − bought + sold) + items held at the lowest price of the last snapshot then, after the 5% cut
+    const at = (t) => {
+      let k = -1; while (k + 1 < snaps.length && snaps[k + 1].t <= t) k++;
       let cash = 0, items = 0; const H = new Map();
       for (const r of inv) if (r.t <= t) cash += r.v;
       const p = cash;
@@ -1460,10 +1457,32 @@
         else { cash += e.q * e.u; H.set(e.id, (H.get(e.id) || 0) - e.q); }
       }
       for (const [id, q] of H) { if (q <= 0) continue; const pr = k < 0 ? null : priceAt(id, k); items += q * Math.round((pr == null ? 0 : pr) * 0.95); }
-      val.push({ t: t, v: t === now ? S.nav : cash + items }); paid.push({ t: t, v: p });
-    }
-    U.lineChart(el, [{ label: "Paid in", color: "#e6c35c", pts: paid, legendTip: "Everything the investors have paid in (Legacy.lua)" }, { label: "Fund value", color: U.pal[0], pts: val, legendTip: "Gold + items at that time's lowest price, after the 5% cut; the last point is today's fund value" }], [],
-      { yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), zero: true, aria: "Fund value over time against everything paid in" });
+      return { paid: p, val: cash + items };
+    };
+    // one point per week (user 2026-12-07): Week 1 = the fund's start, Week 2 = the next Monday 00:00, and so on; last point = now (today's fund value)
+    const pts = [{ label: "Week 1", t: start, paid: at(start).paid, val: at(start).paid }];
+    const mon = new Date(start); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() + 7 - ((mon.getDay() + 6) % 7));
+    for (let w = 2; mon.getTime() <= now; w++) { const t = mon.getTime(), v = at(t - 1); pts.push({ label: "Week " + w, t: t, paid: v.paid, val: v.val }); mon.setDate(mon.getDate() + 7); }
+    pts.push({ label: "Now", t: now, paid: S.paid, val: S.nav });
+    const W = Math.max(280, el.clientWidth || 600), Hh = 260, M = { l: 56, r: 20, t: 16, b: 44 };
+    const x = d3.scalePoint(pts.map((p, i) => i), [M.l, W - M.r]).padding(0.4);
+    const hi = d3.max(pts, (p) => Math.max(p.paid, p.val)) * 1.1 || 1, y = d3.scaleLinear([0, hi], [Hh - M.b, M.t]).nice(5);
+    const svg = d3.create("svg").attr("class", "wow-chart").attr("width", W).attr("height", Hh).attr("viewBox", [0, 0, W, Hh]).attr("role", "img").attr("aria-label", "Fund value per week against everything paid in");
+    svg.append("g").attr("class", "axis").attr("transform", "translate(" + M.l + ",0)").call(d3.axisLeft(y).ticks(5).tickFormat(U.short).tickSize(-(W - M.l - M.r))).call((g) => g.select(".domain").remove()).call((g) => g.selectAll(".tick line").attr("stroke-opacity", 0.15));
+    const xa = svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (Hh - M.b) + ")");
+    pts.forEach((p, i) => {
+      xa.append("text").attr("x", x(i)).attr("y", 18).attr("text-anchor", "middle").attr("fill", "currentColor").attr("font-size", 12).text(p.label);
+      xa.append("text").attr("x", x(i)).attr("y", 33).attr("text-anchor", "middle").attr("fill", "currentColor").attr("opacity", 0.65).attr("font-size", 11).text(p.label === "Now" ? ymdLocal(p.t) + " " + hmLocal(p.t) : ymdLocal(p.t));
+    });
+    const series = [{ key: "paid", label: "Paid in", color: "#e6c35c" }, { key: "val", label: "Fund value", color: U.pal[0] }];
+    series.forEach((s) => {
+      svg.append("path").attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2.2).attr("d", d3.line((p, i) => x(i), (p) => y(p[s.key]))(pts));
+      pts.forEach((p, i) => svg.append("circle").attr("cx", x(i)).attr("cy", y(p[s.key])).attr("r", 4).attr("fill", s.color)
+        .append("title").text(p.label + " · " + ymdLocal(p.t) + (p.label === "Now" ? " " + hmLocal(p.t) : "") + "\nFund value: " + U.coin(p.val, { trim: false }) + "\nPaid in: " + U.coin(p.paid, { trim: false }) + "\nMultiple: " + (p.paid ? (p.val / p.paid).toFixed(2) + "x" : "—")));
+    });
+    const leg = el$("div", "legend");
+    series.forEach((s) => { const it = el$("span", "lg"); it.title = s.key === "paid" ? "Everything the investors have paid in (Legacy.lua)" : "Gold + items at that time's lowest price, after the 5% cut; Now = today's fund value"; const sw = el$("i"); sw.style.cssText = "display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:" + s.color; it.append(sw, s.label); it.style.marginRight = "14px"; leg.append(it); });
+    el.replaceChildren(leg, svg.node());
   });
   dash.draw("fpos_rows", (tb) => {
     if (!ready(tb, ["fund_pos"])) return;
