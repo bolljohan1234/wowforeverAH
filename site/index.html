@@ -257,7 +257,10 @@
   <section id="fund" class="tabpanel" data-panel="fund" aria-labelledby="h-fund" hidden>
     <h2 id="h-fund">Blackrock Capital</h2>
     <p class="note" data-draw="fund_note"></p>
-    <div class="tiles hero" data-draw="fund_tiles" data-source="fund_sum fund_inv"></div>
+    <div class="tiles hero" data-draw="fund_tiles" data-source="fund_sum"></div>
+    <div class="cgrid">
+      <section class="panel wide" aria-labelledby="h-fval"><h3 id="h-fval" title="Gold on the fund character + its items at each snapshot's lowest price, after the 5% cut, against everything paid in">Fund value over time</h3><div class="chartbox" data-source="fund_sum ledger_fund fund_saved hist snaps" data-draw="ch_fund"></div></section>
+    </div>
     <section aria-labelledby="h-fpos">
       <h3 id="h-fpos">Positions</h3>
       <div class="tbar"><input class="tfilter" data-tv="fpos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fpos"></span></div>
@@ -267,6 +270,7 @@
     </section>
     <details class="fold more" id="h-fmore"><summary>More</summary>
       <details class="fold" id="h-finv" open><summary>Investors</summary>
+        <div class="tbar"><input class="tfilter" data-tv="finv" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_finv"></span></div>
         <div class="scroll"><table class="tbl" data-tv="finv" data-source="fund_inv" data-row-key="id">
           <thead><tr><th data-field="name">Investor</th><th data-field="date">Paid in on</th><th data-field="paid">Paid in</th><th data-field="share" title="Paid in ÷ everything paid in">Share</th><th data-field="value" title="Share × (fund value − management fee)">Value now</th><th data-field="gain">Gain</th></tr></thead>
           <tbody data-draw="finv_rows"></tbody></table></div>
