@@ -382,3 +382,5 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow header .sub a { color: #9cc2ff; }
 .wow table[data-tv="camp"] td:nth-child(5), .wow table[data-tv="camp"] td:nth-child(6), .wow table[data-tv="camp"] td:nth-child(7) { white-space: normal; min-width: 130px; max-width: 220px; }
 .wow table[data-tv="camp"] td:nth-child(11) { white-space: normal; min-width: 240px; max-width: 360px; }
+
+.wow .weak { opacity: .55; }   /* "vs normal" that rests on little data or sits within the usual swing */
