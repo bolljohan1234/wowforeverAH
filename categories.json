@@ -27692,6 +27692,15 @@ null,
 null,
 0
 ],
+"19224": [
+"Consumable",
+"Food & Drink",
+35,
+25,
+"Non-equippable",
+null,
+0
+],
 "19227": [
 "Quest",
 "Quest",
@@ -28079,6 +28088,15 @@ null,
 null,
 0
 ],
+"19293": [
+"Weapon",
+"Mace",
+55,
+50,
+"One-Hand",
+null,
+0
+],
 "19295": [
 "Armor",
 "Miscellaneous",
@@ -28104,6 +28122,15 @@ null,
 13,
 "Back",
 "Binds when equipped",
+0
+],
+"19306": [
+"Consumable",
+"Food & Drink",
+45,
+35,
+"Non-equippable",
+null,
 0
 ],
 "1933": [
