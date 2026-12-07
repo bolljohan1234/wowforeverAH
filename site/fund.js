@@ -1,8 +1,9 @@
 // Fund report for Blackrock Capital: the joint fund run on one character (Legacy.lua fund), filled from the game file and Blizzard's prices.
-// Page 1 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), per period since the fund started.
+// Page 1 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), one point per week (Mon-Sun) since the fund started;
+//   the current week's point is now (the report goes out on Fridays).
 //   Fund value at a time T = the fund character's gold then (daily gold log) + what it held then at the lowest price then, after the 5% cut.
 //   The last point uses the game's current gold and holdings and today's prices (the same numbers as the Blackrock Capital tab).
-// Page 2 "Portfolio": share of the fund by gold and item, investors' shares, positions. Investor values are after the management fee
+// Page 2 "Portfolio": share of the fund by gold and item category (Blizzard class – subclass), investors' shares, positions per category. Investor values are after the management fee
 //   (a share of the profit, only when there is profit).
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -39,8 +40,8 @@
   const ed = (key, tag, cls) => "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' contenteditable="true" data-t="' + key + '" spellcheck="false">' + esc(TEXT[key]) + "</" + tag + ">";
 
   // ---------- the numbers ----------
-  function compute(P) {
-    const need = ["fund_saved", "fund_sum", "fund_pos", "fund_inv", "fund_gold", "ledger_fund", "hist", "snaps", "latest", "gamedb", "recipes", "names"].map(D);
+  function compute() {
+    const need = ["fund_saved", "fund_sum", "fund_pos", "fund_inv", "fund_gold", "ledger_fund", "hist", "snaps", "latest", "gamedb", "recipes", "names", "cats"].map(D);
     if (need.some((d) => d.status === "error")) return { err: "Could not load the data: " + (need.find((d) => d.status === "error").error || {}).message };
     if (need.some((d) => d.status !== "ok")) return null;
     const db = rows("gamedb")[0];
@@ -115,16 +116,26 @@
     }
 
     const startT = meta.start ? toT(meta.start, "00:00") : Math.min(...invRaw.map((r) => toT(r.date || ymd(Date.now()), "00:00")));
+    // weeks Monday 00:00 - Sunday 24:00, local time; the current week ends now
     const end = Date.now(), pts = [];
-    for (let i = 1; i <= P; i++) {
-      const T = i === P ? end : startT + (end - startT) * i / P;
-      const r = stateAt(T, i === P);
-      r.from = startT + (end - startT) * (i - 1) / P; r.to = T;
-      pts.push(r);
+    const monday = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+    const isoWeek = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const y = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - y) / 864e5 - 3 + ((y.getDay() + 6) % 7)) / 7); };
+    for (let from = monday(startT); from <= end; ) {
+      const nx = new Date(from); nx.setDate(nx.getDate() + 7);
+      const last = nx.getTime() > end, T = last ? end : nx.getTime() - 1;
+      const r = stateAt(T, last);
+      r.from = from; r.to = T; r.week = isoWeek(from); r.open = last;
+      pts.push(r); from = nx.getTime();
     }
     // page 2: share of the fund (gold + each item), investors, positions
-    const nm = new Map(rows("names").map((r) => [r.id, r.name]));
-    const pos = rows("fund_pos").map((p) => Object.assign({}, p, { name: nm.get(p.id) || "Item " + p.id }));
+    // positions are shown per category (Blizzard class – subclass), not per item (user 2026-12-07: the report is shared with the investors)
+    const cm = new Map(rows("cats").map((r) => [r.id, r])), G = new Map();
+    for (const p of rows("fund_pos")) {
+      const c = cm.get(p.id), name = c ? (c.sub && c.sub !== c.cls ? c.cls + " – " + c.sub : c.cls) : "Other";
+      if (!G.has(name)) G.set(name, { name: name, cost: 0, received: 0, worth: 0, profit: 0 });
+      const g = G.get(name); g.cost += p.cost; g.received += p.received; g.worth += p.worth; g.profit += p.profit;
+    }
+    const pos = [...G.values()].sort((a, b) => b.worth - a.worth || b.cost - a.cost);
     const slices = [{ name: "Gold", v: S.gold }].concat(pos.filter((p) => p.worth > 0).map((p) => ({ name: p.name, v: p.worth })));
     return { meta: meta, S: S, pts: pts, start: startT, end: end, inv: inv, pos: pos, slices: slices, snap: snaps.length ? snaps[snaps.length - 1].t : null };
   }
@@ -135,7 +146,7 @@
     const maxM = Math.max(2, ...pts.map((p) => p.mult || 0));
     const top = Math.ceil(maxM * 1.1 * 2) / 2;
     const y = (v) => T + (H - T - B) * (1 - v / top), n = pts.length, cw = (W - L - R) / n, x = (i) => L + cw * (i + 0.5);
-    let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Fund value as a multiple of the gold paid in, per period" font-family="Helvetica Neue, Arial, sans-serif">';
+    let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Fund value as a multiple of the gold paid in, per week" font-family="Helvetica Neue, Arial, sans-serif">';
     const step = top <= 4 ? 1 : 2;
     for (let v = 0; v <= top + 1e-9; v += step / 2) {
       if (Math.abs(v - 1) < 1e-9) continue;
@@ -147,10 +158,10 @@
     const ok = pts.map((p, i) => (p.mult == null ? null : [x(i), y(p.mult)])).filter(Boolean);
     if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linejoin="round"/>';
     pts.forEach((p, i) => {
-      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">Period ' + (i + 1) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">Week ' + p.week + "</text>";
       s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + ymd(p.from).slice(5) + " – " + ymd(p.to).slice(5) + "</text>";
       if (p.mult == null) return;
-      const tip = "Period " + (i + 1) + ": " + ymdhm(p.from) + " – " + ymdhm(p.to) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
+      const tip = "Week " + p.week + ": " + ymd(p.from) + " – " + (p.open ? ymdhm(p.to) : ymd(p.to)) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
       const col = p.mult >= 1 ? "#1e8a4c" : "#c0392b";
       s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/>';
       s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
@@ -180,19 +191,17 @@
     return '<div class="donutbox"><div class="k">' + esc(label) + "</div>" + s + leg + "</div>";
   }
   function positionsTable(pos) {
-    const top = pos.slice(0, 8);
-    if (!top.length) return '<p class="note">No items yet.</p>';
-    const cls = (v) => (v >= 0 ? "up" : "down");
-    return '<table class="ptab"><thead><tr><th>Item</th><th>Held</th><th>Paid</th><th>Received</th><th>Worth</th><th>Profit if sold today</th></tr></thead><tbody>' +
-      top.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + p.qty + "</td><td>" + (p.cost ? gsc(p.cost) : "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + gsc(p.worth) + '</td><td class="' + cls(p.profit) + '">' + sgsc(p.profit) + "</td></tr>").join("") +
-      (pos.length > top.length ? '<tr><td colspan="6" class="more">+ ' + (pos.length - top.length) + " more</td></tr>" : "") + "</tbody></table>";
+    if (!pos.length) return '<p class="note">No items yet.</p>';
+    const cls = (v) => (v >= 0 ? "up" : "down"), sum = (f) => pos.reduce((a, p) => a + f(p), 0), pr = sum((p) => p.profit);
+    return '<table class="ptab"><thead><tr><th>Category</th><th>Paid</th><th>Received</th><th>Worth</th><th>Profit if sold today</th></tr></thead><tbody>' +
+      pos.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + (p.cost ? gsc(p.cost) : "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + gsc(p.worth) + '</td><td class="' + cls(p.profit) + '">' + sgsc(p.profit) + "</td></tr>").join("") +
+      '<tr class="tot"><td>Total (' + pos.length + ")</td><td>" + gsc(sum((p) => p.cost)) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(sum((p) => p.worth)) + '</td><td class="' + cls(pr) + '">' + sgsc(pr) + "</td></tr></tbody></table>";
   }
 
   // ---------- the slides ----------
   let last = null;
   function render() {
-    const P = Number($("f-periods").value) || 5;
-    const r = compute(P);
+    const r = compute();
     const st = $("f-status");
     if (!r) { st.textContent = "Loading…"; return; }
     const off = !!r.err;
@@ -220,7 +229,8 @@
       b2 = '<div class="donuts">' + donut(r.slices, "Share of the fund", gsc(S.nav)) +
         donut(r.inv.map((i) => ({ name: i.name, v: i.value })), "Investors (after the fee)", r.inv.length + (r.inv.length === 1 ? " investor" : " investors")) + "</div>" +
         '<table class="ptab inv"><thead><tr><th>Investor</th><th>Paid in</th><th>Share</th><th>Value now</th><th>Gain</th></tr></thead><tbody>' +
-        r.inv.map((i) => "<tr><td>" + esc(i.name) + "</td><td>" + gsc(i.paid) + "</td><td>" + pct(i.share) + "</td><td>" + gsc(i.value) + '</td><td class="' + cls(i.gain) + '">' + sgsc(i.gain) + "</td></tr>").join("") + "</tbody></table>" +
+        r.inv.map((i) => "<tr><td>" + esc(i.name) + "</td><td>" + gsc(i.paid) + "</td><td>" + pct(i.share) + "</td><td>" + gsc(i.value) + '</td><td class="' + cls(i.gain) + '">' + sgsc(i.gain) + "</td></tr>").join("") +
+        (() => { const t = (f) => r.inv.reduce((a, i) => a + f(i), 0), g = t((i) => i.gain); return '<tr class="tot"><td>Total (' + r.inv.length + ")</td><td>" + gsc(t((i) => i.paid)) + "</td><td>" + pct(t((i) => i.share)) + "</td><td>" + gsc(t((i) => i.value)) + '</td><td class="' + cls(g) + '">' + sgsc(g) + "</td></tr>"; })() + "</tbody></table>" +
         '<div class="k sub">Positions</div>' + positionsTable(r.pos);
     } else { b1 = '<p class="note">No data yet.</p>'; b2 = b1; }
     el.innerHTML =
@@ -280,8 +290,6 @@
     btn.disabled = false;
   }
 
-  $("f-periods").value = String(LS.get("fund_periods") || 5);
-  $("f-periods").addEventListener("change", () => { LS.set("fund_periods", Number($("f-periods").value)); render(); });
   $("f-download").addEventListener("click", download);
   $("f-pdf").addEventListener("click", downloadPdf);
   dash.onData(() => setTimeout(render, 0));

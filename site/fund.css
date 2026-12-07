@@ -49,4 +49,5 @@ body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", 
 .slide .ptab th { text-align: left; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #8a8f99; font-weight: 600; border-bottom: 1px solid #d9dce2; padding: 6px 8px 6px 0; }
 .slide .ptab td { padding: 6px 8px 6px 0; border-bottom: 1px solid #eef0f3; }
 .slide .ptab td.more { color: #8a8f99; }
+.slide .ptab tr.tot td { font-weight: 700; border-top: 1px solid #d9dce2; border-bottom: 0; }
 @media (max-width: 700px) { .slide { padding: 22px 18px 16px; } .slide h1 { font-size: 26px; } .slide .stats { grid-template-columns: repeat(2, 1fr); } .slide .donuts { grid-template-columns: 1fr; } }

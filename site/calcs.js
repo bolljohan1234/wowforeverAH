@@ -695,9 +695,16 @@
     inputs: ["fund_saved", "fund_sum"],
     fn: (fund, sum) => {
       const S = sum[0]; if (!S) return [];
-      return fund.filter((r) => r.kind === "inv").map((r) => {
+      // one row per investor: several deposits by the same name (Legacy.lua, one line per deposit with its own date) are added up; date = the first deposit
+      const by = new Map();
+      for (const r of fund.filter((r) => r.kind === "inv")) {
+        const x = by.get(r.name);
+        if (!x) by.set(r.name, { id: r.id, name: r.name, date: r.date, paid: r.paid, n: 1 });
+        else { x.paid += r.paid; x.n++; if (r.date && (!x.date || r.date < x.date)) x.date = r.date; }
+      }
+      return [...by.values()].map((r) => {
         const share = S.paid ? r.paid / S.paid : 0, value = Math.round(share * S.net);   // after the management fee
-        return { id: r.id, name: r.name, date: r.date, paid: r.paid, share: share, value: value, gain: value - r.paid };
+        return { id: r.id, name: r.name, date: r.date, deposits: r.n, paid: r.paid, share: share, value: value, gain: value - r.paid };
       });
     },
   });
