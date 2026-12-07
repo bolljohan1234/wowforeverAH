@@ -325,7 +325,7 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp", "fpos", "ftr"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "sales", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp", "fpos", "finv", "ftr"];
   const MAXROWS = 500;
   const LIMIT = { log: 25, sales: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
   function tv(key, rows, cols, text) {
@@ -748,7 +748,7 @@
     dash.draw("ch_pfseries");
   }));
   // one time range for every time chart: 24 h, week or all time (from the first snapshot or first purchase, whichever is older), always ending now
-  const TIME_CHARTS = ["ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs", "ch_dayext"];
+  const TIME_CHARTS = ["ch_fund", "ch_pfseries", "chart", "chart_supply", "chart_sold", "chart_gap", "ch_profit", "ch_runs", "ch_dayext"];
   U.setDaily(() => WOW.pfRange !== "24h");   // Week and All time: one point per day (the day's average); 24 h: every snapshot
   U.setTimeDomain(() => {
     const t1 = Date.now(), H = 3600e3;
@@ -1429,8 +1429,41 @@
       tile("Result", goldS(S.result), [(S.multiple == null ? "—" : S.multiple.toFixed(2) + "x") + " of ", gold(S.paid), " paid in"], "Fund value − everything paid in, before the management fee"),
       tile("Management fee · " + U.pct(S.feeRate, false), gold(S.fee), ["investors: ", goldS(S.netResult), " · " + (S.netMultiple == null ? "—" : S.netMultiple.toFixed(2) + "x")], U.pct(S.feeRate, false) + " of the profit, only when there is profit. Investors share what is left"),
     ];
-    rowsOf("fund_inv").forEach((r) => out.push(tile(r.name + " · " + U.pct(r.share, false), gold(r.value), ["paid ", gold(r.paid), " · ", goldS(r.gain)], "Share = paid in ÷ everything paid in; value after the management fee" + (r.date ? " · paid in " + r.date : ""))));
     el.replaceChildren(...out);
+  });
+  // fund value over time: cash (paid in − bought + sold) + items held, at each snapshot's lowest price after the 5% cut
+  dash.draw("ch_fund", (el) => {
+    if (!ready(el, ["fund_sum", "ledger_fund", "fund_saved", "hist", "snaps"])) return;
+    const m = fundMeta(), S = rowsOf("fund_sum")[0];
+    if (!m || !S || !S.paid) return U.empty(el, m ? "No money paid in yet." : "No fund in the game file yet.");
+    const toT = (date, time) => new Date(date + "T" + (time || "12:00") + ":00").getTime();
+    const ev = rowsOf("ledger_fund").map((l) => ({ t: toT(l.date, l.time), how: l.how, id: l.item_id, q: l.qty, u: l.unit })).sort((a, b) => a.t - b.t);
+    const inv = rowsOf("fund_saved").filter((r) => r.kind === "inv").map((r) => ({ t: toT(r.date || m.start, "00:00"), v: r.paid })).sort((a, b) => a.t - b.t);
+    const snaps = rowsOf("snaps"), byId = new Map(rowsOf("hist").map((r) => [r.id, r]));
+    const start = Math.min(toT(m.start, "00:00"), inv.length ? inv[0].t : Infinity), now = Date.now();
+    const priceAt = (id, k) => { const h = byId.get(id); if (!h) return null; for (let i = k; i >= 0; i--) if (h.m[i] != null) return h.m[i]; return null; };
+    const times = new Set([start, now]);
+    snaps.forEach((s) => { if (s.t >= start && s.t <= now) times.add(s.t); });
+    ev.forEach((e) => { if (e.t >= start) { times.add(e.t - 1); times.add(e.t); } });
+    inv.forEach((r) => { if (r.t >= start) { times.add(r.t - 1); times.add(r.t); } });
+    const T = [...times].sort((a, b) => a - b), val = [], paid = [];
+    let k = -1;
+    for (const t of T) {
+      while (k + 1 < snaps.length && snaps[k + 1].t <= t) k++;
+      let cash = 0, items = 0; const H = new Map();
+      for (const r of inv) if (r.t <= t) cash += r.v;
+      const p = cash;
+      for (const e of ev) {
+        if (e.t > t) break;
+        if (e.how === "bought" || e.how === "buyback") { cash -= e.q * e.u; H.set(e.id, (H.get(e.id) || 0) + e.q); }
+        else if (e.how === "collected") H.set(e.id, (H.get(e.id) || 0) + e.q);
+        else { cash += e.q * e.u; H.set(e.id, (H.get(e.id) || 0) - e.q); }
+      }
+      for (const [id, q] of H) { if (q <= 0) continue; const pr = k < 0 ? null : priceAt(id, k); items += q * Math.round((pr == null ? 0 : pr) * 0.95); }
+      val.push({ t: t, v: t === now ? S.nav : cash + items }); paid.push({ t: t, v: p });
+    }
+    U.lineChart(el, [{ label: "Paid in", color: "#e6c35c", pts: paid, legendTip: "Everything the investors have paid in (Legacy.lua)" }, { label: "Fund value", color: U.pal[0], pts: val, legendTip: "Gold + items at that time's lowest price, after the 5% cut; the last point is today's fund value" }], [],
+      { yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), zero: true, aria: "Fund value over time against everything paid in" });
   });
   dash.draw("fpos_rows", (tb) => {
     if (!ready(tb, ["fund_pos"])) return;
@@ -1442,7 +1475,7 @@
   });
   dash.draw("finv_rows", (tb) => {
     if (!ready(tb, ["fund_inv"])) return;
-    const rows = rowsOf("fund_inv");
+    const rows = tv("finv", rowsOf("fund_inv"), [(r) => r.name, (r) => r.date || "", (r) => r.paid, (r) => r.share, (r) => r.value, (r) => r.gain], (r) => r.name);
     tb.replaceChildren(...rows.map((r) => tr(r.id, [r.name, r.date || "—", gold(r.paid), U.pct(r.share, false), gold(r.value), goldS(r.gain)])));
     if (rows.length) { const sum = (f) => rows.reduce((a, r) => a + f(r), 0); tb.append(totRow(["Total (" + rows.length + ")", "", gold(sum((r) => r.paid)), "100.0%", gold(sum((r) => r.value)), goldS(sum((r) => r.gain))])); }
   });
