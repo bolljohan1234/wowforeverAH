@@ -28187,6 +28187,24 @@ null,
 null,
 0
 ],
+"19304": [
+"Consumable",
+"Food & Drink",
+15,
+5,
+"Non-equippable",
+null,
+0
+],
+"19305": [
+"Consumable",
+"Food & Drink",
+25,
+15,
+"Non-equippable",
+null,
+0
+],
 "19306": [
 "Consumable",
 "Food & Drink",
@@ -34502,6 +34520,15 @@ null,
 60,
 55,
 "Wrist",
+"Binds when equipped",
+0
+],
+"252560": [
+"Armor",
+"Leather",
+61,
+56,
+"Legs",
 "Binds when equipped",
 0
 ],
