@@ -27674,6 +27674,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1913": [
+"Weapon",
+"Mace",
+12,
+7,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "1917": [
 "Weapon",
 "Dagger",
@@ -27688,6 +27697,15 @@ null,
 "Food & Drink",
 1,
 0,
+"Non-equippable",
+null,
+0
+],
+"19223": [
+"Consumable",
+"Food & Drink",
+5,
+1,
 "Non-equippable",
 null,
 0
@@ -43691,6 +43709,15 @@ null,
 12,
 7,
 "Wrist",
+"Binds when equipped",
+0
+],
+"3225": [
+"Weapon",
+"Dagger",
+11,
+6,
+"One-Hand",
 "Binds when equipped",
 0
 ],
@@ -62916,6 +62943,15 @@ null,
 45,
 "Non-equippable",
 null,
+0
+],
+"897": [
+"Armor",
+"Leather",
+29,
+24,
+"Wrist",
+"Binds when equipped",
 0
 ],
 "899": [
