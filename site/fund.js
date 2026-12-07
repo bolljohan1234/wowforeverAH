@@ -1,6 +1,6 @@
 // Fund report for Blackrock Capital: the joint fund run on one character (Legacy.lua fund), filled from the game file and Blizzard's prices.
-// Page 1 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), one point per week (Mon-Sun) since the fund started;
-//   the current week's point is now (the report goes out on Fridays).
+// Page 1 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), Week 1 = the fund's start, then one point every Monday 00:00;
+//   the last point is now (the report goes out on Fridays).
 //   Fund value at a time T = the fund character's gold then (daily gold log) + what it held then at the lowest price then, after the 5% cut.
 //   The last point uses the game's current gold and holdings and today's prices (the same numbers as the Blackrock Capital tab).
 // Page 2 "Portfolio": share of the fund by gold and item category (Blizzard class – subclass), investors' shares, positions per category. Investor values are after the management fee
@@ -118,19 +118,12 @@
     const startT = meta.start ? toT(meta.start, "00:00") : Math.min(...invRaw.map((r) => toT(r.date || ymd(Date.now()), "00:00")));
     // weeks Monday 00:00 - Sunday 24:00, local time; the current week ends now
     const end = Date.now(), pts = [];
-    // start point: what was paid in at the fund's start, before anything was bought (1.00x)
+    // Week 1 = the fund's start (what was paid in, 1.00x), Week 2 = the next Monday 00:00, and so on; the last point is now (user 2026-12-07)
     const p0 = paidAt(startT);
-    if (p0) pts.push({ T: startT, from: startT, to: startT, start: true, paid: p0, gold: p0, items: 0, nav: p0, mult: 1, unpriced: 0 });
-    const monday = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
-    const isoWeek = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const y = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - y) / 864e5 - 3 + ((y.getDay() + 6) % 7)) / 7); };
-    for (let from = monday(startT); from <= end; ) {
-      const nx = new Date(from); nx.setDate(nx.getDate() + 7);
-      const last = nx.getTime() > end, T = last ? end : nx.getTime() - 1;
-      const r = stateAt(T, last);
-      r.from = from; r.to = T; r.week = isoWeek(from); r.open = last;
-      pts.push(r); from = nx.getTime();
-    }
-    // page 2: share of the fund (gold + each item), investors, positions
+    pts.push({ T: startT, from: startT, to: startT, label: "Week 1", paid: p0, gold: p0, items: 0, nav: p0, mult: p0 ? 1 : null, unpriced: 0, first: true });
+    const mon = new Date(startT); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() + 7 - ((mon.getDay() + 6) % 7));
+    for (let w = 2; mon.getTime() <= end; w++) { const T = mon.getTime(), r = stateAt(T - 1, false); r.from = r.to = T; r.label = "Week " + w; pts.push(r); mon.setDate(mon.getDate() + 7); }
+    const rn = stateAt(end, true); rn.from = rn.to = end; rn.label = "Now"; rn.now = true; pts.push(rn);
     // positions are shown per category (Blizzard class – subclass), not per item (user 2026-12-07: the report is shared with the investors)
     const cm = new Map(rows("cats").map((r) => [r.id, r])), G = new Map();
     for (const p of rows("fund_pos")) {
@@ -161,10 +154,10 @@
     const ok = pts.map((p, i) => (p.mult == null ? null : [x(i), y(p.mult)])).filter(Boolean);
     if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linejoin="round"/>';
     pts.forEach((p, i) => {
-      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">' + (p.start ? "Start" : "Week " + p.week) + "</text>";
-      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + (p.start ? ymd(p.from).slice(5) : ymd(p.from).slice(5) + " – " + ymd(p.to).slice(5)) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">' + p.label + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + (p.now ? ymdhm(p.to).slice(5) : ymd(p.from).slice(5)) + "</text>";
       if (p.mult == null) return;
-      const tip = p.start ? "Start: " + ymd(p.from) + "\nMultiple 1.00x\nPaid in " + gsc(p.paid) : "Week " + p.week + ": " + ymd(p.from) + " – " + (p.open ? ymdhm(p.to) : ymd(p.to)) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
+      const tip = p.first ? p.label + ": " + ymd(p.from) + " (start)\nMultiple 1.00x\nPaid in " + gsc(p.paid) : p.label + ": " + (p.now ? ymdhm(p.to) : ymd(p.from) + " 00:00") + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
       const col = p.mult >= 1 ? "#1e8a4c" : "#c0392b";
       s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/>';
       s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
