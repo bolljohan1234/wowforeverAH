@@ -134,6 +134,31 @@ from datetime import date as _date
 def _med(v):
     v = sorted(v); n = len(v)
     return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+# ---- normal price: per item the MEDIAN of one lowest buyout per hour over the last 7 days (every hour counts the same; the
+# thinned history keeps every snapshot of the last 48 h but only one per 6 h before, which tilted the old average towards the
+# last 2 days). Row: id, med (normal), c (hourly points), f / l (first / last point, epoch s), lo / hi (7-day low / high),
+# sw (usual swing: median distance of the hourly prices from the normal, as a share of it). Needs 4+ points over 12+ h. ----
+ncut = all_snaps[-1][0] - 7 * 24 * H if all_snaps else 0
+per = {}
+for t, rows in all_snaps:
+    if t < ncut:
+        continue
+    for i, r in rows.items():
+        mp = to_int(r.get("min_price"))
+        if not mp or r.get("num_listings") in ("0", "", None) or str(i) not in names:
+            continue
+        per.setdefault(i, {})[t // H] = (t, mp)   # the last snapshot in each hour
+nrows = []
+for i, hrs in per.items():
+    v = sorted(hrs.values())
+    if len(v) < 4 or v[-1][0] - v[0][0] < 12 * H:
+        continue
+    ps = [p for _, p in v]
+    med = _med(ps)
+    sw = _med([abs(p - med) / med for p in ps]) if med else None
+    nrows.append({"id": i, "med": round(med), "c": len(ps), "f": v[0][0], "l": v[-1][0], "lo": min(ps), "hi": max(ps), "sw": round(sw, 4) if sw is not None else None})
+json.dump({"rows": nrows}, open(os.path.join(out, "norm.json"), "w"), separators=(",", ":"))
+print("normal prices:", len(nrows), "items")
 wk_devs = [[] for _ in range(7)]   # per weekday (Mon = 0): each item's average deviation, for the all-items view
 for i, days in dayx.items():
     rows_ = []

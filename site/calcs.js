@@ -251,9 +251,10 @@
 
   dash.calc("trends", {
     title: "Price, supply and sell-through signals",
-    description: "Per item: change since the previous snapshot and 24 h ago, position against its 7-day average, supply change, and estimated sales per day.",
-    inputs: ["hist", "snaps", "latest"],
-    fn: (history, snaps, latest) => {
+    description: "Per item: change since the previous snapshot and 24 h ago, position against its normal price (median of the hourly lowest prices over 7 days), supply change, and estimated sales per day.",
+    inputs: ["hist", "snaps", "latest", "norm"],
+    fn: (history, snaps, latest, norm) => {
+      const NM = new Map(norm.map((x) => [x.id, x]));   // normal price = median of one lowest buyout per hour over 7 days (norm.json)
       const H = 3600e3, K = snaps.length;
       if (!K) return [];
       const T = snaps.map((s) => s.t), last = K - 1, tNow = T[last];
@@ -273,7 +274,9 @@
         let pk = -1;
         for (let k = L.t > tNow ? last : last - 1; k >= 0; k--) if (m[k] != null) { pk = k; break; }   // a newer own scan is compared with the newest snapshot
         let avg7 = null, sd7 = null;
-        if (enough) {
+        const N = NM.get(L.id);
+        if (N && N.med > 0) avg7 = N.med;
+        else if (!NM.size && enough) {   // fallback while norm.json is missing
           const v = [];
           for (const k of win) if (m[k] != null) v.push(m[k]);
           if (v.length >= 4) {
@@ -290,7 +293,10 @@
           chg_prev: pk >= 0 && m[pk] > 0 ? (L.min - m[pk]) / m[pk] : null,
           chg24: k24 >= 0 && m[k24] > 0 ? (L.min - m[k24]) / m[k24] : null,
           avg7: avg7, dev7: avg7 ? (L.min - avg7) / avg7 : null,
-          vol7: avg7 ? sd7 / avg7 : null,
+          // what the normal price rests on, and whether the move is worth trusting: weak = under 3 listings now, under 24 hourly points, or within the usual swing
+          nc: N ? N.c : null, nf: N ? N.f * 1000 : null, nl: N ? N.l * 1000 : null, nlo: N ? N.lo : null, nhi: N ? N.hi : null, nsw: N ? N.sw : null,
+          weak: avg7 ? (!N || N.c < 24 || L.n < 3 || (N.sw != null && Math.abs((L.min - avg7) / avg7) < N.sw)) : null,
+          vol7: N && N.sw != null ? N.sw : avg7 && sd7 != null ? sd7 / avg7 : null,
           supply24: k24 >= 0 && r.q[k24] > 0 ? (L.qty - r.q[k24]) / r.q[k24] : null,
           sold_day: perDay,
           exp_share: sold + exp > 0 ? exp / (sold + exp) : null,
@@ -334,7 +340,7 @@
 
   dash.calc("buywatch", {
     title: "Buy watch",
-    description: "Items at least 8% below their 7-day average with at least 10 listings, cheapest relative to normal first.",
+    description: "Items at least 8% below their normal price with at least 10 listings, cheapest relative to normal first.",
     inputs: ["trends"],
     fn: (trends) =>
       trends.filter((t) => t.dev7 != null && t.dev7 <= -0.08 && t.n >= 10).sort((a, b) => a.dev7 - b.dev7).slice(0, 15)
@@ -343,7 +349,7 @@
 
   dash.calc("opportunity", {
     title: "Opportunity map",
-    description: "Every item with a 7-day average: price against normal (x) and estimated sales per day (y).",
+    description: "Every item with a normal price: price against normal (x) and estimated sales per day (y).",
     inputs: ["trends"],
     fn: (trends) => trends.filter((t) => t.dev7 != null && t.n >= 10 && t.sold_day != null).map((t) => ({ id: t.id, name: t.name, dev7: t.dev7, sold_day: t.sold_day, now: t.now })),
   });
@@ -379,6 +385,7 @@
           else if (ch.dir > 0 && /^consider selling/i.test(text) && ch.verdict !== "As expected") { short = "Wait (buffed)"; tone = "flat"; text = "Wait: " + text; }
           else if (ch.dir > 0 && /^hold$/i.test(short)) { short = "Hold (buffed)"; tone = "up"; }
         }
+        if (t && t.weak && short !== "Hold" && short !== "Too early") text += " · the move vs normal is weak (see the vs normal hover)";
         return { item: p.item, id: p.id, avg: p.avg, price: p.price, dev7: t ? t.dev7 : null, chg24: t ? t.chg24 : null, advice: text, short: short, tone: tone, change: ch || null };
       });
     },
@@ -492,7 +499,7 @@
 
   dash.calc("flip_view", {
     title: "Flip scanner",
-    description: "A flip is a few units listed well below the price most units sit at. Most units at is the unit-weighted median listing price. Cheap units are those at 80% of it or less; they must be at most 30% of all units, the item must sell 1+ a day and the cheap units within about 7 days, and the cheap units must cost at most 90% of the normal price (the 7-day average lowest price), with a resale price at most 1.5x normal. Gear sold in several versions is left out, since its price gaps are between versions. Buy the cheap units, resell at the first price above them, after the 5% auction cut, 10%+ return. Uses your own AH scan when it is newer than the collector's snapshot (it sees every price level), otherwise the snapshot median and the saved price ladder.",
+    description: "A flip is a few units listed well below the price most units sit at. Most units at is the unit-weighted median listing price. Cheap units are those at 80% of it or less; they must be at most 30% of all units, the item must sell 1+ a day and the cheap units within about 7 days, and the cheap units must cost at most 90% of the normal price (the median of the hourly lowest prices over 7 days), with a resale price at most 1.5x normal. Gear sold in several versions is left out, since its price gaps are between versions. Buy the cheap units, resell at the first price above them, after the 5% auction cut, 10%+ return. Uses your own AH scan when it is newer than the collector's snapshot (it sees every price level), otherwise the snapshot median and the saved price ladder.",
     inputs: ["latest", "trends", "ladder_view", "variants"],
     fn: (latest, trends, ladders, variants) => {
       const CUT = 0.8, Lm = new Map(ladders.map((r) => [r.id, r.lv])), T = new Map(trends.map((t) => [t.id, t]));

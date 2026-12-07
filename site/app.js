@@ -319,7 +319,6 @@
     return { n: s.length, first: s.length ? s[0].t : null, last: s.length ? s[s.length - 1].t : null };
   };
   // what the "normal price" average really covers: all snapshots from the last 7 days, so it grows from hours to 7 days
-  const avgName = () => { const si = snapInfo(), h = si.n > 1 ? Math.min(168, (si.last - si.first) / 3600e3) : 0; return h >= 167 ? "7-day average" : h < 1 ? "average (no data yet)" : "average of the last " + (h >= 48 ? Math.round(h / 24) + " days" : Math.round(h) + " h"); };
   const localToday = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
   const signedShort = (v) => (v < 0 ? "−" : "+") + U.short(Math.abs(v));
@@ -388,6 +387,28 @@
     });
   }
   const pctNode = (v) => tn(U.pct(v, true), v == null ? "" : U.tone(v));
+  // "vs normal" everywhere: the % with what it rests on in the hover, greyed with "?" when it is weak (user 2026-12-07)
+  let TRM_src = null, TRM = new Map();
+  const trendOf = (id) => { const r = rowsOf("trends"); if (r !== TRM_src) { TRM_src = r; TRM = new Map(r.map((t) => [t.id, t])); } return TRM.get(id); };
+  function devCell(id, dev, inCard) {
+    const T = trendOf(id);
+    if (dev === undefined) dev = T ? T.dev7 : null;
+    if (dev == null) { const s = el$("span", "muted", "—"); s.title = "No normal price yet: needs 4+ hourly prices over 12+ hours in the last 7 days"; return s; }
+    const s = pctNode(dev);
+    if (!T || !T.avg7) return s;
+    const why = [];
+    if (T.nc != null && T.nc < 24) why.push("only " + T.nc + " hourly prices");
+    if (T.n < 3) why.push(T.n + " listing" + (T.n === 1 ? "" : "s") + " now");
+    if (T.nsw != null && Math.abs(dev) < T.nsw) why.push("within its usual swing");
+    s.title = ["Lowest now " + U.coinText(T.now) + " · normal " + U.coinText(T.avg7),
+      T.nc != null ? "Normal = median of " + T.nc + " hourly lowest prices, " + U.when(T.nf) + " – " + U.when(T.nl) : "Normal = average of the snapshots",
+      T.nlo != null ? "7-day low " + U.coinText(T.nlo) + " · high " + U.coinText(T.nhi) : "",
+      T.nsw != null ? "Usually moves ±" + (T.nsw * 100).toFixed(1) + "% around normal" : "",
+      T.weak ? "Weak: " + (why.join(", ") || "too little data") : "",
+      inCard ? "The normal price is the blue-grey line on the price chart" : "Click the row for the price chart with the normal line"].filter(Boolean).join("\n");
+    if (T.weak) { s.classList.add("weak"); s.append("?"); }
+    return s;
+  }
   stat("s_value", "portfolio", "value", (v) => U.coin(v, { trim: true }));
   // "Profit" is only what sales have made; what you would make selling everything today is shown under it
   stat("s_profit", "portfolio", "realized", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
@@ -415,7 +436,7 @@
     const T = D("trends"), tr = T.status === "ok" ? T.data : null;
     const has24 = tr ? tr.some((t) => t.chg24 != null) : hrs >= 24, hasAvg = tr ? tr.some((t) => t.dev7 != null) : si.n >= 4 && hrs >= 12;
     return [["24 h trends", has24, "Needs a snapshot from 18 to 30 hours back"],
-      ["Averages (normal price): " + (hrs >= 167 ? "full 7 days" : hrs >= 48 ? Math.round(hrs / 24) + " days so far" : Math.round(hrs) + " h so far"), hasAvg, "Needs 4 snapshots spanning 12 hours; it becomes a full 7-day average after a week"],
+      ["Normal price: " + (hrs >= 167 ? "full 7 days" : hrs >= 48 ? Math.round(hrs / 24) + " days so far" : Math.round(hrs) + " h so far"), hasAvg, "Median of the hourly lowest prices; needs 4 hourly prices over 12 hours, full after 7 days"],
       ["Sales estimates", si.n >= 2, "Needs two snapshots"], ["Time of day", si.n >= 48, "Needs about 48 snapshots (" + si.n + " so far)"], ["Price ladders", hasLadder, "Needs a collector run with the ladder step"]];
   }
   dash.draw("ready_list", (el) => {
@@ -544,7 +565,7 @@
     };
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
       cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 ? U.coin(r.realized, { signed: true, tone: true }) : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
-      r.dev7 == null ? "—" : pctNode(r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
+      devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
     if (rows.length) tb.append(totRow(GSUM.pos(rows)));
   });
@@ -1112,7 +1133,7 @@
     selId();
     tb.replaceChildren(...scanRows().map((r) => {
       const t = tr(r.id, [nameCell(r.name, r.id), U.coin(r.min), r.vendor == null ? "—" : U.coin(r.vendor), r.vs_vendor == null ? "—" : pctNode(r.vs_vendor), underUnits(r), underProfit(r), U.num(r.n),
-        r.chg24 == null ? "—" : pctNode(r.chg24), r.dev7 == null ? "—" : pctNode(r.dev7), soldCell(r.sold_day, r.id),
+        r.chg24 == null ? "—" : pctNode(r.chg24), devCell(r.id, r.dev7), soldCell(r.sold_day, r.id),
         usesCell(r)], r.id);
       t.tabIndex = 0; return t;
     }));
@@ -1184,7 +1205,7 @@
     if (T) {
       const pc = (v) => (v == null ? "—" : pctNode(v));
       grid.append(cell("Change since previous snapshot", pc(T.chg_prev), "trends", "chg_prev"), cell("Change over 24 h", pc(T.chg24), "trends", "chg24"),
-        cell("vs normal (" + avgName() + ")", pc(T.dev7), "trends", "dev7"), cell("Supply change over 24 h", pc(T.supply24), "trends", "supply24"),
+        cell("vs normal", devCell(T.id, T.dev7, true), "trends", "dev7"), cell("Supply change over 24 h", pc(T.supply24), "trends", "supply24"),
         cell("Estimated sold per day", T.sold_day == null ? "—" : U.num(T.sold_day, 1), "trends", "sold_day"),
         cell("Days of supply", T.days_supply == null ? "—" : U.num(T.days_supply, 1), "trends", "days_supply"));
     }
@@ -1199,13 +1220,15 @@
   }
   const pts = (S, key) => S.T.map((t, k) => ({ t: t, v: S.r[key][k] })).filter((p) => p.v != null);
   dash.draw("chart", (el) => {
-    if (!ready(el, ["hist", "snaps", "ledger_pl"])) return;
+    if (!ready(el, ["hist", "snaps", "ledger_pl", "trends"])) return;
     if (waitSel()) return;
     const S = itemSeries(WOW.id);
     if (!S || !S.r) return U.empty(el, "No price history for this item yet.");
-    const lp = rowsOf("ledger_pl").find((r) => r.id === WOW.id);
+    const lp = rowsOf("ledger_pl").find((r) => r.id === WOW.id), NT = trendOf(WOW.id), refs = [];
+    if (NT && NT.avg7) refs.push({ label: "Normal price", tip: "Normal price: median of the hourly lowest prices over 7 days", v: NT.avg7, color: "#9fb8d8", tag: "Normal " + U.coinText(NT.avg7) });
+    if (lp && lp.avg != null) refs.push({ label: "Your avg buy price", v: lp.avg, color: "#e6c35c", tag: "You paid " + U.coinText(lp.avg) });
     U.lineChart(el, [{ label: "Lowest price", color: U.pal[0], pts: pts(S, "m") }, { label: "Median price", color: U.pal[1], pts: pts(S, "d") }],
-      lp && lp.avg != null ? [{ label: "Your avg buy price", v: lp.avg, color: "#e6c35c", tag: "You paid " + U.coinText(lp.avg) }] : [], { marks: tradeMarks(WOW.id, ""), yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
+      refs, { marks: tradeMarks(WOW.id, ""), yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
   });
   dash.draw("chart_supply", (el) => {
     if (!ready(el, ["hist", "snaps"])) return;
@@ -1628,14 +1651,14 @@
   });
   dash.draw("buywatch_rows", (tb) => {
     if (!ready(tb, ["buywatch"])) return;
-    tb.replaceChildren(...tv("buy", rowsOf("buywatch"), [(r) => r.name, (r) => r.now, (r) => r.avg7, (r) => r.dev7, (r) => r.chg24, (r) => r.supply24, (r) => r.sold_day], (r) => r.name).map((r) => tr(r.id, [nameCell(r.name, r.id), U.coin(r.now), U.coin(r.avg7), pctNode(r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24),
+    tb.replaceChildren(...tv("buy", rowsOf("buywatch"), [(r) => r.name, (r) => r.now, (r) => r.avg7, (r) => r.dev7, (r) => r.chg24, (r) => r.supply24, (r) => r.sold_day], (r) => r.name).map((r) => tr(r.id, [nameCell(r.name, r.id), U.coin(r.now), U.coin(r.avg7), devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24),
       r.supply24 == null ? "—" : pctNode(r.supply24), soldCell(r.sold_day, r.id)], r.id)));
   });
   dash.draw("buywatch_note", (el) => {
     if (D("buywatch").status !== "ok") { el.textContent = ""; return; }
     const hasAvg = rowsOf("trends").some((t) => t.dev7 != null);
-    el.textContent = D("buywatch").data.length ? "" : hasAvg ? "No item is currently 8% or more below its " + avgName() + "."
-      : "Needs at least 4 snapshots spanning 12 hours before the normal price exists. Snapshots so far: " + snapInfo().n + ".";
+    el.textContent = D("buywatch").data.length ? "" : hasAvg ? "No item is currently 8% or more below its normal price."
+      : "Needs 4+ hourly prices over 12+ hours before the normal price exists.";
   });
   WOW.oppMode = WOW.oppMode || "cheap";
   document.querySelectorAll("[data-oppmode]").forEach((b) => b.addEventListener("click", () => {
@@ -1656,7 +1679,7 @@
   dash.draw("ch_opp", (el) => {
     if (!ready(el, ["opportunity", "latest"])) return;
     const pts = oppRows().filter((r) => catOk(r.id)).filter((r) => r.dev7 >= -0.6 && r.dev7 <= 1).map((r) => ({ id: r.id, x: r.dev7, y: r.sold_day, label: r.name }));
-    U.scatter(el, pts, { onPick: (r) => select(r.id, true), xfmt: (v) => U.pct(v), xlabel: "Price vs normal (average)", ylabel: "Est. units sold per day", xdomain: WOW.oppMode === "all" ? [-0.6, 1] : [-0.6, 0.05], ylog: true, labels: 8, rank: (p) => p.y * Math.max(0, -p.x), height: 340,
+    U.scatter(el, pts, { onPick: (r) => select(r.id, true), xfmt: (v) => U.pct(v), xlabel: "Price vs normal", ylabel: "Est. units sold per day", xdomain: WOW.oppMode === "all" ? [-0.6, 1] : [-0.6, 0.05], ylog: true, labels: 8, rank: (p) => p.y * Math.max(0, -p.x), height: 340,
       aria: "Opportunity map: price against normal and sales per day",
       empty: "No items match yet. This needs average prices and sales estimates, which build up as snapshots accumulate." });
   });
@@ -1876,7 +1899,7 @@
       statCell("Break-even sell price each", U.coin(Math.ceil(b / 0.95))),
       statCell("Profit selling at today's lowest (" + U.short(L.min) + ")", U.coin(net - cost, { signed: true, tone: true })),
       statCell("Return at today's lowest", pctNode(cost > 0 ? (net - cost) / cost : null)));
-    grid.append(statCell("Profit selling at the normal price (" + avgName() + ")", T.avg7 ? U.coin(profit(T.avg7), { signed: true, tone: true }) : "needs more data"));
+    grid.append(statCell("Profit selling at the normal price", T.avg7 ? U.coin(profit(T.avg7), { signed: true, tone: true }) : "needs more data"));
     grid.append(statCell("Sell price for a 10% profit", U.coin(Math.ceil((b * 1.1) / 0.95))));
     if (T.sold_day > 0) grid.append(statCell("Market sells about", U.num(T.sold_day, 1) + " per day (" + U.num(qty / T.sold_day, 1) + " days for your " + U.num(qty) + ")"));
     el.replaceChildren(el$("h3", "", L.name), grid, el$("p", "note", "Profit uses the 5% auction cut. The price and the sales speed are estimates; a big quantity will push the price up when you buy and down when you sell."));
