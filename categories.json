@@ -53729,6 +53729,15 @@ null,
 null,
 0
 ],
+"6117": [
+"Armor",
+"Miscellaneous",
+1,
+0,
+"Shirt",
+null,
+0
+],
 "6123": [
 "Armor",
 "Cloth",
@@ -62736,6 +62745,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"880": [
+"Weapon",
+"Staff",
+23,
+18,
+"Two-Hand",
+"Binds when equipped",
 0
 ],
 "8827": [
