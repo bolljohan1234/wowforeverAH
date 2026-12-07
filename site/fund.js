@@ -118,6 +118,9 @@
     const startT = meta.start ? toT(meta.start, "00:00") : Math.min(...invRaw.map((r) => toT(r.date || ymd(Date.now()), "00:00")));
     // weeks Monday 00:00 - Sunday 24:00, local time; the current week ends now
     const end = Date.now(), pts = [];
+    // start point: what was paid in at the fund's start, before anything was bought (1.00x)
+    const p0 = paidAt(startT);
+    if (p0) pts.push({ T: startT, from: startT, to: startT, start: true, paid: p0, gold: p0, items: 0, nav: p0, mult: 1, unpriced: 0 });
     const monday = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
     const isoWeek = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const y = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - y) / 864e5 - 3 + ((y.getDay() + 6) % 7)) / 7); };
     for (let from = monday(startT); from <= end; ) {
@@ -158,10 +161,10 @@
     const ok = pts.map((p, i) => (p.mult == null ? null : [x(i), y(p.mult)])).filter(Boolean);
     if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linejoin="round"/>';
     pts.forEach((p, i) => {
-      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">Week ' + p.week + "</text>";
-      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + ymd(p.from).slice(5) + " – " + ymd(p.to).slice(5) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">' + (p.start ? "Start" : "Week " + p.week) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + (p.start ? ymd(p.from).slice(5) : ymd(p.from).slice(5) + " – " + ymd(p.to).slice(5)) + "</text>";
       if (p.mult == null) return;
-      const tip = "Week " + p.week + ": " + ymd(p.from) + " – " + (p.open ? ymdhm(p.to) : ymd(p.to)) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
+      const tip = p.start ? "Start: " + ymd(p.from) + "\nMultiple 1.00x\nPaid in " + gsc(p.paid) : "Week " + p.week + ": " + ymd(p.from) + " – " + (p.open ? ymdhm(p.to) : ymd(p.to)) + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
       const col = p.mult >= 1 ? "#1e8a4c" : "#c0392b";
       s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/>';
       s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";

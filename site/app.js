@@ -1444,8 +1444,8 @@
     const priceAt = (id, k) => { const h = byId.get(id); if (!h) return null; for (let i = k; i >= 0; i--) if (h.m[i] != null) return h.m[i]; return null; };
     const times = new Set([start, now]);
     snaps.forEach((s) => { if (s.t >= start && s.t <= now) times.add(s.t); });
-    ev.forEach((e) => { if (e.t >= start) { times.add(e.t - 1); times.add(e.t); } });
-    inv.forEach((r) => { if (r.t >= start) { times.add(r.t - 1); times.add(r.t); } });
+    ev.forEach((e) => { if (e.t > start) { times.add(e.t - 1); times.add(e.t); } });   // the chart starts at the fund's start with what was paid in
+    inv.forEach((r) => { if (r.t > start) { times.add(r.t - 1); times.add(r.t); } });
     const T = [...times].sort((a, b) => a - b), val = [], paid = [];
     let k = -1;
     for (const t of T) {
