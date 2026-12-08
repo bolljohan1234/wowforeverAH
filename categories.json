@@ -22607,6 +22607,15 @@ null,
 "Binds when equipped",
 0
 ],
+"15687": [
+"Armor",
+"Shield",
+65,
+60,
+"Off Hand",
+"Binds when equipped",
+0
+],
 "15693": [
 "Armor",
 "Leather",
@@ -27123,6 +27132,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"18634": [
+"Armor",
+"Miscellaneous",
+52,
+47,
+"Trinket",
+"Binds when equipped",
 0
 ],
 "18637": [

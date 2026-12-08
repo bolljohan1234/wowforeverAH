@@ -42,3 +42,4 @@ from_utc,to_utc,hours,missed_snapshots,cause,runs_in_gap
 2026-12-02T01:22Z,2026-12-02T03:17Z,1.92,1,no_new_data,2
 2026-12-02T09:17Z,2026-12-02T11:17Z,2.0,1,no_run,0
 2026-12-07T19:19Z,2026-12-07T21:20Z,2.02,1,no_run,0
+2026-12-08T20:20Z,2026-12-08T22:20Z,2.0,1,no_run,0
