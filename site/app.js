@@ -554,7 +554,7 @@
     const key = WOW.tile === "after" ? (r) => r.pt : (r) => (r.value == null ? -1 : r.value);
     base.sort((a, b) => key(b) - key(a));
     const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.paid, (r) => r.sold, (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
-      (r) => (r.sold > 0 || r.paid > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
+      (r) => (r.sold > 0 || r.paid > 0 || r.dep > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
     const HM = D("holdings_tradeable").status === "ok" ? holders() : new Map();
     const qtyCell = (r) => {
@@ -564,7 +564,7 @@
       return s;
     };
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
-      cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 ? U.coin(r.realized, { signed: true, tone: true }) : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
+      cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 || r.dep > 0 ? (() => { const c = U.coin(r.realized, { signed: true, tone: true }); if (r.dep > 0) { const w = el$("span", "", ""); w.append(c); w.title = "Includes " + U.coinText(r.dep) + " in deposits lost on listings that expired or were cancelled"; return w; } return c; })() : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
       devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
     if (rows.length) tb.append(totRow(GSUM.pos(rows)));
@@ -581,19 +581,28 @@
   });
   GSUM.purch = (rows) => ["Total", U.num(sumOf(rows, (r) => r.bought)), "", gold(sumOf(rows, (r) => r.paid)), "", U.num(sumOf(rows, (r) => r.qty)), ""];
   // My listings: what you posted vs what sold and what came back
-  GSUM.mylist = (rows) => ["Total", U.num(sumOf(rows, (r) => r.posted)), "", U.num(sumOf(rows, (r) => r.sold)), "", U.num(sumOf(rows, (r) => r.back)), "", ""];
+  // a deposit cell: the amount (red when lost), "?" when some deposits are unknown (posted before addon v0.5.8 and no sale mail to learn from)
+  const depCell = (v, unk, lost, n) => {
+    if (!v && !unk) return "—";
+    const w = el$("span", "", ""); if (v) w.append(U.coin(lost ? -v : v, lost ? { signed: true, tone: true } : {})); if (unk) w.append(el$("span", "muted", (v ? " + " : "") + "? × " + U.num(unk)));
+    w.title = lost ? "Lost on listings that expired or were cancelled" + (unk ? "; " + U.num(unk) + " unit(s) with an unknown deposit (posted before addon v0.5.8)" : "")
+      : "Deposit on " + U.num(n || 0) + " unit(s) on the AH now: lost if they expire or you cancel, back if they sell" + (unk ? "; " + U.num(unk) + " unit(s) with an unknown deposit" : "");
+    return w;
+  };
+  GSUM.mylist = (rows) => ["Total", U.num(sumOf(rows, (r) => r.posted)), "", U.num(sumOf(rows, (r) => r.sold)), "", U.num(sumOf(rows, (r) => r.back)), "", "",
+    depCell(sumOf(rows, (r) => r.dep_lost), sumOf(rows, (r) => r.dep_unk), true), depCell(sumOf(rows, (r) => r.dep_risk), sumOf(rows, (r) => r.dep_risk_unk), false, sumOf(rows, (r) => r.dep_risk_n))];
   dash.draw("mylist_rows", (tb) => {
-    if (!ready(tb, ["my_listings", "latest"])) return;
+    if (!ready(tb, ["my_listings", "latest", "deposits_saved"])) return;
     const low = new Map(rowsOf("latest").map((r) => [r.id, r.m]));
-    const rows = tv("mylist", rowsS("my_listings"), [(r) => r.item, (r) => r.posted, (r) => r.avg_post, (r) => r.sold, (r) => r.avg_sold, (r) => r.back, (r) => r.avg_back, (r) => r.rate], (r) => r.item);
+    const rows = tv("mylist", rowsS("my_listings"), [(r) => r.item, (r) => r.posted, (r) => r.avg_post, (r) => r.sold, (r) => r.avg_sold, (r) => r.back, (r) => r.avg_back, (r) => r.rate, (r) => r.dep_lost, (r) => r.dep_risk], (r) => r.item);
     const pctTone = (v) => { const s = el$("span", "", v == null ? "—" : U.pct(v)); if (v != null) s.dataset.tone = v >= 0.5 ? "up" : "down"; return s; };
     tb.replaceChildren(...rows.map((r) => {
       const now = low.get(r.id), lp = el$("span", "", r.avg_post == null ? "—" : ""); if (r.avg_post != null) lp.append(U.coin(r.avg_post));
       if (r.avg_post != null && now) lp.title = "Lowest on the AH now: " + U.coinText(now);
-      return reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.posted), lp, U.num(r.sold), r.avg_sold == null ? "—" : U.coin(r.avg_sold), r.back ? U.num(r.back) : "—", r.avg_back == null ? "—" : U.coin(r.avg_back), pctTone(r.rate)], r.id));
+      return reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.posted), lp, U.num(r.sold), r.avg_sold == null ? "—" : U.coin(r.avg_sold), r.back ? U.num(r.back) : "—", r.avg_back == null ? "—" : U.coin(r.avg_back), pctTone(r.rate), depCell(r.dep_lost, r.dep_unk, true), depCell(r.dep_risk, r.dep_risk_unk, false, r.dep_risk_n)], r.id));
     }));
     if (rows.length) tb.append(totRow(GSUM.mylist(rows)));
-    else tb.replaceChildren(tr("none", [el$("span", "muted", "Nothing posted yet."), "", "", "", "", "", "", ""]));
+    else tb.replaceChildren(tr("none", [el$("span", "muted", "Nothing posted yet."), "", "", "", "", "", "", "", "", ""]));
   });
   dash.draw("purch_rows", (tb) => {
     if (!ready(tb, ["ledger_pl", "ledger_all"])) return;
@@ -1428,6 +1437,8 @@
       tile("Fund value", gold(S.nav), ["gold ", gold(S.gold), " · items ", gold(S.items)], "Gold on " + S.char.replace(/-PvP$/, "") + " + its items at today's lowest price, after the 5% cut" + (S.at ? " · read " + U.when(S.at) : "")),
       tile("Result", goldS(S.result), [(S.multiple == null ? "—" : S.multiple.toFixed(2) + "x") + " of ", gold(S.paid), " paid in"], "Fund value − everything paid in, before the management fee"),
       tile("Management fee · " + U.pct(S.feeRate, false), gold(S.fee), ["investors: ", goldS(S.netResult), " · " + (S.netMultiple == null ? "—" : S.netMultiple.toFixed(2) + "x")], U.pct(S.feeRate, false) + " of the profit, only when there is profit. Investors share what is left"),
+      // deposits (user 2026-12-08): already out of the fund's gold; lost for good when a listing expires or is cancelled
+      tile("Deposits lost", goldS(-(S.depLost || 0)), ["on the AH now: ", gold(S.depRisk || 0)], "Deposits lost on listings that expired or were cancelled. \"On the AH now\" is the deposit on what is listed: back if it sells, lost if it expires or is cancelled. Both are already out of the fund's gold"),
     ];
     el.replaceChildren(...out);
   });
@@ -1500,14 +1511,21 @@
     if (rows.length) { const sum = (f) => rows.reduce((a, r) => a + f(r), 0); tb.append(totRow(["Total (" + rows.length + ")", "", gold(sum((r) => r.paid)), "100.0%", gold(sum((r) => r.value)), goldS(sum((r) => r.gain))])); }
   });
   dash.draw("ftr_rows", (tb) => {
-    if (!ready(tb, ["ledger_fund", "fund_saved"])) return;
+    if (!ready(tb, ["ledger_fund", "fund_saved", "deposits_fund"])) return;
     const m = fundMeta();
-    const base = rowsOf("ledger_fund").map((r) => Object.assign({}, r, { key: r.id, id: r.item_id }));
+    const base = rowsOf("ledger_fund").map((r) => Object.assign({}, r, { key: r.id, id: r.item_id }))
+      // expired / cancelled listings, with the deposit lost per unit and in total (unknown deposits show "?")
+      .concat(rowsOf("deposits_fund").filter((d) => d.kind === "lost").map((d) => ({ key: d.id, id: d.item_id, item: d.item, how: d.how, qty: d.qty, unit: d.unit, date: d.date, time: d.time, dep: true })));
     const when = (r) => r.date + (r.time ? " " + r.time : "");
     const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty], (r) => r.item + " " + r.how);
     if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 6; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }
-    const TY = { bought: "Bought", sold: "Sold", vendored: "Vendored", buyback: "Bought back" };
-    tb.replaceChildren(...rows.map((r) => { const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty), gold(r.unit), gold(r.unit * r.qty)], r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
+    const TY = { bought: "Bought", sold: "Sold", vendored: "Vendored", buyback: "Bought back", expired: "Expired", cancelled: "Cancelled" };
+    tb.replaceChildren(...rows.map((r) => {
+      const cells = r.dep ? (() => { const a = el$("span", "", r.unit == null ? "?" : ""), b = el$("span", "", r.unit == null ? "?" : "");
+        if (r.unit != null) { a.append(gold(r.unit)); b.append(goldS(-r.unit * r.qty)); }
+        a.title = b.title = r.unit == null ? "Deposit unknown (posted before addon v0.5.8 and no sale mail of this item yet)" : "Deposit lost: per unit and in total"; return [a, b]; })()
+        : [gold(r.unit), gold(r.unit * r.qty)];
+      const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty)].concat(cells), r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
   });
 
   // ---------- Info > Campsite stations ----------
@@ -1967,6 +1985,8 @@
       const v = r.qty * Number(r.unit || 0) * (r.how === "sold" || r.how === "vendored" ? 1 : -1);
       byDay.set(r.date, (byDay.get(r.date) || 0) + v); any = true;
     }
+    // deposits lost on expired/cancelled listings count on the day the listing came back (user 2026-12-08)
+    for (const d of rowsOf("deposits_saved")) if (d.kind === "lost" && d.dep > 0) { byDay.set(d.date, (byDay.get(d.date) || 0) - d.dep); any = true; }
     if (!any) return [];
     const days = [...byDay].sort((x, y) => (x[0] < y[0] ? -1 : 1));
     let cum = 0; const pts = [{ t: dayT(days[0][0]) - 86400e3, v: 0 }];
@@ -1975,14 +1995,14 @@
     return pts;
   }
   dash.draw("ch_profit", (el) => {
-    if (!ready(el, ["ledger_all", "ledger_pl"])) return;
+    if (!ready(el, ["ledger_all", "ledger_pl", "deposits_saved"])) return;
     const pts = salesSeries();
     if (!pts.length) return U.empty(el, "No purchases or sales yet.");
-    U.lineChart(el, [{ label: "Profit", color: U.pal[2 % U.pal.length], pts: pts }], [], { yfmt: signedShort, tipfmt: (v) => U.coin(v, { signed: true, tone: true, trim: false }), aria: "Profit over time: sales received minus purchases paid" });
+    U.lineChart(el, [{ label: "Profit", color: U.pal[2 % U.pal.length], pts: pts }], [], { yfmt: signedShort, tipfmt: (v) => U.coin(v, { signed: true, tone: true, trim: false }), aria: "Profit over time: sales received minus purchases paid and deposits lost" });
   });
   dash.draw("ch_realized", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
-    const rows = rowsOf("ledger_pl").filter((r) => r.sold > 0 || r.paid > 0).sort((x, y) => y.realized - x.realized);
+    const rows = rowsOf("ledger_pl").filter((r) => r.sold > 0 || r.paid > 0 || r.dep > 0).sort((x, y) => y.realized - x.realized);
     U.hbar(el, rows.map((r) => ({ id: r.id, label: r.item, v: r.realized, tip: [el$("div", "", r.item), (() => { const d = el$("div", "", "Profit (sales − paid): "); d.append(U.coin(r.realized, { signed: true, tone: true, trim: false })); return d; })()] })),
       { onPick: (r) => select(r.id, true), fmt: signedShort, signed: true, aria: "Profit or loss from sales per item", empty: "Profit per item shows here once you record a sale." });
   });
