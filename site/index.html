@@ -265,7 +265,7 @@
       <h3 id="h-fpos">Positions</h3>
       <div class="tbar"><input class="tfilter" data-tv="fpos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fpos"></span></div>
       <div class="scroll"><table class="tbl" data-tv="fpos" data-source="fund_pos" data-row-key="id">
-        <thead><tr><th data-field="id">Item</th><th data-field="qty" title="Units the fund character holds now (soulbound left out)">Qty held</th><th data-field="bought">Bought</th><th data-field="avg" title="Average price paid per unit">Avg buy price</th><th data-field="cost">Paid</th><th data-field="sold" title="Units sold on the AH or to a vendor">Sold</th><th data-field="received" title="After the 5% auction cut">Received</th><th data-field="low">Lowest now</th><th data-field="worth" title="Qty held at today's lowest price, after the 5% cut">Worth</th><th data-field="profit" title="Received + Worth − Paid">Profit if sold today</th></tr></thead>
+        <thead><tr><th data-field="id">Item</th><th data-field="qty" title="Units the fund character holds now (soulbound left out)">Qty held</th><th data-field="bought">Bought</th><th data-field="avg" title="Average price paid per unit">Avg buy price</th><th data-field="cost" title="What the fund paid for these items: investors' money and reinvested sales">Cost</th><th data-field="sold" title="Units sold on the AH or to a vendor">Sold</th><th data-field="received" title="After the 5% auction cut">Received</th><th data-field="low">Lowest now</th><th data-field="worth" title="Qty held at today's lowest price, after the 5% cut">Worth</th><th data-field="profit" title="Received + Worth − Cost − deposits lost">Profit if sold today</th></tr></thead>
         <tbody data-draw="fpos_rows"></tbody></table></div>
     </section>
     <details class="fold more" id="h-fmore"><summary>More</summary>
@@ -274,6 +274,11 @@
         <div class="scroll"><table class="tbl" data-tv="finv" data-source="fund_inv" data-row-key="id">
           <thead><tr><th data-field="name">Investor</th><th data-field="date">Paid in on</th><th data-field="paid">Paid in</th><th data-field="share" title="Paid in ÷ everything paid in">Share</th><th data-field="value" title="Share × (fund value − management fee)">Value now</th><th data-field="gain">Gain</th></tr></thead>
           <tbody data-draw="finv_rows"></tbody></table></div>
+      </details>
+      <details class="fold" id="h-fcash" open><summary>Cash flow</summary>
+        <div class="scroll"><table class="tbl" data-source="fund_cash">
+          <thead><tr><th>Where the gold went</th><th>Amount</th></tr></thead>
+          <tbody data-draw="fcash_rows"></tbody></table></div>
       </details>
       <details class="fold" id="h-ftrades" open><summary>Trades</summary>
         <div class="scroll"><table class="tbl" data-tv="ftr" data-source="ledger_fund fund_saved deposits_fund" data-row-key="id">

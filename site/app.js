@@ -1510,6 +1510,15 @@
     tb.replaceChildren(...rows.map((r) => tr(r.id, [r.name, r.date || "—", gold(r.paid), U.pct(r.share, false), gold(r.value), goldS(r.gain)])));
     if (rows.length) { const sum = (f) => rows.reduce((a, r) => a + f(r), 0); tb.append(totRow(["Total (" + rows.length + ")", "", gold(sum((r) => r.paid)), "100.0%", gold(sum((r) => r.value)), goldS(sum((r) => r.gain))])); }
   });
+  dash.draw("fcash_rows", (tb) => {
+    if (!ready(tb, ["fund_cash"])) return;
+    const rows = rowsOf("fund_cash");
+    if (!rows.length) { tb.replaceChildren(); return; }
+    tb.replaceChildren(...rows.map((r) => { const l = el$("span", "", r.label + (r.est ? " *" : "")); l.title = r.tip || ""; return tr(r.id, [l, r.id === "in" ? gold(r.v) : goldS(r.v)]); }));
+    const t = el$("span", "", "Gold now"), last = totRow([t, gold(rows[0].gold)]);
+    t.title = "Satus's gold now. Of what was bought, " + U.coinText(rows[0].reinvested) + " came from reinvested sales";
+    tb.append(last);
+  });
   dash.draw("ftr_rows", (tb) => {
     if (!ready(tb, ["ledger_fund", "fund_saved", "deposits_fund"])) return;
     const m = fundMeta();

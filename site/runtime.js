@@ -221,7 +221,7 @@
           const vkey = "addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + vid + "|" + vq;
           if (seen.has(vkey)) continue;
           seen.add(vkey);
-          out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: Math.round(vu), qty: vq, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
+          out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: vu, qty: vq, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
           continue;
         }
         if (e.kind !== "buy" && e.kind !== "sell") continue;
@@ -232,7 +232,8 @@
         if (seen.has(key)) continue;
         seen.add(key);
         // a sale is booked at what you received per item: the price minus the 5% auction cut
-        const unit = e.kind === "sell" ? Math.round((total - (Number(e.cut) || 0)) / qty) : Math.round(total / qty);
+        // kept exact (not rounded to whole copper) so qty × unit is what was really paid or received; amounts are rounded only when shown
+        const unit = e.kind === "sell" ? (total - (Number(e.cut) || 0)) / qty : total / qty;
         out.push({ id: key, item: nm.get(id) || e.name || "Item " + id, item_id: id, unit: unit, qty: qty, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "sell" ? "sold" : "bought", src: "addon", char: e.char, key: key });
       }
       return out;
