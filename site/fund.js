@@ -91,7 +91,10 @@
     const goldLog = rows("fund_gold");
     const goldAt = (T) => { const d = ymd(T); let g = null; for (const r of goldLog) if (r.date <= d) g = r.amount; return g; };
     const inv = rows("fund_inv").concat([]), invRaw = rows("fund_saved").filter((r) => r.kind === "inv");
-    const paidAt = (T) => invRaw.filter((r) => !r.date || toT(r.date, "00:00") <= T).reduce((a, r) => a + r.paid, 0);
+    // every investor counts from the fund's start, whenever the gold arrived (user 2026-12-08): paid in is the full total at every point,
+    // and gold an investor sends later is counted as already in the fund (pendingAt) so the value isn't understated before it arrives
+    const paidAt = (T) => invRaw.reduce((a, r) => a + r.paid, 0);
+    const pendingAt = (T) => invRaw.filter((r) => r.date && toT(r.date, "00:00") > T).reduce((a, r) => a + r.paid, 0);
 
     function stateAt(T, final) {
       if (final) return { T: T, paid: S.paid, gold: S.gold, items: S.items, nav: S.nav, mult: S.multiple, unpriced: 0 };
@@ -110,7 +113,7 @@
         if (p == null) { unpriced++; continue; }
         items += q * Math.round(p * 0.95);
       }
-      const paid = paidAt(T), gold = goldAt(T);
+      const paid = paidAt(T), g0 = goldAt(T), gold = g0 == null ? null : g0 + pendingAt(T);
       if (gold == null) return { T: T, paid: paid, gold: null, items: items, nav: null, mult: null, unpriced: unpriced };
       return { T: T, paid: paid, gold: gold, items: items, nav: gold + items, mult: paid ? (gold + items) / paid : null, unpriced: unpriced };
     }
