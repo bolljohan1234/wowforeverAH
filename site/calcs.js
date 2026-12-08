@@ -101,13 +101,14 @@
   // Your own AH listings: what you posted, what sold and what came back, per item (posts, sales, expired and cancelled events).
   dash.calc("my_listings", {
     title: "My listings",
-    description: "Per item: units posted and the average price, units sold and the average price they sold at (before the 5% cut), units that expired or were cancelled and the price they were listed at.",
-    inputs: ["gamedb", "names"],
-    fn: (g, names) => {
+    description: "Per item: units posted and the average price, units sold and the average price they sold at (before the 5% cut), units that expired or were cancelled and the price they were listed at, and the deposits lost on them. The fund character's listings are left out.",
+    inputs: ["gamedb", "names", "deposits_saved", "fund_saved"],
+    fn: (g, names, deps, fund) => {
       const db = g[0]; if (!db || !db.events) return [];
+      const fm = fund.find((r) => r.kind === "meta"), FC = fm ? fm.char : null;
       const byName = new Map(names.map((r) => [String(r.name).toLowerCase(), r.id])), nm = new Map(names.map((r) => [r.id, r.name]));
       const ev = Object.values(db.events).map((e) => Object.assign({}, e, { t: Number(e.t) || 0, qty: Number(e.qty) || 0, id: e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase()) }))
-        .filter((e) => e.id != null && ["post", "sell", "expired", "cancelled"].includes(e.kind)).sort((a, b) => a.t - b.t);
+        .filter((e) => e.id != null && e.char !== FC && ["post", "sell", "expired", "cancelled"].includes(e.kind)).sort((a, b) => a.t - b.t);
       const m = new Map(), last = new Map();
       const row = (id) => m.get(id) || { id: id, item: nm.get(id) || "Item " + id, posted: 0, postedV: 0, sold: 0, soldV: 0, back: 0, backV: 0, last: 0 };
       for (const e of ev) {
@@ -118,7 +119,14 @@
         r.last = Math.max(r.last, e.t);
         m.set(e.id, r);
       }
-      return [...m.values()].filter((r) => r.posted || r.sold).map((r) => ({
+      const D = new Map();   // deposits lost (expired/cancelled) and on the AH now (lost if they don't sell), per item
+      for (const d of deps) {
+        const x = D.get(d.item_id) || { lost: 0, lostN: 0, unk: 0, risk: 0, riskN: 0, riskUnk: 0 };
+        if (d.kind === "lost") { if (d.dep == null) x.unk += d.qty; else { x.lost += d.dep; x.lostN += d.qty; } }
+        else if (d.dep == null) x.riskUnk += d.qty; else { x.risk += d.dep; x.riskN += d.qty; }
+        D.set(d.item_id, x);
+      }
+      return [...m.values()].filter((r) => r.posted || r.sold).map((r) => Object.assign({ dep_lost: 0, dep_unk: 0, dep_risk: 0, dep_risk_n: 0, dep_risk_unk: 0 }, (() => { const x = D.get(r.id); return x ? { dep_lost: x.lost, dep_unk: x.unk, dep_risk: x.risk, dep_risk_n: x.riskN, dep_risk_unk: x.riskUnk } : {}; })(), {
         id: r.id, item: r.item, posted: r.posted, avg_post: r.posted ? Math.round(r.postedV / r.posted) : null,
         sold: r.sold, avg_sold: r.sold ? Math.round(r.soldV / r.sold) : null,
         back: r.back, avg_back: r.back - (r.backN || 0) > 0 ? Math.round(r.backV / (r.back - (r.backN || 0))) : null,
@@ -142,8 +150,8 @@
   dash.calc("ledger_pl", {
     title: "Positions vs current prices",
     description: "Purchases, collections and sales grouped per item. Cost basis is the average cost of every unit you acquired (collected units cost nothing); what you still hold is valued at the lowest buyout in the newest snapshot.",
-    inputs: ["ledger_all", "latest", "hold_totals", "names"],
-    fn: (ledger, latest, htot, names) => {
+    inputs: ["ledger_all", "latest", "hold_totals", "names", "deposits_saved"],
+    fn: (ledger, latest, htot, names, deps) => {
       const now = new Map(latest.map((r) => [r.id, r]));
       // once your game inventory is known, units you no longer own (used, sold outside the log) stop counting
       const inGame = htot.length ? new Map(htot.map((r) => [r.id, r.total])) : null;
@@ -158,6 +166,12 @@
       }
       // items in your game inventory that are not in the log count as collected (cost nothing)
       const nm = new Map(names.map((r) => [r.id, r.name]));
+      // deposits lost on expired/cancelled listings are a cost of the item (user 2026-12-08); unknown deposits count 0
+      for (const d of deps) {
+        if (d.kind !== "lost" || !(d.dep > 0)) continue;
+        const g = groups.get(d.item_id) || { item: nm.get(d.item_id) || d.item, id: d.item_id, bq: 0, cq: 0, sq: 0, cost: 0, revenue: 0 };
+        g.dep = (g.dep || 0) + d.dep; groups.set(d.item_id, g);
+      }
       if (inGame) for (const [id, total] of inGame) {
         if (!now.has(id) || !(total > 0)) continue;
         const g = groups.get(id) || { item: nm.get(id) || "Item " + id, id: id, bq: 0, cq: 0, sq: 0, cost: 0, revenue: 0 };
@@ -178,14 +192,15 @@
         const after_pl = after == null ? null : after - costHeld;
         const vend = n && n.vendor != null && n.vendor > 0 ? n.vendor : null;
         // Profit = everything received from sales (after the 5% cut) minus everything paid for purchases, so it starts negative and rises as you sell
-        const realized = g.revenue - g.cost;
+        // ... minus the deposits lost on listings that expired or were cancelled
+        const dep = g.dep || 0, realized = g.revenue - g.cost - dep;
         // split into the part that was bought and the part that was collected (assumes sales and holdings mix in proportion)
         const fb = acquired ? g.bq / acquired : 0, held_b = Math.round(held * fb), sold_b = Math.round(g.sq * fb);
-        const revenue_b = g.revenue * fb, realized_b = revenue_b - g.cost;
+        const revenue_b = g.revenue * fb, realized_b = revenue_b - g.cost - dep * fb;
         return {
           held_b: held_b, held_c: held - held_b, sold_b: sold_b, sold_c: g.sq - sold_b, fb: fb, bought: g.bq,
           revenue_b: revenue_b, revenue_c: g.revenue - revenue_b, realized_b: realized_b, realized_c: realized - realized_b,
-          item: g.item, id: g.id, paid: g.cost, qty: held, log_qty: logHeld, collected: g.cq, auto: g.auto || 0, sold: g.sq, revenue: g.revenue, realized: realized,
+          item: g.item, id: g.id, paid: g.cost, dep: dep, qty: held, log_qty: logHeld, collected: g.cq, auto: g.auto || 0, sold: g.sq, revenue: g.revenue, realized: realized,
           cost: costHeld, avg: g.bq ? Math.round(g.cost / g.bq) : null, avg_sale: g.sq ? Math.round(g.revenue / g.sq) : null,
           vendor: vend, vendor_value: vend == null || !held ? null : vend * held, price: price, value: value, pl: pl, pct: pl == null || !costHeld ? null : pl / costHeld, med: n ? n.med : null, after: after, after_pl: after_pl, after_pct: after_pl == null || !costHeld ? null : after_pl / costHeld,
         };
@@ -652,14 +667,14 @@
   dash.calc("fund_pos", {
     title: "Fund positions",
     description: "Items the fund character has bought, sold or made: units held, what it paid and received, worth at today's lowest price after the 5% cut. Items it had from the start are left out.",
-    inputs: ["fund_saved", "fund_hold", "latest", "ledger_fund", "gamedb"],
-    fn: (fund, hold, latest, ledger, gdb) => {
+    inputs: ["fund_saved", "fund_hold", "latest", "ledger_fund", "gamedb", "deposits_fund"],
+    fn: (fund, hold, latest, ledger, gdb, deps) => {
       const meta = fund.find((r) => r.kind === "meta"); if (!meta) return [];
       // only items the fund traded or made count (user 2026-12-07): what the character had from the start (starter food, hearthstone) is left out
       const made = new Set();
       for (const e of Object.values((gdb[0] && gdb[0].events) || {})) if (e && e.char === meta.char && (e.kind === "craft_made" || e.kind === "de_made") && e.id != null) made.add(Number(e.id));
       const P = new Map(latest.map((r) => [r.id, r.min])), M = new Map();
-      const get = (id) => { if (!M.has(id)) M.set(id, { id: id, qty: 0, bought: 0, cost: 0, sold: 0, received: 0 }); return M.get(id); };
+      const get = (id) => { if (!M.has(id)) M.set(id, { id: id, qty: 0, bought: 0, cost: 0, sold: 0, received: 0, dep: 0, risk: 0 }); return M.get(id); };
       const c = hold.find((h) => h.char === meta.char);
       if (c) for (const [k, v] of Object.entries(c.items || {})) { const n = v.slice(0, 4).reduce((a, x) => a + (Number(x) || 0), 0); if (n > 0) get(Number(k)).qty += n; }
       for (const r of ledger) {
@@ -668,9 +683,11 @@
         if (r.how === "bought" || r.how === "buyback") { x.bought += r.qty; x.cost += r.unit * r.qty; }
         else if (r.how === "sold" || r.how === "vendored") { x.sold += r.qty; x.received += r.unit * r.qty; if (r.how === "sold") x.ah = true; }
       }
-      return [...M.values()].filter((x) => x.bought || x.ah || made.has(x.id)).map((x) => {   // vendoring the starter food doesn't bring it back
+      // deposits: lost on expired/cancelled listings (a cost), and on the AH now (lost if they don't sell)
+      for (const d of deps) { if (d.dep == null) continue; const x = get(Number(d.item_id)); if (d.kind === "lost") x.dep += d.dep; else x.risk += d.dep; }
+      return [...M.values()].filter((x) => x.bought || x.ah || x.dep || made.has(x.id)).map((x) => {   // vendoring the starter food doesn't bring it back
         const low = P.has(x.id) ? P.get(x.id) : null, worth = low == null ? 0 : Math.round(low * 0.95) * x.qty;
-        return Object.assign(x, { low: low, worth: worth, avg: x.bought ? Math.round(x.cost / x.bought) : null, profit: x.received + worth - x.cost });
+        return Object.assign(x, { low: low, worth: worth, avg: x.bought ? Math.round(x.cost / x.bought) : null, profit: x.received + worth - x.cost - x.dep });
       }).sort((a, b) => b.worth - a.worth || b.cost - a.cost);
     },
   });
@@ -686,7 +703,9 @@
       const profit = nav - paid, fee = profit > 0 ? Math.round(profit * meta.fee) : 0, net = nav - fee;
       return [{ id: "fund", name: meta.name, char: meta.char, start: meta.start, seen: !!c, at: c ? c.at : null, gold: gold, items: items, nav: nav, paid: paid,
         result: profit, multiple: paid ? nav / paid : null, feeRate: meta.fee, fee: fee, net: net, netResult: net - paid, netMultiple: paid ? net / paid : null,
-        cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0) }];
+        cost: pos.reduce((a, p) => a + p.cost, 0), received: pos.reduce((a, p) => a + p.received, 0),
+        // the fund's gold already shows deposits paid; these say how much of that is gone for good and how much is riding on listings now
+        depLost: pos.reduce((a, p) => a + (p.dep || 0), 0), depRisk: pos.reduce((a, p) => a + (p.risk || 0), 0) }];
     },
   });
   // investors: share of the fund = what they paid in / everything paid in (everyone pays in before the fund buys anything: user 2026-12-07)

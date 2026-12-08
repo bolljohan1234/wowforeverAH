@@ -240,6 +240,46 @@
   });
   dash.calc("ledger_saved", { inputs: ["ledger_all_chars", "gamedb"], fn: (l, g) => { const F = fundChar(g[0]); return F ? l.filter((r) => r.char !== F) : l; } });
   dash.calc("ledger_fund", { inputs: ["ledger_all_chars", "gamedb"], fn: (l, g) => { const F = fundChar(g[0]); return F ? l.filter((r) => r.char === F) : []; } });
+  // deposits (user 2026-12-08): a listing's deposit comes back when it sells and is lost when it expires or is cancelled.
+  // kind "lost" = one expired/cancelled event; kind "listed" = what is on the AH now (lost if it doesn't sell).
+  // Deposit per unit: the posting's own deposit (addon v0.5.8), else the latest posting of that item with a deposit,
+  // else the deposit on a sale mail of that item (the sale mail shows the deposit that came back); dep null = unknown.
+  dash.calc("deposits_all", {
+    inputs: ["gamedb", "names"],
+    fn: (g, names) => {
+      const db = g[0]; if (!db || !db.events) return [];
+      const byName = new Map(names.map((r) => [String(r.name).toLowerCase(), r.id])), nm = new Map(names.map((r) => [r.id, r.name]));
+      const ev = Object.values(db.events).map((e) => Object.assign({}, e, { t: Number(e.t) || 0, qty: Number(e.qty) || 0, id: e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase()) }))
+        .filter((e) => e.id != null && ["post", "sell", "expired", "cancelled"].includes(e.kind)).sort((a, b) => a.t - b.t);
+      const postRate = new Map(), anyPost = new Map(), saleRate = new Map(), out = [];
+      for (const e of ev) {
+        const dep = Number(e.deposit) || 0;
+        if (e.kind === "post" && dep > 0 && e.qty > 0) { postRate.set(e.char + "|" + e.id, { r: dep / e.qty, src: "posting" }); anyPost.set(e.id, { r: dep / e.qty, src: "posting" }); }
+        else if (e.kind === "sell" && dep > 0 && e.qty > 0) saleRate.set(e.id, { r: dep / e.qty, src: "sale mail" });
+      }
+      // rates known by the time of each event first; then fall back to any rate seen for the item (deposits barely change)
+      const seenPost = new Map(), seenSale = new Map();
+      const rateFor = (char, id, early) => early.post.get(char + "|" + id) || anyPost.get(id) || early.sale.get(id) || saleRate.get(id) || null;
+      for (const e of ev) {
+        const dep = Number(e.deposit) || 0;
+        if (e.kind === "post" && dep > 0 && e.qty > 0) seenPost.set(e.char + "|" + e.id, { r: dep / e.qty, src: "posting" });
+        else if (e.kind === "sell" && dep > 0 && e.qty > 0) seenSale.set(e.id, { r: dep / e.qty, src: "sale mail" });
+        else if (e.kind === "expired" || e.kind === "cancelled") {
+          const q = e.qty || 1, R = rateFor(e.char, e.id, { post: seenPost, sale: seenSale });
+          out.push({ id: "dep|" + e.char + "|" + e.kind + "|" + e.t + "|" + e.id, kind: "lost", how: e.kind, char: e.char, item_id: e.id, item: nm.get(e.id) || e.name || "Item " + e.id, qty: q,
+            unit: R ? Math.round(R.r) : null, dep: R ? Math.round(R.r * q) : null, src: R ? R.src : null, t: e.t, date: day(e.t || Date.now() / 1000), time: e.t ? hm(e.t) : "" });
+        }
+      }
+      for (const [ck, c] of E(db.chars)) for (const [, a] of E(c && c.auctionList)) {
+        const id = Number(a && a.id), q = Number(a && a.qty) || 1; if (!id) continue;
+        const R = postRate.get(ck + "|" + id) || anyPost.get(id) || saleRate.get(id) || null;
+        out.push({ id: "dep|" + ck + "|listed|" + id + "|" + (a.ends || ""), kind: "listed", char: ck, item_id: id, item: nm.get(id) || "Item " + id, qty: q, unit: R ? Math.round(R.r) : null, dep: R ? Math.round(R.r * q) : null, src: R ? R.src : null, ends: Number(a.ends) || null });
+      }
+      return out;
+    },
+  });
+  dash.calc("deposits_saved", { inputs: ["deposits_all", "gamedb"], fn: (d, g) => { const F = fundChar(g[0]); return F ? d.filter((r) => r.char !== F) : d; } });
+  dash.calc("deposits_fund", { inputs: ["deposits_all", "gamedb"], fn: (d, g) => { const F = fundChar(g[0]); return F ? d.filter((r) => r.char === F) : []; } });
 
   // ---------- connecting the file: picked once, remembered by this browser, read again on every visit and when you come back to the tab ----------
   const IDB = {
