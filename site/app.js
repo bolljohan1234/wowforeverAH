@@ -1440,7 +1440,8 @@
     if (!m || !S || !S.paid) return U.empty(el, m ? "No money paid in yet." : "No fund in the game file yet.");
     const toT = (date, time) => new Date(date + "T" + (time || "12:00") + ":00").getTime();
     const ev = rowsOf("ledger_fund").map((l) => ({ t: toT(l.date, l.time), how: l.how, id: l.item_id, q: l.qty, u: l.unit })).sort((a, b) => a.t - b.t);
-    const inv = rowsOf("fund_saved").filter((r) => r.kind === "inv").map((r) => ({ t: toT(r.date || m.start, "00:00"), v: r.paid })).sort((a, b) => a.t - b.t);
+    // every investor counts from the fund's start, whenever the gold arrived (user 2026-12-08)
+    const inv = rowsOf("fund_saved").filter((r) => r.kind === "inv").map((r) => ({ t: toT(m.start || r.date, "00:00"), v: r.paid })).sort((a, b) => a.t - b.t);
     const snaps = rowsOf("snaps"), byId = new Map(rowsOf("hist").map((r) => [r.id, r]));
     const start = Math.min(toT(m.start, "00:00"), inv.length ? inv[0].t : Infinity), now = Date.now();
     const priceAt = (id, k) => { const h = byId.get(id); if (!h) return null; for (let i = k; i >= 0; i--) if (h.m[i] != null) return h.m[i]; return null; };
