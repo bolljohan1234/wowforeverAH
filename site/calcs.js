@@ -692,6 +692,44 @@
     },
   });
   // one row: gold, items, fund value (gold + items after the cut), paid in, result and multiple
+  // where the fund's gold went (user 2026-12-08): paid in, sales, deposits, purchases → gold now; "Other" is whatever the
+  // addon doesn't see (mail postage, deposits it couldn't price), so the table always adds up to the gold now
+  dash.calc("fund_cash", {
+    title: "Fund cash flow",
+    inputs: ["fund_saved", "gamedb", "fund_sum"],
+    fn: (fund, g, sum) => {
+      const meta = fund.find((r) => r.kind === "meta"), S = sum[0], db = g[0]; if (!meta || !S || !db || !db.events) return [];
+      const ev = Object.values(db.events).filter((e) => e && e.char === meta.char);
+      const n = (v) => Number(v) || 0, rows = [], add = (key, label, v, tip, est) => rows.push({ id: key, label: label, v: Math.round(v), tip: tip, est: !!est });
+      const rate = new Map(); for (const e of ev) if (e.kind === "sell" && n(e.deposit) > 0 && n(e.qty) > 0) rate.set(Number(e.id), n(e.deposit) / n(e.qty));
+      let sold = 0, depBack = 0, vend = 0, bought = 0, back = 0, depPaid = 0, depEst = 0, depUnk = 0, nb = 0, ns = 0;
+      for (const e of ev) {
+        if (e.kind === "sell") { sold += n(e.total) - n(e.cut); depBack += n(e.deposit); ns++; }
+        else if (e.kind === "buy") { bought += n(e.total); nb++; }
+        else if (e.kind === "vendor") vend += n(e.total) || n(e.unit) * n(e.qty);
+        else if (e.kind === "buyback") back += n(e.total) || n(e.unit) * n(e.qty);
+        else if (e.kind === "post") {
+          if (n(e.deposit) > 0) depPaid += n(e.deposit);
+          else if (rate.has(Number(e.id))) { const d = rate.get(Number(e.id)) * n(e.qty); depPaid += d; depEst += d; }
+          else depUnk += n(e.qty);
+        }
+      }
+      const paidIn = fund.filter((r) => r.kind === "inv").reduce((a, r) => a + r.paid, 0);
+      add("in", "Paid in by investors", paidIn, "Everything the investors paid in");
+      add("sold", "Received from sales", sold, ns + " sale(s), after the 5% cut");
+      if (depBack) add("depback", "Deposits back with sales", depBack, "A listing's deposit comes back when it sells");
+      if (vend) add("vend", "Sold to vendors", vend, "Vendor sales (no cut)");
+      add("bought", "Bought items", -bought, nb + " purchase(s): investors' money first, then reinvested sales");
+      if (back) add("back", "Bought back from vendors", -back, "Vendor buybacks");
+      add("dep", "Deposits paid on postings", -depPaid, depEst ? "Includes " + Math.round(depEst) + "c estimated from sale mails (postings before addon v0.5.8)" : "From the postings (addon v0.5.8)", depEst > 0);
+      const known = rows.reduce((a, r) => a + r.v, 0), other = S.gold - known;
+      if (Math.abs(other) >= 1) add("other", "Other", other, "Gold the addon doesn't see: mail postage, deposits it couldn't price" + (depUnk ? " (" + depUnk + " unit(s) posted with no known deposit)" : "") + ", or gold moved by mail");
+      // how much of what was bought came from sales rather than from investors
+      const reinvested = Math.max(0, bought - paidIn);
+      return rows.map((r) => Object.assign(r, { gold: S.gold, reinvested: reinvested }));
+    },
+  });
+
   dash.calc("fund_sum", {
     title: "Fund value",
     inputs: ["fund_saved", "fund_hold", "fund_pos"],
