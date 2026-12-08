@@ -24110,6 +24110,15 @@ null,
 null,
 0
 ],
+"16170": [
+"Consumable",
+"Food & Drink",
+25,
+15,
+"Non-equippable",
+null,
+0
+],
 "16202": [
 "Trade Goods",
 "Enchanting",
@@ -49676,6 +49685,15 @@ null,
 34,
 29,
 "Chest",
+"Binds when equipped",
+0
+],
+"4477": [
+"Armor",
+"Shield",
+34,
+29,
+"Off Hand",
 "Binds when equipped",
 0
 ],
