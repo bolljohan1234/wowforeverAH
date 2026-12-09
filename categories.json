@@ -26936,6 +26936,15 @@ null,
 null,
 0
 ],
+"18486": [
+"Armor",
+"Cloth",
+61,
+56,
+"Chest",
+"Binds when equipped",
+0
+],
 "18487": [
 "Recipe",
 "Tailoring",
@@ -36411,6 +36420,15 @@ null,
 1,
 "Non-equippable",
 null,
+0
+],
+"254139": [
+"Container",
+"Reagent Bag",
+62,
+0,
+"Bag",
+"Binds when equipped",
 0
 ],
 "254140": [
