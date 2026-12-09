@@ -14561,6 +14561,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1458": [
+"Weapon",
+"Mace",
+23,
+18,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "14580": [
 "Armor",
 "Leather",
@@ -55533,6 +55542,15 @@ null,
 "Recipe",
 "First Aid",
 26,
+0,
+"Non-equippable",
+null,
+0
+],
+"6455": [
+"Miscellaneous",
+"Junk",
+1,
 0,
 "Non-equippable",
 null,
