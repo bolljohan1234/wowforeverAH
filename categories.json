@@ -23210,6 +23210,15 @@ null,
 null,
 0
 ],
+"15904": [
+"Weapon",
+"Fist Weapon",
+35,
+30,
+"Main Hand",
+null,
+0
+],
 "15905": [
 "Weapon",
 "Fist Weapon",
@@ -23233,6 +23242,15 @@ null,
 "Fist Weapon",
 25,
 20,
+"Off Hand",
+null,
+0
+],
+"15909": [
+"Weapon",
+"Fist Weapon",
+35,
+30,
 "Off Hand",
 null,
 0
@@ -32201,6 +32219,15 @@ null,
 "Binds when equipped",
 0
 ],
+"247824": [
+"Consumable",
+"Food & Drink",
+1,
+1,
+"Non-equippable",
+null,
+0
+],
 "247884": [
 "Trade Goods",
 "Enchanting",
@@ -39460,6 +39487,15 @@ null,
 "Pet",
 30,
 0,
+"Non-equippable",
+null,
+0
+],
+"2686": [
+"Consumable",
+"Food & Drink",
+1,
+1,
 "Non-equippable",
 null,
 0
