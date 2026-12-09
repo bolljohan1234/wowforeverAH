@@ -176,6 +176,7 @@
     },
   });
   // profession and item cooldowns per character (addon v0.5.6: chars[name].cd[key] = {name, ready (epoch s, 0 = ready), dur, at})
+  const CD_WRAP = 4294967296;   // 2^32 ms
   dash.calc("cooldowns_saved", {
     inputs: ["gamedb"],
     fn: (g) => {
@@ -183,7 +184,11 @@
       const out = [];
       for (const [name, c] of E(db.chars)) for (const [k, v] of E(c.cd)) {
         if (!v || typeof v !== "object") continue;
-        out.push({ id: name + "|" + k, char: name, cls: c.class || null, key: k, name: String(v.name || k), ready: (Number(v.ready) || 0) * 1000, dur: Number(v.dur) || null, at: (Number(v.at) || 0) * 1000 });
+        let ready = (Number(v.ready) || 0) * 1000;
+        const at = (Number(v.at) || 0) * 1000;
+        // a cooldown started before the PC's last restart comes back from the game 2^32 ms (49d 17h 2m 47s) too late; no real cooldown is that long
+        while (ready && at && ready - at > CD_WRAP - 7 * 864e5) ready -= CD_WRAP;
+        out.push({ id: name + "|" + k, char: name, cls: c.class || null, key: k, name: String(v.name || k), ready, dur: Number(v.dur) || null, at });
       }
       return out;
     },
