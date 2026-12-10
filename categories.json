@@ -26540,6 +26540,15 @@ null,
 null,
 0
 ],
+"18257": [
+"Recipe",
+"Alchemy",
+60,
+0,
+"Non-equippable",
+null,
+0
+],
 "18258": [
 "Quest",
 "Quest",
@@ -40351,6 +40360,15 @@ null,
 "Quest",
 1,
 0,
+"Non-equippable",
+null,
+0
+],
+"274274": [
+"Consumable",
+"Flasks",
+60,
+55,
 "Non-equippable",
 null,
 0
