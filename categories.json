@@ -31364,6 +31364,15 @@ null,
 null,
 0
 ],
+"2327": [
+"Armor",
+"Leather",
+10,
+5,
+"Wrist",
+null,
+0
+],
 "236": [
 "Armor",
 "Leather",
@@ -41633,6 +41642,15 @@ null,
 "Binds when equipped",
 0
 ],
+"279252": [
+"Armor",
+"Leather",
+65,
+60,
+"Waist",
+"Binds when equipped",
+0
+],
 "279258": [
 "Consumable",
 "Permanent",
@@ -41640,6 +41658,15 @@ null,
 60,
 "Non-equippable",
 null,
+0
+],
+"279261": [
+"Weapon",
+"Mace",
+65,
+60,
+"One-Hand",
+"Binds when equipped",
 0
 ],
 "279271": [
