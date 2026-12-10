@@ -31094,6 +31094,15 @@ null,
 null,
 0
 ],
+"229056": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "2291": [
 "Weapon",
 "Axe",
@@ -40346,6 +40355,15 @@ null,
 null,
 0
 ],
+"274387": [
+"Projectile",
+"Arrow",
+65,
+60,
+"Ammo",
+null,
+0
+],
 "2744": [
 "Quest",
 "Quest",
@@ -41591,6 +41609,15 @@ null,
 "279258": [
 "Consumable",
 "Permanent",
+65,
+60,
+"Non-equippable",
+null,
+0
+],
+"279272": [
+"Consumable",
+"Device",
 65,
 60,
 "Non-equippable",
