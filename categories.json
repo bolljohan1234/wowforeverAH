@@ -11222,6 +11222,15 @@ null,
 "Binds when equipped",
 0
 ],
+"14137": [
+"Armor",
+"Cloth",
+58,
+53,
+"Legs",
+"Binds when equipped",
+0
+],
 "14138": [
 "Armor",
 "Cloth",
@@ -40401,6 +40410,15 @@ null,
 0
 ],
 "274275": [
+"Consumable",
+"Flasks",
+60,
+55,
+"Non-equippable",
+null,
+0
+],
+"274276": [
 "Consumable",
 "Flasks",
 60,
