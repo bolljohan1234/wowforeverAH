@@ -20492,6 +20492,15 @@ null,
 null,
 0
 ],
+"15410": [
+"Trade Goods",
+"Leather",
+60,
+0,
+"Non-equippable",
+null,
+0
+],
 "15412": [
 "Trade Goods",
 "Leather",
@@ -25413,6 +25422,15 @@ null,
 41,
 "Two-Hand",
 "Binds when equipped",
+0
+],
+"17202": [
+"Miscellaneous",
+"Holiday",
+5,
+0,
+"Non-equippable",
+null,
 0
 ],
 "1721": [
@@ -41548,6 +41566,24 @@ null,
 "Junk",
 1,
 0,
+"Non-equippable",
+null,
+0
+],
+"279250": [
+"Armor",
+"Idol",
+65,
+60,
+"Relic",
+"Binds when equipped",
+0
+],
+"279258": [
+"Consumable",
+"Permanent",
+65,
+60,
 "Non-equippable",
 null,
 0
