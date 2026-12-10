@@ -40283,6 +40283,15 @@ null,
 null,
 0
 ],
+"274030": [
+"Trade Goods",
+"Enchanting",
+60,
+1,
+"Non-equippable",
+null,
+0
+],
 "274041": [
 "Miscellaneous",
 "Junk",
@@ -54203,6 +54212,15 @@ null,
 22,
 17,
 "Chest",
+"Binds when equipped",
+0
+],
+"6198": [
+"Armor",
+"Leather",
+30,
+25,
+"Wrist",
 "Binds when equipped",
 0
 ],
