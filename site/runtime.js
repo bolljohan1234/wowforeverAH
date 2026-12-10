@@ -298,11 +298,50 @@
   const S = { handle: null, live: false, mtime: 0, loadedAt: 0, name: "", state: "none", msg: "" };   // live: the last read came straight from your PC (not the kept copy)
   window.GAMEFILE = { loaded: () => S.state === "ok" };
 
+  // Expired / cancelled mails looted stack by stack (user 2026-12-10): addons before v0.5.10 logged the same mail again each time
+  // its item count went down (70, then 60, 40, 20) and once more with the subject's name "Item (70)" when the last stack was
+  // taken. The subject's "(N)" is the mail's real quantity; a later event of the same mail (same character, kind and item,
+  // arriving within 15 s of a kept one, no more units) is dropped, unless it still fits in what was posted and not sold.
+  function cleanEvents(db) {
+    const E0 = db && db.events; if (!E0 || typeof E0 !== "object") return;
+    const keys = Object.keys(E0), drop = new Set(), num = (v) => Number(v) || 0;
+    const nm = (e) => String(e.name || "").toLowerCase(), posted = new Map(), sold = new Map();
+    for (const k of keys) {
+      const e = E0[k]; if (!e) continue;
+      if ((e.kind === "expired" || e.kind === "cancelled") && e.id == null) {
+        const m = String(e.name || "").match(/^(.*\S) \((\d+)\)$/);
+        if (m) { e.name = m[1]; e.qty = Number(m[2]); }
+      }
+      const g = e.char + "|" + nm(e);
+      if (e.kind === "post") posted.set(g, (posted.get(g) || 0) + num(e.qty));
+      else if (e.kind === "sell") sold.set(g, (sold.get(g) || 0) + num(e.qty));
+    }
+    // posts may only carry the id; map ids to names seen on the same character's events
+    const idName = new Map(); for (const k of keys) { const e = E0[k]; if (e && e.id != null && e.name) idName.set(e.char + "|" + e.id, String(e.name).toLowerCase()); }
+    for (const k of keys) { const e = E0[k]; if (e && e.kind === "post" && !e.name && e.id != null && idName.has(e.char + "|" + e.id)) { const g = e.char + "|" + idName.get(e.char + "|" + e.id); posted.set(g, (posted.get(g) || 0) + num(e.qty)); } }
+    const back = keys.filter((k) => E0[k] && (E0[k].kind === "expired" || E0[k].kind === "cancelled"))
+      .sort((a, b) => num(E0[a].t) - num(E0[b].t) || num(E0[b].qty) - num(E0[a].qty));
+    // first pass: an event within 15 s of the mail's first event with no more units is a repeat candidate; the rest count as used
+    const last = new Map(), used = new Map(), cand = [];
+    for (const k of back) {
+      const e = E0[k], g = e.char + "|" + nm(e), gk = g + "|" + e.kind, q = num(e.qty) || 1, L = last.get(gk);
+      if (L && num(e.t) - L.t <= 15 && q <= L.q) { cand.push([k, g, q]); continue; }
+      last.set(gk, { t: num(e.t), q: q }); used.set(g, (used.get(g) || 0) + q);
+    }
+    // second pass: a candidate stays only when the item's postings leave room for it after every other return and sale
+    for (const [k, g, q] of cand) {
+      const room = (posted.get(g) || 0) - (sold.get(g) || 0) - (used.get(g) || 0);
+      if (posted.get(g) > 0 && q <= room) used.set(g, (used.get(g) || 0) + q); else drop.add(k);
+    }
+    for (const k of drop) delete E0[k];
+  }
+
   async function readFile(file) {
     if (file.lastModified === S.mtime && S.state === "ok") return;
     const text = await file.text();
     const root = window.LUA.parse(text), db = root.WoWForeverCompanionDB;
     if (!db || !db.chars) throw new Error("This does not look like WoWForeverCompanion.lua");
+    cleanEvents(db);
     S.mtime = file.lastModified; S.loadedAt = Date.now(); S.name = file.name; S.state = "ok"; S.msg = "";
     set("gamedb", { status: "ok", data: [db] });
     // a copy is kept in this browser (on your PC only), so the page shows it on the next visit even when the file cannot be re-read by itself
