@@ -26315,6 +26315,15 @@ null,
 null,
 0
 ],
+"18168": [
+"Armor",
+"Shield",
+65,
+60,
+"Off Hand",
+"Binds when equipped",
+0
+],
 "1817": [
 "Weapon",
 "Sword",
@@ -41714,6 +41723,15 @@ null,
 "Binds when equipped",
 0
 ],
+"279256": [
+"Armor",
+"Mail",
+65,
+60,
+"Wrist",
+"Binds when equipped",
+0
+],
 "279258": [
 "Consumable",
 "Permanent",
@@ -52620,6 +52638,15 @@ null,
 40,
 "Ranged",
 "Binds when equipped",
+0
+],
+"5238": [
+"Weapon",
+"Wand",
+45,
+40,
+"Ranged",
+null,
 0
 ],
 "5239": [
