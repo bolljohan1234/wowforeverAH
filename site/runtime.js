@@ -333,7 +333,8 @@
       const room = (posted.get(g) || 0) - (sold.get(g) || 0) - (used.get(g) || 0);
       if (posted.get(g) > 0 && q <= room) used.set(g, (used.get(g) || 0) + q); else drop.add(k);
     }
-    for (const k of drop) delete E0[k];
+    // an array must stay without holes: LUA.entries maps it, and a hole breaks every for-of over the events (PR #50)
+    if (Array.isArray(E0)) db.events = E0.filter((_, i) => !drop.has(String(i))); else for (const k of drop) delete E0[k];
   }
 
   async function readFile(file) {
