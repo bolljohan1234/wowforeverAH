@@ -41732,6 +41732,15 @@ null,
 null,
 0
 ],
+"279246": [
+"Weapon",
+"Wand",
+65,
+60,
+"Ranged",
+"Binds when equipped",
+0
+],
 "279247": [
 "Armor",
 "Libram",
@@ -41777,12 +41786,30 @@ null,
 "Binds when equipped",
 0
 ],
+"279254": [
+"Armor",
+"Leather",
+65,
+60,
+"Legs",
+"Binds when equipped",
+0
+],
 "279256": [
 "Armor",
 "Mail",
 65,
 60,
 "Wrist",
+"Binds when equipped",
+0
+],
+"279257": [
+"Armor",
+"Mail",
+65,
+60,
+"Hands",
 "Binds when equipped",
 0
 ],
