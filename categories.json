@@ -41768,6 +41768,15 @@ null,
 "Binds when equipped",
 0
 ],
+"279253": [
+"Armor",
+"Leather",
+65,
+60,
+"Head",
+"Binds when equipped",
+0
+],
 "279256": [
 "Armor",
 "Mail",
@@ -41784,6 +41793,15 @@ null,
 60,
 "Non-equippable",
 null,
+0
+],
+"279259": [
+"Weapon",
+"Sword",
+65,
+60,
+"One-Hand",
+"Binds when equipped",
 0
 ],
 "279261": [
