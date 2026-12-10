@@ -34586,6 +34586,15 @@ null,
 "Binds when equipped",
 0
 ],
+"252480": [
+"Armor",
+"Leather",
+58,
+53,
+"Chest",
+"Binds when equipped",
+0
+],
 "252481": [
 "Armor",
 "Leather",
@@ -34691,6 +34700,15 @@ null,
 53,
 48,
 "Hands",
+"Binds when equipped",
+0
+],
+"252552": [
+"Armor",
+"Leather",
+56,
+51,
+"Chest",
 "Binds when equipped",
 0
 ],
@@ -41774,6 +41792,15 @@ null,
 65,
 60,
 "One-Hand",
+"Binds when equipped",
+0
+],
+"279269": [
+"Armor",
+"Cloth",
+65,
+60,
+"Back",
 "Binds when equipped",
 0
 ],
@@ -54573,6 +54600,15 @@ null,
 27,
 "Head",
 "Binds when equipped",
+0
+],
+"6206": [
+"Weapon",
+"Axe",
+17,
+12,
+"Two-Hand",
+null,
 0
 ],
 "6211": [
