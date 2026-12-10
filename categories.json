@@ -40373,6 +40373,15 @@ null,
 null,
 0
 ],
+"274273": [
+"Consumable",
+"Flasks",
+60,
+55,
+"Non-equippable",
+null,
+0
+],
 "274274": [
 "Consumable",
 "Flasks",
@@ -40644,6 +40653,15 @@ null,
 0
 ],
 "275895": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
+"275940": [
 "Miscellaneous",
 "Junk",
 1,
