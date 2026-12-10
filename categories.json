@@ -6920,6 +6920,15 @@ null,
 null,
 0
 ],
+"12620": [
+"Armor",
+"Plate",
+62,
+57,
+"Head",
+"Binds when equipped",
+0
+],
 "12624": [
 "Armor",
 "Mail",
@@ -40661,6 +40670,15 @@ null,
 null,
 0
 ],
+"275939": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "275940": [
 "Miscellaneous",
 "Junk",
@@ -49991,6 +50009,15 @@ null,
 31,
 26,
 "Waist",
+"Binds when equipped",
+0
+],
+"4464": [
+"Armor",
+"Mail",
+32,
+27,
+"Feet",
 "Binds when equipped",
 0
 ],
