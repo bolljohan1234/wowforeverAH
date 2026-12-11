@@ -52982,6 +52982,15 @@ null,
 null,
 0
 ],
+"5367": [
+"Miscellaneous",
+"Junk",
+1,
+0,
+"Non-equippable",
+null,
+0
+],
 "5368": [
 "Miscellaneous",
 "Junk",
@@ -55249,6 +55258,15 @@ null,
 "One-Hand",
 "Binds when equipped",
 1
+],
+"6333": [
+"Weapon",
+"Dagger",
+22,
+17,
+"One-Hand",
+"Binds when equipped",
+0
 ],
 "6336": [
 "Armor",
