@@ -31139,6 +31139,15 @@ null,
 "Binds when equipped",
 0
 ],
+"2282": [
+"Weapon",
+"Sword",
+10,
+5,
+"Main Hand",
+null,
+0
+],
 "2287": [
 "Consumable",
 "Food & Drink",
@@ -54764,6 +54773,15 @@ null,
 "Binds when equipped",
 0
 ],
+"6205": [
+"Weapon",
+"Mace",
+15,
+10,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "6206": [
 "Weapon",
 "Axe",
@@ -59693,6 +59711,15 @@ null,
 17,
 12,
 "Held In Off-hand",
+"Binds when equipped",
+0
+],
+"756": [
+"Weapon",
+"Axe",
+29,
+24,
+"Two-Hand",
 "Binds when equipped",
 0
 ],
