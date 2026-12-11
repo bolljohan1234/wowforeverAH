@@ -510,6 +510,7 @@
     if (be == null) return "—";
     const w = el$("span", "be", ""); w.append(U.coin(be));
     if (low != null) w.dataset.tone = low >= be ? "up" : "down";
+    w.querySelectorAll("[title]").forEach((e) => e.removeAttribute("title"));
     w.title = "Lowest price per unit that gets back your avg buy price after the 5% cut (the deposit comes back when it sells)" + (low != null ? "\nLowest now " + U.coinText(low) + (low >= be ? ": " + U.coinText(low - be) + " above" : ": " + U.coinText(be - low) + " below") : "\nNo listings now");
     return w;
   };
@@ -1535,15 +1536,34 @@
       // expired / cancelled listings, with the deposit lost per unit and in total (unknown deposits show "?")
       .concat(rowsOf("deposits_fund").filter((d) => d.kind === "lost").map((d) => ({ key: d.id, id: d.item_id, item: d.item, how: d.how, qty: d.qty, unit: d.unit, date: d.date, time: d.time, dep: true })));
     const when = (r) => r.date + (r.time ? " " + r.time : "");
-    const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty], (r) => r.item + " " + r.how);
-    if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 6; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }
+    // profit per sale: what came in (after the 5% cut; vendor sales have none) minus the fund's average cost per unit of that item
+    // at the time of the sale (purchases and buybacks before it, in time order); units sold beyond what was bought cost nothing (made by the fund)
+    const pos = new Map();
+    [...base].sort((a, b) => when(a).localeCompare(when(b)) || ((a.how === "bought" || a.how === "buyback") ? -1 : 1)).forEach((r) => {
+      const p = pos.get(r.id) || { u: 0, c: 0 }; pos.set(r.id, p);
+      if (r.dep) { r.profit = r.unit == null ? null : -r.unit * r.qty; return; }
+      if (r.how === "bought" || r.how === "buyback") { p.u += r.qty; p.c += r.unit * r.qty; return; }
+      if (r.how !== "sold" && r.how !== "vendored") return;
+      const avg = p.u > 0 ? p.c / p.u : 0, covered = Math.min(r.qty, p.u), cost = avg * covered;
+      r.avgCost = p.u > 0 ? avg : null; r.cost = cost; r.free = r.qty - covered; r.profit = r.unit * r.qty - cost;
+      p.c -= cost; p.u -= covered;
+    });
+    const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty, (r) => r.profit], (r) => r.item + " " + r.how);
+    if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 7; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }
     const TY = { bought: "Bought", sold: "Sold", vendored: "Vendored", buyback: "Bought back", expired: "Expired", cancelled: "Cancelled" };
     tb.replaceChildren(...rows.map((r) => {
       const cells = r.dep ? (() => { const a = el$("span", "", r.unit == null ? "?" : ""), b = el$("span", "", r.unit == null ? "?" : "");
         if (r.unit != null) { a.append(gold(r.unit)); b.append(goldS(-r.unit * r.qty)); }
         a.title = b.title = r.unit == null ? "Deposit unknown (posted before addon v0.5.8 and no sale mail of this item yet)" : "Deposit lost: per unit and in total"; return [a, b]; })()
         : [gold(r.unit), gold(r.unit * r.qty)];
-      const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty)].concat(cells), r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
+      const pc = r.profit == null ? (r.dep ? "?" : "—") : (() => { const w = el$("span", "", ""); w.append(goldS(r.profit));
+        if (r.dep) w.title = "Deposit lost on this listing";
+        else { const rec = r.unit * r.qty; w.title = "Received " + U.coinText(rec) + (r.how === "sold" ? " (after the 5% cut)" : " (vendor, no cut)") + "\nCost " + U.coinText(r.cost) + (r.avgCost != null ? " (avg buy " + U.coinText(r.avgCost) + " each)" : "") + (r.free ? "\n" + U.num(r.free) + " unit(s) not bought by the fund: no cost" : "") + (r.cost > 0 ? "\nMargin " + U.pct(r.profit / r.cost, true) : ""); }
+        w.querySelectorAll("[title]").forEach((e) => e.removeAttribute("title")); return w; })();
+      const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty)].concat(cells, [pc]), r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
+    const P = (f) => rows.filter(f).reduce((a, r) => a + (r.profit || 0), 0), tp = el$("span", "", ""); tp.append(goldS(P((r) => r.profit != null)));
+    tp.querySelectorAll("[title]").forEach((e) => e.removeAttribute("title")); tp.title = "Sales " + U.coinText(P((r) => !r.dep && r.profit != null)) + " · deposits lost " + U.coinText(-P((r) => r.dep));
+    tb.append(totRow(["Total (" + rows.length + " trades)", "", "", "", "", "", tp]));
   });
 
   // ---------- Info > Campsite stations ----------
