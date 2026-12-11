@@ -35630,6 +35630,15 @@ null,
 null,
 0
 ],
+"2529": [
+"Weapon",
+"Sword",
+46,
+41,
+"Two-Hand",
+null,
+0
+],
 "252908": [
 "Recipe",
 "Leatherworking",
@@ -41760,6 +41769,15 @@ null,
 0
 ],
 "279250": [
+"Armor",
+"Idol",
+65,
+60,
+"Relic",
+"Binds when equipped",
+0
+],
+"279251": [
 "Armor",
 "Idol",
 65,
