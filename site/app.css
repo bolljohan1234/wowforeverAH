@@ -150,8 +150,8 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow table.hidex[data-tv="writ"] th:nth-child(3),.wow table.hidex[data-tv="writ"] td:nth-child(3),.wow table.hidex[data-tv="writ"] th:nth-child(7),.wow table.hidex[data-tv="writ"] td:nth-child(7) { display: none; }
 .wow table.hidex[data-tv="buy"] th:nth-child(6),.wow table.hidex[data-tv="buy"] td:nth-child(6) { display: none; }
 /* positions table: which columns each tile shows (built from the header order) */
-.wow table.hidex.view-worth[data-tv="pos"] :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(11),:nth-child(12),:nth-child(13),:nth-child(14),:nth-child(15),:nth-child(16),:nth-child(17),:nth-child(18),:nth-child(20),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25)) { display: none; }
-.wow table.hidex.view-profit[data-tv="pos"] :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(10),:nth-child(12),:nth-child(16),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25)) { display: none; }
+.wow table.hidex.view-worth[data-tv="pos"] :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(12),:nth-child(13),:nth-child(14),:nth-child(15),:nth-child(16),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26)) { display: none; }
+.wow table.hidex.view-profit[data-tv="pos"] :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(11),:nth-child(13),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26)) { display: none; }
 .wow table.hidex[data-tv="floor"] th:nth-child(7),.wow table.hidex[data-tv="floor"] td:nth-child(7),.wow table.hidex[data-tv="floor"] th:nth-child(8),.wow table.hidex[data-tv="floor"] td:nth-child(8) { display: none; }
 /* positions table: the Net Worth tile shows Item, Qty held, Lowest now, Worth, Share, Hold or sell?; the Profit tile shows Item, Qty held, Paid total, Worth, After 5% cut, Vendor value (total), Profit, Profit if sold today */
 .wow .tiledetail .scroll { max-height: 520px; }
@@ -384,3 +384,4 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow table[data-tv="camp"] td:nth-child(11) { white-space: normal; min-width: 240px; max-width: 360px; }
 
 .wow .weak { opacity: .55; }   /* "vs normal" that rests on little data or sits within the usual swing */
+.wow .be[data-tone] * { color: inherit; }

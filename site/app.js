@@ -502,11 +502,20 @@
   });
 
   // ---------- portfolio ----------
-  // positions table, 23 columns: 1 Item, 2 Qty held, 3 Lowest now, 4 Median now, 5 Your avg buy price, 6 Paid total, 7 Worth, 8 Share, 9 After 5% cut, 10 Vendor value each,
+  // positions table, 26 columns: 1 Item, 2 Qty held, 3 Lowest now, 4 Median now, 5 Your avg buy price, 6 Break-even, 7 Paid total, (then Sold, Received, Worth, Share, ...) 7 Worth, 8 Share, 9 After 5% cut, 10 Vendor value each,
   // 11 Vendor value total, 12 Profit, 13 Profit if sold today, 14 Profit %, 15 vs normal, 16 24 h, 17 Hold or sell?, 18 Collected, 19 List at, 20 After cut each, 21 Realistic total, 22 Days to sell, 23 Sale note
+  // break-even: the lowest price per unit whose payout after the 5% cut (round(p × 0.95), the site's cut rule) covers the avg buy price
+  const breakEven = (avg) => { if (!(avg > 0)) return null; let p = Math.ceil(avg / 0.95); while (p > 1 && Math.round((p - 1) * 0.95) >= avg) p--; while (Math.round(p * 0.95) < avg) p++; return p; };
+  const beCell = (be, low) => {
+    if (be == null) return "—";
+    const w = el$("span", "be", ""); w.append(U.coin(be));
+    if (low != null) w.dataset.tone = low >= be ? "up" : "down";
+    w.title = "Lowest price per unit that gets back your avg buy price after the 5% cut (the deposit comes back when it sells)" + (low != null ? "\nLowest now " + U.coinText(low) + (low >= be ? ": " + U.coinText(low - be) + " above" : ": " + U.coinText(be - low) + " below") : "\nNo listings now");
+    return w;
+  };
   GSUM.pos = (rows) => {
     const tot = (rowsS("portfolio")[0] || {}).value || 0, pt = sumOf(rows, (r) => r.pt), cost = sumOf(rows, (r) => r.paid || 0);
-    return ["Total", U.num(sumOf(rows, (r) => r.qty)), "", "", "", gold(cost), U.num(sumOf(rows, (r) => r.sold || 0)), gold(sumOf(rows, (r) => r.revenue || 0)), gold(sumOf(rows, (r) => r.value)), share(sumOf(rows, (r) => r.value), tot), gold(sumOf(rows, (r) => r.afterT)),
+    return ["Total", U.num(sumOf(rows, (r) => r.qty)), "", "", "", "", gold(cost), U.num(sumOf(rows, (r) => r.sold || 0)), gold(sumOf(rows, (r) => r.revenue || 0)), gold(sumOf(rows, (r) => r.value)), share(sumOf(rows, (r) => r.value), tot), gold(sumOf(rows, (r) => r.afterT)),
       "", gold(sumOf(rows, (r) => r.vendor_value)), goldS(sumOf(rows, (r) => r.realized)), goldS(pt), cost > 0 ? pctNode(pt / cost) : "—", "", "", "",
       U.num(sumOf(rows, (r) => r.collected)), "", "", gold(sumOf(rows, (r) => r.real_total)), "", ""];
   };
@@ -547,13 +556,13 @@
       const days = T.sold_day > 0 && r.qty > 0 ? r.qty / T.sold_day : null;
       const note = !(r.qty > 0) ? (r.sold > 0 ? "All sold" : "None left") : !L ? (vend ? "No listings. Vendor pays " + U.coinText(vend) + " each" : "No listings") : useV ? "A vendor pays more" : days == null ? "Sales speed unknown yet" : days > 7 ? "Slow: more than a week of market sales" : days > 2 ? "Sells over several days" : "Should sell quickly";
       const afterT = held ? Math.round(r.value * 0.95) : null, pt = (r.realized || 0) + (held ? afterT : 0);   // Profit (sales minus everything paid) plus what you hold, sold today
-      return Object.assign({}, r, { value: held ? r.value : null, share: held && tot ? r.value / tot : null, afterT: afterT, pt: pt, pt_pct: r.paid > 0 ? pt / r.paid : null,
+      return Object.assign({}, r, { value: held ? r.value : null, share: held && tot ? r.value / tot : null, afterT: afterT, pt: pt, pt_pct: r.paid > 0 ? pt / r.paid : null, be: r.qty > 0 ? breakEven(r.avg) : null,
         dev7: A ? A.dev7 : null, chg24: A ? A.chg24 : null, advice: A ? A.advice : "", short: A ? A.short || A.advice : "", tone: A ? A.tone : "", list_at: r.qty > 0 ? listAt : null, each: r.qty > 0 ? each || null : null, real_total: each && r.qty > 0 ? each * r.qty : 0, days: days, note: note });
     });
     // without a column sort, the biggest come first (by worth, or by profit if sold today in the Profit view); the category groups follow that order
     const key = WOW.tile === "after" ? (r) => r.pt : (r) => (r.value == null ? -1 : r.value);
     base.sort((a, b) => key(b) - key(a));
-    const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.paid, (r) => r.sold, (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
+    const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.be, (r) => r.paid, (r) => r.sold, (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
       (r) => (r.sold > 0 || r.paid > 0 || r.dep > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
     const HM = D("holdings_tradeable").status === "ok" ? holders() : new Map();
@@ -563,7 +572,7 @@
       if (h && h.length) s.title = h.map((x) => x.who + ": " + U.num(x.n) + " (" + x.where + ")").join("\n");
       return s;
     };
-    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
+    tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), beCell(r.be, r.price), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
       cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 || r.dep > 0 ? (() => { const c = U.coin(r.realized, { signed: true, tone: true }); if (r.dep > 0) { const w = el$("span", "", ""); w.append(c); w.title = "Includes " + U.coinText(r.dep) + " in deposits lost on listings that expired or were cancelled"; return w; } return c; })() : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
       devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
@@ -1208,7 +1217,7 @@
     const HP = rowsOf("ledger_pl").find((r) => r.id === id);
     if (HP && HP.qty > 0) {
       const mine = (label, node) => { const d = el$("div", "mine"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); d.append(el$("span", "lbl", label), v); return d; };
-      grid.append(mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Paid total", U.coin(HP.cost)),
+      grid.append(mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Break-even", beCell(breakEven(HP.avg), L.min)), mine("Paid total", U.coin(HP.cost)),
         mine("After 5% cut (total)", HP.after == null ? "—" : U.coin(HP.after)), mine("Profit if sold today", U.coin((HP.realized || 0) + (HP.qty > 0 && HP.after != null ? HP.after : 0), { signed: true, tone: true })));
     }
     if (T) {
@@ -1498,11 +1507,11 @@
   });
   dash.draw("fpos_rows", (tb) => {
     if (!ready(tb, ["fund_pos"])) return;
-    const rows = tv("fpos", rowsOf("fund_pos"), [(r) => iname(r.id), (r) => r.qty, (r) => r.bought, (r) => r.avg, (r) => r.cost, (r) => r.sold, (r) => r.received, (r) => r.low, (r) => r.worth, (r) => r.profit], (r) => iname(r.id));
-    if (!rows.length) { tb.replaceChildren(); const td = el$("td", "muted", fundMeta() ? "No items yet." : ""); td.colSpan = 10; const r0 = el$("tr"); r0.append(td); tb.append(r0); return; }
-    tb.replaceChildren(...rows.map((r) => tr(r.id, [nameCell(iname(r.id), r.id), U.num(r.qty), r.bought ? U.num(r.bought) : "—", r.avg == null ? "—" : gold(r.avg), r.cost ? gold(r.cost) : "—", r.sold ? U.num(r.sold) : "—", r.received ? gold(r.received) : "—", r.low == null ? "not listed" : gold(r.low), gold(r.worth), goldS(r.profit)], r.id)));
+    const rows = tv("fpos", rowsOf("fund_pos"), [(r) => iname(r.id), (r) => r.qty, (r) => r.bought, (r) => r.avg, (r) => (r.qty > 0 ? breakEven(r.avg) : null), (r) => r.cost, (r) => r.sold, (r) => r.received, (r) => r.low, (r) => r.worth, (r) => r.profit], (r) => iname(r.id));
+    if (!rows.length) { tb.replaceChildren(); const td = el$("td", "muted", fundMeta() ? "No items yet." : ""); td.colSpan = 11; const r0 = el$("tr"); r0.append(td); tb.append(r0); return; }
+    tb.replaceChildren(...rows.map((r) => tr(r.id, [nameCell(iname(r.id), r.id), U.num(r.qty), r.bought ? U.num(r.bought) : "—", r.avg == null ? "—" : gold(r.avg), beCell(r.qty > 0 ? breakEven(r.avg) : null, r.low), r.cost ? gold(r.cost) : "—", r.sold ? U.num(r.sold) : "—", r.received ? gold(r.received) : "—", r.low == null ? "not listed" : gold(r.low), gold(r.worth), goldS(r.profit)], r.id)));
     const sum = (f) => rows.reduce((a, r) => a + (f(r) || 0), 0);
-    tb.append(totRow(["Total (" + rows.length + " items)", U.num(sum((r) => r.qty)), U.num(sum((r) => r.bought)), "", gold(sum((r) => r.cost)), U.num(sum((r) => r.sold)), gold(sum((r) => r.received)), "", gold(sum((r) => r.worth)), goldS(sum((r) => r.profit))]));
+    tb.append(totRow(["Total (" + rows.length + " items)", U.num(sum((r) => r.qty)), U.num(sum((r) => r.bought)), "", "", gold(sum((r) => r.cost)), U.num(sum((r) => r.sold)), gold(sum((r) => r.received)), "", gold(sum((r) => r.worth)), goldS(sum((r) => r.profit))]));
   });
   dash.draw("finv_rows", (tb) => {
     if (!ready(tb, ["fund_inv"])) return;
