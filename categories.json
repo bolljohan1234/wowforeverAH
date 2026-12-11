@@ -7820,6 +7820,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1300": [
+"Weapon",
+"Staff",
+20,
+15,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "13000": [
 "Weapon",
 "Staff",
@@ -52898,6 +52907,15 @@ null,
 1,
 0,
 "Shirt",
+null,
+0
+],
+"5319": [
+"Armor",
+"Leather",
+20,
+15,
+"Shoulder",
 null,
 0
 ],
