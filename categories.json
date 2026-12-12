@@ -41975,6 +41975,15 @@ null,
 "Binds when equipped",
 0
 ],
+"279265": [
+"Armor",
+"Plate",
+65,
+60,
+"Legs",
+"Binds when equipped",
+0
+],
 "279269": [
 "Armor",
 "Cloth",
@@ -52881,6 +52890,15 @@ null,
 40,
 "Ranged",
 "Binds when equipped",
+0
+],
+"5236": [
+"Weapon",
+"Wand",
+34,
+29,
+"Ranged",
+null,
 0
 ],
 "5238": [
