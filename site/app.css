@@ -385,3 +385,10 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 
 .wow .weak { opacity: .55; }   /* "vs normal" that rests on little data or sits within the usual swing */
 .wow .be[data-tone] * { color: inherit; }
+/* BiS tab */
+.wow .bistbl tr.bisgrp td { border-top: 2px solid #1f3f6c; }
+.wow .bistbl tr.owned td { opacity: .6; }
+.wow .bistbl a.whl:not(.nm) { color: inherit; }
+.wow .bistbl a.whl { text-decoration: none; border-bottom: 1px dotted rgba(160,179,203,.5); }
+.wow .bistbl a.whl:hover { color: var(--color-fg); border-bottom-color: currentColor; }
+.wow .bistbl .bwhere { white-space: normal; }

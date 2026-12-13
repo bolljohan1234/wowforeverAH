@@ -690,6 +690,20 @@ def update_icons(rows, token, budget_seconds=240):
         print("  icon problems (first few):", errs)
 
 
+BIS_DIR = Path("site/data/bis")  # one small file per class/spec with the guide's item ids; everything else about those items comes from Blizzard
+
+
+def bis_rows(known):
+    """Rows shaped like snapshot rows for the BiS items that are not on the auction house, so their names, classes and icons get looked up too."""
+    ids = set()
+    for f in sorted(BIS_DIR.glob("*.json")):
+        try:
+            ids.update(int(x["id"]) for x in json.loads(f.read_text(encoding="utf-8")).get("items", []))
+        except Exception as e:
+            print(f"Could not read {f}: {e}")
+    return [[i, None, None, 0, 0] for i in sorted(ids - set(known))]
+
+
 ADDON_DIR = Path("addon/AHTracker")
 
 
@@ -920,6 +934,14 @@ def main():
             update_icons(list(rows_by_item.values()), token)
         except Exception as e:
             print(f"Icon step failed: {e}")
+        try:
+            extra = bis_rows(rows_by_item)
+            if extra:
+                print(f"BiS items not on the auction house: {len(extra)}")
+                update_item_names(extra, token, budget_seconds=90)
+                update_icons(extra, token, budget_seconds=60)
+        except Exception as e:
+            print(f"BiS item step failed: {e}")
         try:
             build_skills(token)
         except Exception as e:

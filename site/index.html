@@ -27,6 +27,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="portfolio" aria-selected="true">Portfolio</button>
     <button type="button" role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
+    <button type="button" role="tab" data-tab="bis" aria-selected="false" title="Best-in-slot gear per class and spec">BiS</button>
     <button type="button" role="tab" data-tab="fund" aria-selected="false" title="The joint fund run on Satus Enskildabank">Blackrock Capital</button>
     <button type="button" role="tab" data-tab="info" aria-selected="false">Info</button>
     <button type="button" role="tab" data-tab="upcoming" aria-selected="false" title="Opportunities, Market and Crafting: still being built">Upcoming features</button>
@@ -34,6 +35,23 @@
   <div class="tbar upbar chips off" role="group" aria-label="Upcoming features"><button type="button" class="chip" data-up="opps" aria-pressed="false">Opportunities</button><button type="button" class="chip" data-up="market" aria-pressed="false">Market</button><button type="button" class="chip" data-up="margins" aria-pressed="false">Crafting</button></div>
   <div class="tbar catbar" data-draw="catsel" data-source="cats variants"></div>
   <div class="tbar timebar chips" role="group" aria-label="Time range for every chart"><span class="lbl">Charts</span><button type="button" class="chip" data-pfrange="24h" aria-pressed="false">24 h</button><button type="button" class="chip" data-pfrange="week" aria-pressed="false">Week</button><button type="button" class="chip" data-pfrange="all" aria-pressed="true">All time</button></div>
+
+  <!-- ============ BIS ============ -->
+  <section id="bis" class="tabpanel" data-panel="bis" aria-labelledby="h-bis" hidden>
+    <h2 id="h-bis">Best in slot</h2>
+    <div class="picker row">
+      <label class="srch"><span class="lbl">Class / spec</span><select id="bisspec" data-draw="bis_spec" data-source="bis" aria-label="Class and spec"></select></label>
+      <span class="sm" data-draw="bis_src"></span>
+    </div>
+    <h4 id="h-bisnext">Next upgrade</h4>
+    <div class="scroll"><table class="tbl bistbl" data-source="bis latest holdings_saved">
+      <thead><tr><th>Slot</th><th title="1 = best for the slot; the guide's label on hover">Rank</th><th>Item</th><th>Source</th><th>Where</th><th title="In your holdings from the game file (any character, worn items included)">Owned</th><th title="Today's lowest buyout for items that bind when equipped">AH price</th></tr></thead>
+      <tbody data-draw="bis_next"></tbody></table></div>
+    <h4 id="h-bisall">All items</h4>
+    <div class="scroll"><table class="tbl bistbl" data-source="bis latest holdings_saved">
+      <thead><tr><th>Slot</th><th title="1 = best for the slot; the guide's label on hover">Rank</th><th>Item</th><th>Source</th><th>Where</th><th title="In your holdings from the game file (any character, worn items included)">Owned</th><th title="Today's lowest buyout for items that bind when equipped">AH price</th></tr></thead>
+      <tbody data-draw="bis_all"></tbody></table></div>
+  </section>
 
   <!-- ============ PORTFOLIO ============ -->
   <section id="portfolio" class="tabpanel" data-panel="portfolio" aria-labelledby="h-portfolio">
