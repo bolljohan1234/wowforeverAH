@@ -27,18 +27,18 @@
   const x2 = (m) => (m == null ? "—" : m.toFixed(2) + "x");
   const pct = (v) => (v * 100).toFixed(1) + "%";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const PAL = ["#14213d", "#c9a56b", "#3e5c8a", "#9a7b4f", "#7d8db0", "#d9c29a", "#2b3a5c", "#b9a07a", "#8a8f99"];
+  const PAL = ["#2563eb", "#0d9488", "#7c3aed", "#0ea5e9", "#94a3b8", "#1e3a8a", "#5eead4", "#c4b5fd", "#cbd5e1"];
 
   // ---------- the editable texts of the slides (kept in this browser; new key since the report follows the fund, 2026-12-07) ----------
   const TEXT_DEFAULT = {
     brand: "Blackrock Capital", fund: "TITS I",
     kicker0: "REALIZED GAINS", title0: "Profit locked in",
-    lead0: "Gold the fund has already made on items it has sold: received after the 5% auction cut, minus what those items cost and any deposits lost.",
+    lead0: "Gold already made on items sold: after the 5% auction cut, item costs and lost deposits.",
     kicker: "TRACK RECORD", title: "The CIO’s results",
-    lead: "The fund’s value as a multiple of the gold paid in (1.0x = money back).",
+    lead: "Fund value as a multiple of the gold paid in. 1.0x = money back.",
     note: "Past performance is no guarantee of future returns.",
     kicker2: "PORTFOLIO", title2: "Where the money is",
-    lead2: "The fund’s gold and items at today’s lowest price after the 5% auction cut, and who owns it.",
+    lead2: "Gold and items at today’s lowest price after the 5% cut, and who owns them.",
     foot: "In-game gold only. Returns are not guaranteed. Not affiliated with BlackRock, Inc. or Blizzard Entertainment.", page0: "5", page: "6", page2: "7",
   };
   // fund_text3 since the realized page came first (2026-12-13): the edited texts carry over from fund_text2, the page numbers start fresh
@@ -155,25 +155,25 @@
     const maxM = Math.max(2, ...pts.map((p) => p.mult || 0));
     const top = Math.ceil(maxM * 1.1 * 2) / 2;
     const y = (v) => T + (H - T - B) * (1 - v / top), n = pts.length, cw = (W - L - R) / n, x = (i) => L + cw * (i + 0.5);
-    let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Fund value as a multiple of the gold paid in, per week" font-family="Helvetica Neue, Arial, sans-serif">';
+    let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Fund value as a multiple of the gold paid in, per week" font-family="Inter, Segoe UI, Arial, sans-serif">';
     const step = top <= 4 ? 1 : 2;
     for (let v = 0; v <= top + 1e-9; v += step / 2) {
       if (Math.abs(v - 1) < 1e-9) continue;
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e6e8ec" stroke-width="1"/>';
-      if (Number.isInteger(v / step) || v === 0) s += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="11" fill="#8a8f99" text-anchor="end">' + v.toFixed(1) + "x</text>";
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e2e8f0" stroke-width="1"/>';
+      if (Number.isInteger(v / step) || v === 0) s += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="11" fill="#64748b" text-anchor="end">' + v.toFixed(1) + "x</text>";
     }
-    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(1) + '" y2="' + y(1) + '" stroke="#c9a56b" stroke-width="1.3" stroke-dasharray="5 4"/>';
-    s += '<text x="' + (L - 10) + '" y="' + (y(1) + 4) + '" font-size="11" fill="#8a8f99" text-anchor="end">1.0x</text>';
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(1) + '" y2="' + y(1) + '" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (L - 10) + '" y="' + (y(1) + 4) + '" font-size="11" fill="#64748b" text-anchor="end">1.0x</text>';
     const ok = pts.map((p, i) => (p.mult == null ? null : [x(i), y(p.mult)])).filter(Boolean);
-    if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#14213d" stroke-width="2.2" stroke-linejoin="round"/>';
+    if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach((p, i) => {
-      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" fill="#5b6272" text-anchor="middle">' + p.label + "</text>";
-      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" fill="#8a8f99" text-anchor="middle">' + (p.now ? ymdhm(p.to).slice(5) : ymd(p.from).slice(5)) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" font-weight="600" fill="#0b1220" text-anchor="middle">' + p.label + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" font-family="JetBrains Mono, monospace" fill="#64748b" text-anchor="middle">' + (p.now ? ymdhm(p.to).slice(5) : ymd(p.from).slice(5)) + "</text>";
       if (p.mult == null) return;
       const tip = p.first ? p.label + ": " + ymd(p.from) + " (start)\nMultiple 1.00x\nPaid in " + gsc(p.paid) : p.label + ": " + (p.now ? ymdhm(p.to) : ymd(p.from) + " 00:00") + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
-      const col = p.mult >= 1 ? "#1e8a4c" : "#c0392b";
-      s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#14213d" stroke-width="2"/>';
-      s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
+      const col = p.mult >= 1 ? "#16a34a" : "#dc2626";
+      s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.4"/>';
+      s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
     });
     return s + "</svg>";
   }
@@ -185,7 +185,7 @@
     if (list.length > 7) { const rest = list.slice(6); list = list.slice(0, 6).concat([{ name: "Other (" + rest.length + ")", v: rest.reduce((a, d) => a + d.v, 0), tip: rest.map((d) => d.name).join(", ") }]); }
     const R = 80, r = 50, cx = 95, cy = 95;
     let s = '<svg class="donut" viewBox="0 0 190 190" role="img" aria-label="' + esc(label) + '">';
-    if (!tot) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="#e6e8ec" stroke-width="' + (R - r) + '"/>';
+    if (!tot) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="#e2e8f0" stroke-width="' + (R - r) + '"/>';
     else if (list.length === 1) s += '<g><title>' + esc(list[0].name + ": " + gsc(list[0].v) + " (100%)") + '</title><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="' + PAL[0] + '" stroke-width="' + (R - r) + '"/></g>';
     else {
       let a0 = -Math.PI / 2;
@@ -195,14 +195,14 @@
         a0 = a1;
       });
     }
-    s += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="14" font-family="Georgia, serif" fill="#14213d" text-anchor="middle">' + esc(centre) + "</text></svg>";
+    s += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0b1220" text-anchor="middle">' + esc(centre) + "</text></svg>";
     const leg = '<ul class="legend">' + list.map((d, i) => '<li><i style="background:' + PAL[i % PAL.length] + '"></i><span>' + esc(d.name) + "</span><b>" + (tot ? pct(d.v / tot) : "—") + "</b></li>").join("") + "</ul>";
     return '<div class="donutbox"><div class="k">' + esc(label) + "</div>" + s + leg + "</div>";
   }
   function positionsTable(pos) {
     if (!pos.length) return '<p class="note">No items yet.</p>';
-    const cls = (v) => (v >= 0 ? "up" : "down"), sum = (f) => pos.reduce((a, p) => a + f(p), 0), rz = sum((p) => p.realized), ur = sum((p) => p.unrealized);
-    const pl = (v) => '<td class="' + cls(v) + '">' + sgsc(v) + "</td>";
+    const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : ""), sum = (f) => pos.reduce((a, p) => a + f(p), 0), rz = sum((p) => p.realized), ur = sum((p) => p.unrealized);
+    const pl = (v) => (v ? '<td class="' + cls(v) + '">' + sgsc(v) + "</td>" : "<td>—</td>");
     return '<table class="ptab"><thead><tr><th>Category</th><th>Paid</th><th>Received</th><th>Worth</th><th title="Received − cost of the units no longer held − deposits lost">Realized</th><th title="Units held at today\'s lowest price after the 5% cut − their cost">Unrealized</th></tr></thead><tbody>' +
       pos.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + (p.cost ? gsc(p.cost) : "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + gsc(p.worth) + "</td>" + pl(p.realized) + (p.worth || p.unrealized ? pl(p.unrealized) : "<td>—</td>") + "</tr>").join("") +
       '<tr class="tot"><td>Total (' + pos.length + ")</td><td>" + gsc(sum((p) => p.cost)) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(sum((p) => p.worth)) + "</td>" + pl(rz) + pl(ur) + "</tr></tbody></table>";
@@ -230,7 +230,7 @@
     st.textContent = r.meta.char.replace(/-PvP$/, "") + " · from " + ymd(r.start) + " to " + ymdhm(r.end) + " · prices " + (r.snap ? ymdhm(r.snap) : "—");
     paint(r);
   }
-  const logo = '<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 L10 4 L19 20 Z" fill="#14213d"/><path d="M11 20 L20 6 L29 20 Z" fill="#2b3a5c"/><rect x="1" y="20.5" width="28" height="1.5" fill="#c9a56b"/></svg>';
+  const logo = '<svg width="28" height="20" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 L10 4 L19 20 Z" fill="#0b1220"/><path d="M11 20 L20 6 L29 20 Z" fill="#2563eb"/></svg>';
   const head = () => '<div class="top"><div class="brand">' + logo + ed("brand", "span") + "</div>" + ed("fund", "span", "fund") + "</div>";
   function paint(r) {
     const el = $("slides");
@@ -240,8 +240,10 @@
       const S = r.S, cls = (v) => (v >= 0 ? "up" : "down");
       const rz = r.closed.reduce((a, p) => a + p.realized, 0), cs = r.closed.reduce((a, p) => a + p.costSold, 0), wins = r.closed.filter((p) => p.realized > 0).length;
       const ur = r.pos.reduce((a, p) => a + p.unrealized, 0);
-      b0 = '<div class="hero"><div class="k">Realized profit</div><div class="big ' + cls(rz) + '">' + sgsc(rz) + "</div>" +
-        '<div class="sm">' + (cs > 0 ? (rz > 0 ? "+" : "") + pct(rz / cs) + " on " + gsc(cs) + " closed · " : "") + wins + " of " + r.closed.length + " categories in profit</div></div>" +
+      b0 = '<div class="hero"><div class="main"><div class="k">Realized profit</div><div class="big ' + cls(rz) + '">' + sgsc(rz) + "</div>" +
+        '<div class="sm">Received ' + gsc(r.closed.reduce((a, p) => a + p.received, 0)) + " after the cut</div></div>" +
+        '<div><div class="k">Return on cost</div><div class="mid ' + cls(rz) + '">' + (cs > 0 ? (rz > 0 ? "+" : "") + pct(rz / cs) : "—") + '</div><div class="sm">on ' + gsc(cs) + " closed</div></div>" +
+        '<div><div class="k">Categories in profit</div><div class="mid">' + wins + " / " + r.closed.length + '</div><div class="sm">' + r.closed.reduce((a, p) => a + p.sold, 0) + " units sold</div></div></div>" +
         '<div class="k sub">Closed trades</div>' + closedTable(r.closed) +
         '<div class="k sub">Still held</div><div class="stats small">' +
         '<div title="Items still held at today’s lowest price after the 5% cut, minus their cost"><div class="k">Unrealized</div><div class="v ' + cls(ur) + '">' + sgsc(ur) + "</div></div>" +
