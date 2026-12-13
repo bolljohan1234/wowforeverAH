@@ -18,18 +18,22 @@ body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", 
 
 /* ---------- slide (also written into the downloaded file) ---------- */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
-/* modern, clean (user 2026-12-13): white, one electric-blue accent, Inter + JetBrains Mono for metrics, cards on a grid */
-.slide { --ink: #0b1220; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc; --acc: #2563eb; --acc-soft: #eff6ff; --up: #16a34a; --down: #dc2626;
+/* modern, clean (user 2026-12-13): white, Inter + JetBrains Mono for metrics, cards on a grid; IFK Göteborg colours (user 2026-12-13):
+   navy header band, royal blue accent, white, blue-white stripes */
+.slide { --navy: #0a1a33; --ink: #0a1a33; --muted: #5b6b85; --line: #e1e8f2; --soft: #f6f9fd; --acc: #0b5bd3; --acc-soft: #eaf1fc; --up: #16a34a; --down: #dc2626;
+  /* blue-white stripes as a tiled SVG (html2canvas, used for the PDF, doesn't draw repeating gradients) */
+  --stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8' preserveAspectRatio='none'%3E%3Crect width='14' height='8' fill='%230b5bd3'/%3E%3Crect x='14' width='14' height='8' fill='%23ffffff'/%3E%3C/svg%3E") 0 0 / 28px 100% repeat-x;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   box-sizing: border-box; max-width: 1080px; margin: 0 auto; background: #fff; color: var(--ink); padding: 40px 56px 24px; font-family: Inter, "Segoe UI", system-ui, Arial, sans-serif; box-shadow: 0 2px 14px rgba(0,0,0,.35); }
-.slide .top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.slide .top { position: relative; display: flex; align-items: center; justify-content: space-between; margin: -40px -56px 0; padding: 18px 56px; background: var(--navy); color: #fff; }
+.slide .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--stripes); }
 .slide .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-.slide .fund { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em; color: var(--acc); background: var(--acc-soft); border-radius: 999px; padding: 4px 10px; }
-.slide .kicker { margin: 30px 0 8px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; color: var(--acc); }
+.slide .fund { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em; color: #fff; background: var(--acc); border-radius: 999px; padding: 4px 10px; }
+.slide .kicker { margin: 38px 0 8px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; color: var(--acc); }
 .slide h1 { margin: 0; font-weight: 800; font-size: 38px; letter-spacing: -.03em; line-height: 1.1; }
 .slide .lead { margin: 10px 0 22px; font-size: 14.5px; color: var(--muted); max-width: 720px; line-height: 1.5; }
 .slide [contenteditable="true"] { outline: 1px dashed transparent; }
-.slide [contenteditable="true"]:hover, .slide [contenteditable="true"]:focus { outline-color: #93c5fd; }
+.slide [contenteditable="true"]:hover, .slide [contenteditable="true"]:focus { outline-color: #6fa3ef; }
 .slide svg.chart { width: 100%; height: auto; display: block; }
 .slide .up { color: var(--up); }
 .slide .down { color: var(--down); }
@@ -40,12 +44,13 @@ body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", 
 .slide .stats .v { font-family: var(--mono); font-size: 17px; white-space: nowrap; font-weight: 500; margin-top: 6px; letter-spacing: -.02em; }
 .slide .stats.small .v { font-size: 15px; }
 .slide .hero { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin: 0 0 8px; }
-.slide .hero > div.main { background: var(--acc-soft); border-color: #bfdbfe; border-left: 4px solid var(--acc); }
+.slide .hero > div.main { background: var(--acc-soft); border-color: #c3d6f5; border-left: 4px solid var(--acc); }
 .slide .hero .big { font-family: var(--mono); font-size: 40px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin-top: 8px; }
 .slide .hero .mid { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: -.03em; margin-top: 8px; }
 .slide .hero .sm { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .slide .note { font-size: 12px; color: var(--muted); margin: 16px 0 0; }
-.slide .foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); }
+.slide .foot { position: relative; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 28px; padding-top: 12px; }
+.slide .foot::before { content: ""; position: absolute; left: 0; top: 0; width: 112px; height: 3px; background: var(--stripes); border-radius: 2px; }
 .slide .foot span:last-child { font-family: var(--mono); }
 .slide + .slide { margin-top: 24px; }
 .slide .k.sub { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 24px 0 6px; }
@@ -67,5 +72,5 @@ body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", 
 .slide .ptab td:not(:first-child) { font-family: var(--mono); font-size: 12px; }
 .slide .ptab td:first-child { font-weight: 500; }
 .slide .ptab td.more { color: var(--muted); }
-.slide .ptab tr.tot td { font-weight: 700; background: var(--soft); border-bottom: 0; }
-@media (max-width: 700px) { .slide { padding: 22px 18px 16px; } .slide h1 { font-size: 28px; } .slide .stats { grid-template-columns: repeat(2, 1fr); } .slide .hero, .slide .donuts { grid-template-columns: 1fr; } }
+.slide .ptab tr.tot td { font-weight: 700; background: var(--acc-soft); border-bottom: 0; }
+@media (max-width: 700px) { .slide { padding: 22px 18px 16px; } .slide .top { margin: -22px -18px 0; padding: 14px 18px; } .slide h1 { font-size: 28px; } .slide .stats { grid-template-columns: repeat(2, 1fr); } .slide .hero, .slide .donuts { grid-template-columns: 1fr; } }

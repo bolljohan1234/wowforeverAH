@@ -27,7 +27,7 @@
   const x2 = (m) => (m == null ? "—" : m.toFixed(2) + "x");
   const pct = (v) => (v * 100).toFixed(1) + "%";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const PAL = ["#2563eb", "#0d9488", "#7c3aed", "#0ea5e9", "#94a3b8", "#1e3a8a", "#5eead4", "#c4b5fd", "#cbd5e1"];
+  const PAL = ["#0b5bd3", "#0a1a33", "#6fa3ef", "#2f4a7a", "#a9c4ef", "#5b6b85", "#1d7be8", "#c9d3e3", "#d7e4f8"];   // IFK Göteborg: royal blue, navy and their tints
 
   // ---------- the editable texts of the slides (kept in this browser; new key since the report follows the fund, 2026-12-07) ----------
   const TEXT_DEFAULT = {
@@ -159,20 +159,20 @@
     const step = top <= 4 ? 1 : 2;
     for (let v = 0; v <= top + 1e-9; v += step / 2) {
       if (Math.abs(v - 1) < 1e-9) continue;
-      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e2e8f0" stroke-width="1"/>';
-      if (Number.isInteger(v / step) || v === 0) s += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="11" fill="#64748b" text-anchor="end">' + v.toFixed(1) + "x</text>";
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e1e8f2" stroke-width="1"/>';
+      if (Number.isInteger(v / step) || v === 0) s += '<text x="' + (L - 10) + '" y="' + (y(v) + 4) + '" font-size="11" fill="#5b6b85" text-anchor="end">' + v.toFixed(1) + "x</text>";
     }
     s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(1) + '" y2="' + y(1) + '" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>';
-    s += '<text x="' + (L - 10) + '" y="' + (y(1) + 4) + '" font-size="11" fill="#64748b" text-anchor="end">1.0x</text>';
+    s += '<text x="' + (L - 10) + '" y="' + (y(1) + 4) + '" font-size="11" fill="#5b6b85" text-anchor="end">1.0x</text>';
     const ok = pts.map((p, i) => (p.mult == null ? null : [x(i), y(p.mult)])).filter(Boolean);
-    if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    if (ok.length > 1) s += '<polyline points="' + ok.map((a) => a[0].toFixed(1) + "," + a[1].toFixed(1)).join(" ") + '" fill="none" stroke="#0b5bd3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach((p, i) => {
-      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" font-weight="600" fill="#0b1220" text-anchor="middle">' + p.label + "</text>";
-      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" font-family="JetBrains Mono, monospace" fill="#64748b" text-anchor="middle">' + (p.now ? ymdhm(p.to).slice(5) : ymd(p.from).slice(5)) + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 24) + '" font-size="12" font-weight="600" fill="#0a1a33" text-anchor="middle">' + p.label + "</text>";
+      s += '<text x="' + x(i) + '" y="' + (H - B + 40) + '" font-size="10" font-family="JetBrains Mono, monospace" fill="#5b6b85" text-anchor="middle">' + (p.now ? ymdhm(p.to).slice(5) : ymd(p.from).slice(5)) + "</text>";
       if (p.mult == null) return;
       const tip = p.first ? p.label + ": " + ymd(p.from) + " (start)\nMultiple 1.00x\nPaid in " + gsc(p.paid) : p.label + ": " + (p.now ? ymdhm(p.to) : ymd(p.from) + " 00:00") + "\nMultiple " + x2(p.mult) + "\nPaid in " + gsc(p.paid) + "\nGold " + gsc(p.gold) + "\nItems, after the 5% cut " + gsc(p.items) + (p.unpriced ? "\n" + p.unpriced + " item(s) without a price then" : "");
       const col = p.mult >= 1 ? "#16a34a" : "#dc2626";
-      s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.4"/>';
+      s += '<g><title>' + esc(tip) + '</title><circle cx="' + x(i) + '" cy="' + y(p.mult) + '" r="5" fill="#fff" stroke="#0b5bd3" stroke-width="2.4"/>';
       s += '<text x="' + x(i) + '" y="' + (y(p.mult) - 12) + '" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" fill="' + col + '" text-anchor="middle">' + x2(p.mult) + "</text></g>";
     });
     return s + "</svg>";
@@ -185,7 +185,7 @@
     if (list.length > 7) { const rest = list.slice(6); list = list.slice(0, 6).concat([{ name: "Other (" + rest.length + ")", v: rest.reduce((a, d) => a + d.v, 0), tip: rest.map((d) => d.name).join(", ") }]); }
     const R = 80, r = 50, cx = 95, cy = 95;
     let s = '<svg class="donut" viewBox="0 0 190 190" role="img" aria-label="' + esc(label) + '">';
-    if (!tot) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="#e2e8f0" stroke-width="' + (R - r) + '"/>';
+    if (!tot) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="#e1e8f2" stroke-width="' + (R - r) + '"/>';
     else if (list.length === 1) s += '<g><title>' + esc(list[0].name + ": " + gsc(list[0].v) + " (100%)") + '</title><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + r) / 2 + '" fill="none" stroke="' + PAL[0] + '" stroke-width="' + (R - r) + '"/></g>';
     else {
       let a0 = -Math.PI / 2;
@@ -195,7 +195,7 @@
         a0 = a1;
       });
     }
-    s += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0b1220" text-anchor="middle">' + esc(centre) + "</text></svg>";
+    s += '<text x="' + cx + '" y="' + (cy + 5) + '" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0a1a33" text-anchor="middle">' + esc(centre) + "</text></svg>";
     const leg = '<ul class="legend">' + list.map((d, i) => '<li><i style="background:' + PAL[i % PAL.length] + '"></i><span>' + esc(d.name) + "</span><b>" + (tot ? pct(d.v / tot) : "—") + "</b></li>").join("") + "</ul>";
     return '<div class="donutbox"><div class="k">' + esc(label) + "</div>" + s + leg + "</div>";
   }
@@ -230,7 +230,11 @@
     st.textContent = r.meta.char.replace(/-PvP$/, "") + " · from " + ymd(r.start) + " to " + ymdhm(r.end) + " · prices " + (r.snap ? ymdhm(r.snap) : "—");
     paint(r);
   }
-  const logo = '<svg width="28" height="20" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 L10 4 L19 20 Z" fill="#0b1220"/><path d="M11 20 L20 6 L29 20 Z" fill="#2563eb"/></svg>';
+  // logo in IFK Göteborg colours: white peak behind, blue-white striped peak in front (on the navy header band)
+  const logo = '<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><defs><clipPath id="bc-peak"><path d="M11 20 L20 6 L29 20 Z"/></clipPath></defs>' +
+    '<path d="M1 20 L10 4 L19 20 Z" fill="#ffffff"/>' +
+    '<g clip-path="url(#bc-peak)">' + [11, 14, 17, 20, 23, 26].map((x, i) => '<rect x="' + x + '" y="6" width="3" height="14" fill="' + (i % 2 ? "#ffffff" : "#0b5bd3") + '"/>').join("") + "</g>" +
+    '<path d="M11 20 L20 6 L29 20 Z" fill="none" stroke="#0b5bd3" stroke-width="1"/><rect x="1" y="20.5" width="28" height="1.5" fill="#0b5bd3"/></svg>';
   const head = () => '<div class="top"><div class="brand">' + logo + ed("brand", "span") + "</div>" + ed("fund", "span", "fund") + "</div>";
   function paint(r) {
     const el = $("slides");
