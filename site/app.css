@@ -397,3 +397,8 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .bistbl .bcraft { cursor: help; border-bottom: 1px dotted rgba(160,179,203,.5); }
 .wow .bistbl .bneeds { color: #a0b3cb; }
 .wow .bistbl .bcost .coin + .coin { margin-left: 0; }
+.wow .bisprog { display: inline-flex; align-items: center; gap: 10px; align-self: flex-end; padding-bottom: 8px; cursor: help; }
+.wow .bisprog .bpbar { width: 220px; height: 12px; border-radius: 6px; background: #091320; border: 1px solid #193358; overflow: hidden; }
+.wow .bisprog .bpfill { height: 100%; background: repeating-linear-gradient(90deg, #2a6bd1 0 10px, #4a8be8 10px 20px); }
+.wow .bisprog .bppct { font-variant-numeric: tabular-nums; color: var(--color-fg); white-space: nowrap; }
+.wow .picker > .bisprog { width: auto; }
