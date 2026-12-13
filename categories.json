@@ -7019,6 +7019,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12619": [
+"Armor",
+"Plate",
+63,
+58,
+"Legs",
+"Binds when equipped",
+0
+],
 "12620": [
 "Armor",
 "Plate",
@@ -29939,6 +29948,15 @@ null,
 1,
 0,
 "Non-equippable",
+null,
+0
+],
+"2069": [
+"Armor",
+"Leather",
+12,
+7,
+"Chest",
 null,
 0
 ],
