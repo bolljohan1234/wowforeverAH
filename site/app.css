@@ -393,3 +393,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .bistbl a.whl:hover { color: var(--color-fg); border-bottom-color: currentColor; }
 .wow .bistbl .bwhere { white-space: normal; }
 .wow .bistbl .bcost { white-space: nowrap; }
+.wow .bistbl .blbl { color: #a0b3cb; font-size: var(--fs-label); }
+.wow .bistbl .bcraft { cursor: help; border-bottom: 1px dotted rgba(160,179,203,.5); }
+.wow .bistbl .bneeds { color: #a0b3cb; }
+.wow .bistbl .bcost .coin + .coin { margin-left: 0; }

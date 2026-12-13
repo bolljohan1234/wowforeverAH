@@ -412,6 +412,7 @@ for _fn in sorted(os.listdir(_bdir)) if os.path.isdir(_bdir) else []:
                          "rank": _it["rank"], "tier": _it.get("tier"), "id": int(_i), "source": _it.get("source"), "side": _it.get("side"),
                          "detail": json.dumps(_it.get("detail", []), separators=(",", ":"), ensure_ascii=False),
                          "cost": json.dumps(_it.get("cost", []), separators=(",", ":"), ensure_ascii=False),
+                         "needs": json.dumps(_it.get("needs", []), separators=(",", ":"), ensure_ascii=False),
                          "name": names.get(_i), "q": quality.get(_i), "icls": _c[0], "isub": _c[1] or "", "bind": _c[5],
                          "icon": icondoc.get("data", {}).get(_ic) if _ic else None})
 json.dump({"rows": bis_rows}, open(os.path.join(out, "bis.json"), "w"), separators=(",", ":"), ensure_ascii=False)

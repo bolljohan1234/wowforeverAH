@@ -2147,7 +2147,7 @@
     return rows.map((r) => {
       if (r.slot !== slot) { slot = r.slot; n = 0; prev = null; }
       if (r.rank !== prev) { n++; prev = r.rank; }
-      return Object.assign({}, r, { r: n, owned: own.has(r.id), price: bisPrice(r, L) });
+      return Object.assign({}, r, { r: n, owned: own.has(r.id), price: bisPrice(r, L), craft: craftCost(r, L) });
     });
   }
   const SRC_LABEL = { drop: "Drop", quest: "Quest", crafted: "Crafted", reputation: "Reputation", vendor: "Vendor", ah: "AH" };
@@ -2167,27 +2167,68 @@
     const parts = (typeof r.detail === "string" ? JSON.parse(r.detail) : r.detail || []).filter((p) => !p.side || p.side === WOW.side);
     parts.forEach((p, i) => {
       if (i) w.append(" – ");
+      if (p.giver) w.append("from ");
       if (p.npc) w.append(whLink("npc=" + p.npc, p.name || "NPC " + p.npc));
+      else if (p.item) w.append(whLink("item=" + p.item, p.name || "Item " + p.item));
       else if (p.quest) w.append(whLink("quest=" + p.quest, p.name || "Quest " + p.quest));
       else if (p.zone) w.append(whLink("zone=" + p.zone, p.name || "Zone " + p.zone));
       else w.append(p.text || "");
     });
+    const needs = (typeof r.needs === "string" ? JSON.parse(r.needs || "[]") : r.needs || []).filter((n) => !n.side || n.side === WOW.side);
+    if (needs.length) {
+      const n = el$("span", "bneeds", "needs " + needs.map((x) => (x.pvp ? "PvP " + x.pvp : x.standing + " with " + x.faction)).join(", "));
+      n.title = "Required to buy or use this item";
+      w.append(" · ", n);
+    }
     return w;
   }
-  // vendor items bought with a currency (e.g. Tarnished Undermine Reals from Pix Xizzix): the currency amount, linked; AH gold price when there is one
+  // Cost: AH price, crafting cost from Blizzard's recipe and today's reagent prices, vendor gold price, and any currency (e.g. Tarnished Undermine Reals from Pix Xizzix)
   const bisCost = (r) => (typeof r.cost === "string" ? JSON.parse(r.cost || "[]") : r.cost || []);
   const curShort = (name) => (/undermine real/i.test(name || "") ? "Reals" : name || "currency");
+  const RECIPE_OF = { src: null, map: null };
+  function recipeOf(id) {
+    const d = D("recipes"); if (d.status !== "ok") return null;
+    if (RECIPE_OF.src !== d.data) { RECIPE_OF.src = d.data; RECIPE_OF.map = new Map(); for (const x of d.data) if (!RECIPE_OF.map.has(x.out)) RECIPE_OF.map.set(x.out, x); }
+    return RECIPE_OF.map.get(id) || null;
+  }
+  // {total, missing, lines}: reagents at today's lowest prices; missing = reagents with no listing
+  function craftCost(r, L) {
+    if (r.source !== "crafted") return null;
+    const rec = recipeOf(r.id); if (!rec) return null;
+    const N = D("names").status === "ok" ? new Map(rowsOf("names").map((x) => [x.id, x.name])) : new Map();
+    const reag = typeof rec.r === "string" ? JSON.parse(rec.r) : rec.r || [];
+    let total = 0, missing = 0; const lines = [];
+    for (const [id, qty] of reag) {
+      const p = L.get(id), nm = N.get(id) || "Item " + id;
+      if (p == null) { missing++; lines.push(qty + " × " + nm + ": no listing"); }
+      else { total += p * qty; lines.push(qty + " × " + nm + " @ " + U.coinText(p) + " = " + U.coinText(p * qty)); }
+    }
+    const per = rec.q > 1 ? rec.q : 1;
+    return { total: Math.round(total / per), missing: missing, lines: lines, prof: rec.p };
+  }
+  // the cheapest complete gold price for the total: AH, crafting (all reagents listed) or the vendor's gold price
+  function bisGold(r) {
+    const opts = [];
+    if (r.price != null) opts.push(r.price);
+    if (r.craft && !r.craft.missing) opts.push(r.craft.total);
+    for (const c of bisCost(r)) if (c.copper != null) opts.push(c.copper);
+    return opts.length ? Math.min(...opts) : null;
+  }
   function bisPriceCell(r) {
-    const cs = bisCost(r);
-    if (!cs.length) return r.price == null ? "–" : U.coin(r.price);
-    const w = el$("span", "bcost");
-    if (r.price != null) w.append(U.coin(r.price), " + ");
-    cs.forEach((c, i) => {
-      if (i) w.append(" + ");
+    const w = el$("span", "bcost"), add = (lbl, node) => { if (w.childNodes.length) w.append(" · "); if (lbl) w.append(el$("span", "blbl", lbl + " ")); w.append(node); };
+    if (r.price != null) add(r.craft ? "AH" : "", U.coin(r.price));
+    if (r.craft) {
+      const c = el$("span", "bcraft"), ce = U.coin(r.craft.total); c.append(ce); if (r.craft.missing) c.append(" +?");
+      ce.title = c.title = r.craft.prof + " reagents at today's lowest prices:\n" + r.craft.lines.join("\n") + "\nTotal: " + U.coinText(r.craft.total) + (r.craft.missing ? " (" + r.craft.missing + " reagent" + (r.craft.missing > 1 ? "s" : "") + " not listed)" : "");
+      add("Craft", c);
+    }
+    for (const c of bisCost(r)) {
+      if (c.copper != null) { add("", U.coin(c.copper)); continue; }
       const a = whLink("currency=" + c.currency, c.amount + " " + curShort(c.name));
       a.title = c.name + ": looted from dungeon bosses (level 52+, once per boss per day). Not sold on the AH, so it has no gold price.";
-      w.append(a);
-    });
+      add("", a);
+    }
+    if (!w.childNodes.length) w.append("–");
     return w;
   }
   function bisRow(r, slotText) {
@@ -2231,14 +2272,15 @@
     const out = slots.map((s) => {
       const done = s.items.slice(0, s.count).every((r) => r.owned);
       const pick = done ? s.items[0] : s.items.find((r) => !r.owned);
-      if (!done && pick.price != null) { total += pick.price; n++; }
-      if (!done) for (const c of bisCost(pick)) { const x = cur.get(c.currency) || { name: c.name, amount: 0 }; x.amount += c.amount; cur.set(c.currency, x); }
+      const g = done ? null : bisGold(pick);
+      if (g != null) { total += g; n++; }
+      if (!done) for (const c of bisCost(pick)) { if (c.currency == null) continue; const x = cur.get(c.currency) || { name: c.name, amount: 0 }; x.amount += c.amount; cur.set(c.currency, x); }
       return bisRow(pick, s.slot);
     });
     const tc = el$("span", "bcost"); tc.append(U.coin(total));
     for (const [id, c] of cur) { tc.append(" + "); const a = whLink("currency=" + id, c.amount + " " + curShort(c.name)); a.title = c.name + " needed for the missing vendor items"; tc.append(a); }
-    const tot = totRow(["Total", "", n + " on the AH now", "", "", "", tc]);
-    tot.title = "Summed lowest buyout of the missing items listed on the AH right now, plus the currency the missing vendor items cost";
+    const tot = totRow(["Total", "", n + " priced in gold", "", "", "", tc]);
+    tot.title = "For each missing item the cheapest gold price: AH, crafting (only when every reagent is listed) or the vendor; plus the currency the missing vendor items cost";
     tb.replaceChildren(...out, tot);
   });
 })();
