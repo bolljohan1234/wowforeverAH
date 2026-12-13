@@ -1510,11 +1510,11 @@
   });
   dash.draw("fpos_rows", (tb) => {
     if (!ready(tb, ["fund_pos"])) return;
-    const rows = tv("fpos", rowsOf("fund_pos"), [(r) => iname(r.id), (r) => r.qty, (r) => r.bought, (r) => r.avg, (r) => (r.qty > 0 ? breakEven(r.avg) : null), (r) => r.cost, (r) => r.sold, (r) => r.received, (r) => r.low, (r) => r.worth, (r) => r.profit], (r) => iname(r.id));
-    if (!rows.length) { tb.replaceChildren(); const td = el$("td", "muted", fundMeta() ? "No items yet." : ""); td.colSpan = 11; const r0 = el$("tr"); r0.append(td); tb.append(r0); return; }
-    tb.replaceChildren(...rows.map((r) => tr(r.id, [nameCell(iname(r.id), r.id), U.num(r.qty), r.bought ? U.num(r.bought) : "—", r.avg == null ? "—" : gold(r.avg), beCell(r.qty > 0 ? breakEven(r.avg) : null, r.low), r.cost ? gold(r.cost) : "—", r.sold ? U.num(r.sold) : "—", r.received ? gold(r.received) : "—", r.low == null ? "not listed" : gold(r.low), gold(r.worth), goldS(r.profit)], r.id)));
+    const rows = tv("fpos", rowsOf("fund_pos"), [(r) => iname(r.id), (r) => r.qty, (r) => r.bought, (r) => r.avg, (r) => (r.qty > 0 ? breakEven(r.avg) : null), (r) => r.cost, (r) => r.sold, (r) => r.received, (r) => r.low, (r) => r.worth, (r) => r.realized, (r) => r.unrealized], (r) => iname(r.id));
+    if (!rows.length) { tb.replaceChildren(); const td = el$("td", "muted", fundMeta() ? "No items yet." : ""); td.colSpan = 12; const r0 = el$("tr"); r0.append(td); tb.append(r0); return; }
+    tb.replaceChildren(...rows.map((r) => tr(r.id, [nameCell(iname(r.id), r.id), U.num(r.qty), r.bought ? U.num(r.bought) : "—", r.avg == null ? "—" : gold(r.avg), beCell(r.qty > 0 ? breakEven(r.avg) : null, r.low), r.cost ? gold(r.cost) : "—", r.sold ? U.num(r.sold) : "—", r.received ? gold(r.received) : "—", r.low == null ? "not listed" : gold(r.low), gold(r.worth), goldS(r.realized), r.qty > 0 ? goldS(r.unrealized) : "—"], r.id)));
     const sum = (f) => rows.reduce((a, r) => a + (f(r) || 0), 0);
-    tb.append(totRow(["Total (" + rows.length + " items)", U.num(sum((r) => r.qty)), U.num(sum((r) => r.bought)), "", "", gold(sum((r) => r.cost)), U.num(sum((r) => r.sold)), gold(sum((r) => r.received)), "", gold(sum((r) => r.worth)), goldS(sum((r) => r.profit))]));
+    tb.append(totRow(["Total (" + rows.length + " items)", U.num(sum((r) => r.qty)), U.num(sum((r) => r.bought)), "", "", gold(sum((r) => r.cost)), U.num(sum((r) => r.sold)), gold(sum((r) => r.received)), "", gold(sum((r) => r.worth)), goldS(sum((r) => r.realized)), goldS(sum((r) => r.unrealized))]));
   });
   dash.draw("finv_rows", (tb) => {
     if (!ready(tb, ["fund_inv"])) return;
