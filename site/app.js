@@ -2247,7 +2247,20 @@
     })));
   });
   const bisSel = document.getElementById("bisspec");
-  if (bisSel) bisSel.addEventListener("change", () => { WOW.bisSpec = bisSel.value; ["bis_next", "bis_all", "bis_src"].forEach((n) => dash.draw(n)); });
+  if (bisSel) bisSel.addEventListener("change", () => { WOW.bisSpec = bisSel.value; ["bis_next", "bis_all", "bis_src", "bis_prog"].forEach((n) => dash.draw(n)); });
+  // share of the BiS pieces you own: per slot its top-ranked item (top two for rings and trinkets)
+  dash.draw("bis_prog", (el) => {
+    if (D("bis").status !== "ok") { el.replaceChildren(); return; }
+    const by = new Map();
+    for (const r of bisRows()) { if (!by.has(r.slot)) by.set(r.slot, []); by.get(r.slot).push(r); }
+    let have = 0, all = 0; const miss = [];
+    for (const [slot, items] of by) for (const r of items.slice(0, items[0].count || 1)) { all++; if (r.owned) have++; else miss.push(slot + ": " + (r.name || "Item " + r.id)); }
+    const pct = all ? Math.round((have / all) * 100) : 0;
+    const bar = el$("div", "bpbar"), fill = el$("div", "bpfill"); fill.style.width = pct + "%"; bar.append(fill);
+    bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100"); bar.setAttribute("aria-valuenow", String(pct));
+    el.title = "BiS pieces owned: the top item of each slot (top two for rings and trinkets)" + (miss.length ? "\nMissing:\n" + miss.join("\n") : "");
+    el.replaceChildren(el$("span", "lbl", "BiS owned"), bar, el$("span", "bppct", pct + "% · " + have + " / " + all));
+  });
   dash.draw("bis_src", (el) => {
     const r = bisAll().find((x) => x.spec === WOW.bisSpec);
     el.replaceChildren();
