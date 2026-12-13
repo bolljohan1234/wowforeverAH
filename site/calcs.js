@@ -687,7 +687,11 @@
       for (const d of deps) { if (d.dep == null) continue; const x = get(Number(d.item_id)); if (d.kind === "lost") x.dep += d.dep; else x.risk += d.dep; }
       return [...M.values()].filter((x) => x.bought || x.ah || x.dep || made.has(x.id)).map((x) => {   // vendoring the starter food doesn't bring it back
         const low = P.has(x.id) ? P.get(x.id) : null, worth = low == null ? 0 : Math.round(low * 0.95) * x.qty;
-        return Object.assign(x, { low: low, worth: worth, avg: x.bought ? Math.round(x.cost / x.bought) : null, profit: x.received + worth - x.cost - x.dep });
+        // realized / unrealized (user 2026-12-13): the units still held keep their avg buy cost (held units beyond what was bought are free);
+        // realized = received − cost of every unit no longer held (sold, vendored or used up) − deposits lost; unrealized = worth − cost of the units held
+        const avg = x.bought ? Math.round(x.cost / x.bought) : null, heldCost = x.bought ? Math.round((x.cost * Math.min(x.qty, x.bought)) / x.bought) : 0;
+        const realized = x.received - (x.cost - heldCost) - x.dep, unrealized = x.qty > 0 ? worth - heldCost : 0;
+        return Object.assign(x, { low: low, worth: worth, avg: avg, heldCost: heldCost, realized: realized, unrealized: unrealized, profit: realized + unrealized });
       }).sort((a, b) => b.worth - a.worth || b.cost - a.cost);
     },
   });

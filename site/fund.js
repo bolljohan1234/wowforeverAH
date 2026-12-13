@@ -131,8 +131,8 @@
     const cm = new Map(rows("cats").map((r) => [r.id, r])), G = new Map();
     for (const p of rows("fund_pos")) {
       const c = cm.get(p.id), name = c ? (c.sub && c.sub !== c.cls ? c.cls + " – " + c.sub : c.cls) : "Other";
-      if (!G.has(name)) G.set(name, { name: name, cost: 0, received: 0, worth: 0, profit: 0 });
-      const g = G.get(name); g.cost += p.cost; g.received += p.received; g.worth += p.worth; g.profit += p.profit;
+      if (!G.has(name)) G.set(name, { name: name, cost: 0, received: 0, worth: 0, realized: 0, unrealized: 0 });
+      const g = G.get(name); g.cost += p.cost; g.received += p.received; g.worth += p.worth; g.realized += p.realized; g.unrealized += p.unrealized;
     }
     const pos = [...G.values()].sort((a, b) => b.worth - a.worth || b.cost - a.cost);
     const slices = [{ name: "Gold", v: S.gold }].concat(pos.filter((p) => p.worth > 0).map((p) => ({ name: p.name, v: p.worth })));
@@ -191,10 +191,11 @@
   }
   function positionsTable(pos) {
     if (!pos.length) return '<p class="note">No items yet.</p>';
-    const cls = (v) => (v >= 0 ? "up" : "down"), sum = (f) => pos.reduce((a, p) => a + f(p), 0), pr = sum((p) => p.profit);
-    return '<table class="ptab"><thead><tr><th>Category</th><th>Paid</th><th>Received</th><th>Worth</th><th>Profit if sold today</th></tr></thead><tbody>' +
-      pos.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + (p.cost ? gsc(p.cost) : "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + gsc(p.worth) + '</td><td class="' + cls(p.profit) + '">' + sgsc(p.profit) + "</td></tr>").join("") +
-      '<tr class="tot"><td>Total (' + pos.length + ")</td><td>" + gsc(sum((p) => p.cost)) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(sum((p) => p.worth)) + '</td><td class="' + cls(pr) + '">' + sgsc(pr) + "</td></tr></tbody></table>";
+    const cls = (v) => (v >= 0 ? "up" : "down"), sum = (f) => pos.reduce((a, p) => a + f(p), 0), rz = sum((p) => p.realized), ur = sum((p) => p.unrealized);
+    const pl = (v) => '<td class="' + cls(v) + '">' + sgsc(v) + "</td>";
+    return '<table class="ptab"><thead><tr><th>Category</th><th>Paid</th><th>Received</th><th>Worth</th><th title="Received − cost of the units no longer held − deposits lost">Realized</th><th title="Units held at today\'s lowest price after the 5% cut − their cost">Unrealized</th></tr></thead><tbody>' +
+      pos.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + (p.cost ? gsc(p.cost) : "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + gsc(p.worth) + "</td>" + pl(p.realized) + (p.worth || p.unrealized ? pl(p.unrealized) : "<td>—</td>") + "</tr>").join("") +
+      '<tr class="tot"><td>Total (' + pos.length + ")</td><td>" + gsc(sum((p) => p.cost)) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(sum((p) => p.worth)) + "</td>" + pl(rz) + pl(ur) + "</tr></tbody></table>";
   }
 
   // ---------- the slides ----------
