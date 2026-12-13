@@ -1334,11 +1334,13 @@
     }
     if (D("scanner").status !== "ok") { el.style.display = "none"; el.replaceChildren(); return; }
     const S = rowsOf("scanner").find((r) => r.id === t.id), I = D("iteminfo").status === "ok" ? D("iteminfo").data.find((r) => r.id === t.id) : null;
-    const nm = (S && S.name) || (D("names").status === "ok" && (D("names").data.find((r) => r.id === t.id) || {}).name) || "Item " + t.id;
+    const BI = WOW.bisInfo ? WOW.bisInfo(t.id) : null;
+    const nm = (S && S.name) || (D("names").status === "ok" && (D("names").data.find((r) => r.id === t.id) || {}).name) || (BI && BI.name) || "Item " + t.id;
     const profsLoaded = D("profs").status === "ok" && D("profs").data.length > 0;
     const tt = el$("b", "ttitle"); const tic = iconImg(t.id); if (tic) tt.append(tic, " "); tt.append(document.createTextNode(nm));
     const kids = [tt];
-    if (catMap().size) kids.push(row("Category:", catText(t.id)));
+    if (catMap().has(t.id) || !(BI && BI.icls)) { if (catMap().size) kids.push(row("Category:", catText(t.id))); }
+    else kids.push(row("Category:", BI.icls + (BI.isub ? " – " + BI.isub : "")));
     if (I && I.uses) kids.push(row("Used in:", I.uses));
     if (I && I.makes) kids.push(row("Made by:", I.makes));
     if (!(I && (I.uses || I.makes))) kids.push(row("Professions:", profsLoaded ? "none use or make this item" : "profession data not loaded yet"));
@@ -2117,5 +2119,106 @@
     if (!ready(tb, ["runs_view"])) return;
     tb.replaceChildren(...rowsOf("runs_view").map((r) => tr(r.key, [U.when(r.t), tn(resultLabel[r.result] || r.result, r.result === "new_snapshot" ? "up" : r.result === "failed" ? "down" : ""), r.snap_t ? U.when(r.snap_t) : "—",
       r.items == null ? "—" : U.num(r.items), r.listings == null ? "—" : U.num(r.listings), r.seconds == null ? "—" : String(r.seconds), r.note || ""])));
+  });
+  // ---------- BiS: the guide's picks per class/spec (site/data/bis/*.json) with Blizzard's item data, your holdings and today's AH price ----------
+  // Only the specs that have a data file can be picked; add a file to site/data/bis/ to enable another one.
+  const BIS_SPECS = [["Warrior", ["Arms", "Fury", "Protection"]], ["Paladin", ["Holy", "Protection", "Retribution"]], ["Hunter", ["Beast Mastery", "Marksmanship", "Survival"]],
+    ["Rogue", ["Assassination", "Combat", "Subtlety"]], ["Priest", ["Discipline", "Holy", "Shadow"]], ["Shaman", ["Elemental", "Enhancement", "Restoration"]],
+    ["Mage", ["Arcane", "Fire", "Frost"]], ["Warlock", ["Affliction", "Demonology", "Destruction"]], ["Druid", ["Balance", "Feral", "Restoration"]]];
+  WOW.side = "horde";       // your faction: items and sources for the other faction are left out
+  WOW.bisSpec = "warrior-fury";
+  const specKey = (c, s) => (c + "-" + s).toLowerCase().replace(/[^a-z]+/g, "-");
+  const WHB = "https://www.wowhead.com/forever/";
+  const bisAll = () => rowsOf("bis");
+  WOW.bisInfo = (id) => bisAll().find((r) => r.id === id) || null;
+  const bisOwned = () => {
+    const d = D("holdings_saved"), m = new Set();
+    if (d.status !== "ok") return m;
+    for (const c of d.data) { const items = typeof c.items === "string" ? JSON.parse(c.items) : c.items || {}; for (const [k, v] of Object.entries(items)) if ((v || []).some(Boolean)) m.add(Number(k)); }
+    return m;
+  };
+  const bisPrice = (r, L) => (r.bind === "Binds when picked up" || r.bind === "Binds to Account" ? null : L.has(r.id) ? L.get(r.id) : null);
+  // one spec's rows, other faction left out, ranked again 1, 2, 3 … within each slot
+  function bisRows() {
+    const L = new Map(rowsOf("latest").map((r) => [r.id, r.min])), own = bisOwned();
+    const rows = bisAll().filter((r) => r.spec === WOW.bisSpec && (!r.side || r.side === WOW.side) && catOk(r.id)).slice()
+      .sort((a, b) => a.so - b.so || a.rank - b.rank);
+    let slot = null, n = 0, prev = null;
+    return rows.map((r) => {
+      if (r.slot !== slot) { slot = r.slot; n = 0; prev = null; }
+      if (r.rank !== prev) { n++; prev = r.rank; }
+      return Object.assign({}, r, { r: n, owned: own.has(r.id), price: bisPrice(r, L) });
+    });
+  }
+  const SRC_LABEL = { drop: "Drop", quest: "Quest", crafted: "Crafted", reputation: "Reputation", vendor: "Vendor", ah: "AH" };
+  const whLink = (path, text) => { const a = el$("a", "whl", text); a.href = WHB + path; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+  function bisItem(r) {
+    const w = el$("span", "namecell");
+    if (r.icon) { const im = el$("img", "ico"); im.src = r.icon; im.alt = ""; im.width = 18; im.height = 18; w.append(im, " "); }
+    else { const ic = iconImg(r.id); if (ic) w.append(ic, " "); }
+    const a = whLink("item=" + r.id, r.name || "Item " + r.id);
+    if (r.q != null) a.classList.add("nm", "q" + r.q);
+    w.append(a);
+    w.title = r.icls ? r.icls + (r.isub ? " – " + r.isub : "") : catText(r.id);
+    return w;
+  }
+  function bisWhere(r) {
+    const w = el$("span", "bwhere");
+    const parts = (typeof r.detail === "string" ? JSON.parse(r.detail) : r.detail || []).filter((p) => !p.side || p.side === WOW.side);
+    parts.forEach((p, i) => {
+      if (i) w.append(" – ");
+      if (p.npc) w.append(whLink("npc=" + p.npc, p.name || "NPC " + p.npc));
+      else if (p.quest) w.append(whLink("quest=" + p.quest, p.name || "Quest " + p.quest));
+      else if (p.zone) w.append(whLink("zone=" + p.zone, p.name || "Zone " + p.zone));
+      else w.append(p.text || "");
+    });
+    return w;
+  }
+  function bisRow(r, slotText) {
+    const rk = el$("span", "", String(r.r)); if (r.tier) rk.title = r.tier;
+    const own = r.owned ? tn("✔", "up") : "";
+    const row = tr(r.spec + ":" + r.slot + ":" + r.id, [slotText, rk, bisItem(r), SRC_LABEL[r.source] || r.source || "—", bisWhere(r), own, r.price == null ? "–" : U.coin(r.price)]);
+    if (r.owned) row.classList.add("owned");
+    return row;
+  }
+  dash.draw("bis_spec", (sel) => {
+    const have = new Set(bisAll().map((r) => r.spec));
+    if (sel.dataset.built === String(have.size)) return;
+    sel.dataset.built = String(have.size);
+    sel.replaceChildren(...BIS_SPECS.flatMap(([c, specs]) => specs.map((s) => {
+      const o = el$("option", "", c + " – " + s); o.value = specKey(c, s); o.disabled = !have.has(o.value); o.selected = o.value === WOW.bisSpec; return o;
+    })));
+  });
+  const bisSel = document.getElementById("bisspec");
+  if (bisSel) bisSel.addEventListener("change", () => { WOW.bisSpec = bisSel.value; ["bis_next", "bis_all", "bis_src"].forEach((n) => dash.draw(n)); });
+  dash.draw("bis_src", (el) => {
+    const r = bisAll().find((x) => x.spec === WOW.bisSpec);
+    el.replaceChildren();
+    if (r && r.guide) { const a = el$("a", "", "Guide ↗"); a.href = r.guide; a.target = "_blank"; a.rel = "noopener noreferrer"; el.append(a); }
+  });
+  const bisEmpty = (tb, text) => { const r = el$("tr"), td = el$("td", "muted", text); td.colSpan = 7; r.append(td); tb.replaceChildren(r); };
+  dash.draw("bis_all", (tb) => {
+    if (!ready(tb, ["bis", "latest"])) return;
+    const rows = bisRows();
+    if (!rows.length) return bisEmpty(tb, "No items for this spec.");
+    let last = null;
+    tb.replaceChildren(...rows.map((r) => { const first = r.slot !== last; last = r.slot; const t = bisRow(r, first ? r.slot : ""); if (first) t.classList.add("bisgrp"); return t; }));
+  });
+  // per slot: the best-ranked item you don't own, unless you already own the top items the slot holds (two for rings and trinkets)
+  dash.draw("bis_next", (tb) => {
+    if (!ready(tb, ["bis", "latest"])) return;
+    const rows = bisRows(), slots = [];
+    for (const r of rows) { let s = slots.find((x) => x.slot === r.slot); if (!s) slots.push((s = { slot: r.slot, count: r.count || 1, items: [] })); s.items.push(r); }
+    if (!slots.length) return bisEmpty(tb, "No items for this spec.");
+    let total = 0, n = 0;
+    const out = slots.map((s) => {
+      const done = s.items.slice(0, s.count).every((r) => r.owned);
+      const pick = done ? s.items[0] : s.items.find((r) => !r.owned);
+      if (!done && pick.price != null) { total += pick.price; n++; }
+      return bisRow(pick, s.slot);
+    });
+    const tot = totRow(["Total", "", n + " on the AH now", "", "", "", U.coin(total)]);
+    tot.title = "Summed lowest buyout of the missing items listed on the AH right now";
+    tb.replaceChildren(...out, tot);
   });
 })();
