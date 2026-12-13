@@ -33,6 +33,11 @@ body { margin: 0; background: #1b2230; color: #e8edf6; font-family: "Segoe UI", 
 .slide .stats .v { font-family: Georgia, serif; font-size: 20px; margin-top: 4px; }
 .slide .up { color: #1e8a4c; }
 .slide .down { color: #c0392b; }
+.slide .hero { margin: 4px 0 6px; }
+.slide .hero .k { font-size: 10px; letter-spacing: .2em; color: #8a8f99; text-transform: uppercase; }
+.slide .hero .big { font-family: Georgia, serif; font-size: 44px; line-height: 1.15; margin-top: 4px; }
+.slide .hero .sm { font-size: 13px; color: #3a4252; margin-top: 2px; }
+.slide .stats.small .v { font-size: 15px; }
 .slide .note { font-size: 12px; color: #5b6272; margin: 14px 0 0; }
 .slide .foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #8a8f99; margin-top: 26px; }
 .slide + .slide { margin-top: 24px; }

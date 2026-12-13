@@ -1,9 +1,11 @@
 // Fund report for Blackrock Capital: the joint fund run on one character (Legacy.lua fund), filled from the game file and Blizzard's prices.
-// Page 1 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), Week 1 = the fund's start, then one point every Monday 00:00;
+// Page 1 "Realized gains" (user 2026-12-13: lead with realized gains for the investors): realized profit as the headline, closed trades per category with
+//   winners first and losses kept in red, then what is still held (unrealized, fund value, investors' result) smaller underneath.
+// Page 2 "The CIO's results": the fund's value as a multiple of the gold paid in (1.0x = money back), Week 1 = the fund's start, then one point every Monday 00:00;
 //   the last point is now (the report goes out on Fridays).
 //   Fund value at a time T = the fund character's gold then (daily gold log) + what it held then at the lowest price then, after the 5% cut.
 //   The last point uses the game's current gold and holdings and today's prices (the same numbers as the Blackrock Capital tab).
-// Page 2 "Portfolio": share of the fund by gold and item category (Blizzard class – subclass), investors' shares, positions per category. Investor values are after the management fee
+// Page 3 "Portfolio": share of the fund by gold and item category (Blizzard class – subclass), investors' shares, positions per category. Investor values are after the management fee
 //   (a share of the profit, only when there is profit).
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -29,14 +31,19 @@
 
   // ---------- the editable texts of the slides (kept in this browser; new key since the report follows the fund, 2026-12-07) ----------
   const TEXT_DEFAULT = {
-    brand: "Blackrock Capital", fund: "TITS I", kicker: "TRACK RECORD", title: "The CIO’s results",
+    brand: "Blackrock Capital", fund: "TITS I",
+    kicker0: "REALIZED GAINS", title0: "Profit locked in",
+    lead0: "Gold the fund has already made on items it has sold: received after the 5% auction cut, minus what those items cost and any deposits lost.",
+    kicker: "TRACK RECORD", title: "The CIO’s results",
     lead: "The fund’s value as a multiple of the gold paid in (1.0x = money back).",
     note: "Past performance is no guarantee of future returns.",
     kicker2: "PORTFOLIO", title2: "Where the money is",
     lead2: "The fund’s gold and items at today’s lowest price after the 5% auction cut, and who owns it.",
-    foot: "In-game gold only. Returns are not guaranteed. Not affiliated with BlackRock, Inc. or Blizzard Entertainment.", page: "5", page2: "6",
+    foot: "In-game gold only. Returns are not guaranteed. Not affiliated with BlackRock, Inc. or Blizzard Entertainment.", page0: "5", page: "6", page2: "7",
   };
-  const TEXT = Object.assign({}, TEXT_DEFAULT, LS.get("fund_text2") || {});
+  // fund_text3 since the realized page came first (2026-12-13): the edited texts carry over from fund_text2, the page numbers start fresh
+  const OLD = LS.get("fund_text2") || {}; delete OLD.page; delete OLD.page2;
+  const TEXT = Object.assign({}, TEXT_DEFAULT, LS.get("fund_text3") || OLD);
   const ed = (key, tag, cls) => "<" + tag + (cls ? ' class="' + cls + '"' : "") + ' contenteditable="true" data-t="' + key + '" spellcheck="false">' + esc(TEXT[key]) + "</" + tag + ">";
 
   // ---------- the numbers ----------
@@ -131,12 +138,15 @@
     const cm = new Map(rows("cats").map((r) => [r.id, r])), G = new Map();
     for (const p of rows("fund_pos")) {
       const c = cm.get(p.id), name = c ? (c.sub && c.sub !== c.cls ? c.cls + " – " + c.sub : c.cls) : "Other";
-      if (!G.has(name)) G.set(name, { name: name, cost: 0, received: 0, worth: 0, realized: 0, unrealized: 0 });
+      if (!G.has(name)) G.set(name, { name: name, cost: 0, received: 0, worth: 0, realized: 0, unrealized: 0, sold: 0, costSold: 0, dep: 0 });
       const g = G.get(name); g.cost += p.cost; g.received += p.received; g.worth += p.worth; g.realized += p.realized; g.unrealized += p.unrealized;
+      g.sold += p.sold; g.costSold += p.cost - (p.heldCost || 0); g.dep += p.dep || 0;
     }
     const pos = [...G.values()].sort((a, b) => b.worth - a.worth || b.cost - a.cost);
+    // closed trades: every category with units no longer held or deposits lost; winners first, losses kept (red) at the bottom
+    const closed = pos.filter((p) => p.sold || p.costSold || p.dep).slice().sort((a, b) => b.realized - a.realized);
     const slices = [{ name: "Gold", v: S.gold }].concat(pos.filter((p) => p.worth > 0).map((p) => ({ name: p.name, v: p.worth })));
-    return { meta: meta, S: S, pts: pts, start: startT, end: end, inv: inv, pos: pos, slices: slices, snap: snaps.length ? snaps[snaps.length - 1].t : null };
+    return { meta: meta, S: S, pts: pts, start: startT, end: end, inv: inv, pos: pos, closed: closed, slices: slices, snap: snaps.length ? snaps[snaps.length - 1].t : null };
   }
 
   // ---------- page 1 chart: multiple per period ----------
@@ -198,6 +208,15 @@
       '<tr class="tot"><td>Total (' + pos.length + ")</td><td>" + gsc(sum((p) => p.cost)) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(sum((p) => p.worth)) + "</td>" + pl(rz) + pl(ur) + "</tr></tbody></table>";
   }
 
+  function closedTable(cl) {
+    if (!cl.length) return '<p class="note">No closed trades yet.</p>';
+    const cls = (v) => (v >= 0 ? "up" : "down"), sum = (f) => cl.reduce((a, p) => a + f(p), 0), rz = sum((p) => p.realized), cs = sum((p) => p.costSold);
+    const mg = (r, c) => (c > 0 ? '<td class="' + cls(r) + '">' + (r > 0 ? "+" : "") + pct(r / c) + "</td>" : "<td>—</td>");
+    return '<table class="ptab"><thead><tr><th>Category</th><th>Units sold</th><th>Received</th><th title="What the units no longer held cost the fund">Cost</th><th>Deposits lost</th><th>Realized</th><th title="Realized ÷ cost">Margin</th></tr></thead><tbody>' +
+      cl.map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + (p.sold || "—") + "</td><td>" + (p.received ? gsc(p.received) : "—") + "</td><td>" + (p.costSold ? gsc(p.costSold) : "—") + "</td><td>" + (p.dep ? gsc(p.dep) : "—") + '</td><td class="' + cls(p.realized) + '">' + sgsc(p.realized) + "</td>" + mg(p.realized, p.costSold) + "</tr>").join("") +
+      '<tr class="tot"><td>Total (' + cl.length + ")</td><td>" + sum((p) => p.sold) + "</td><td>" + gsc(sum((p) => p.received)) + "</td><td>" + gsc(cs) + "</td><td>" + gsc(sum((p) => p.dep)) + '</td><td class="' + cls(rz) + '">' + sgsc(rz) + "</td>" + mg(rz, cs) + "</tr></tbody></table>";
+  }
+
   // ---------- the slides ----------
   let last = null;
   function render() {
@@ -216,9 +235,20 @@
   function paint(r) {
     const el = $("slides");
     if (document.activeElement && el.contains(document.activeElement)) return;   // don't redraw while you type
-    let b1, b2;
+    let b0, b1, b2;
     if (r) {
       const S = r.S, cls = (v) => (v >= 0 ? "up" : "down");
+      const rz = r.closed.reduce((a, p) => a + p.realized, 0), cs = r.closed.reduce((a, p) => a + p.costSold, 0), wins = r.closed.filter((p) => p.realized > 0).length;
+      const ur = r.pos.reduce((a, p) => a + p.unrealized, 0);
+      b0 = '<div class="hero"><div class="k">Realized profit</div><div class="big ' + cls(rz) + '">' + sgsc(rz) + "</div>" +
+        '<div class="sm">' + (cs > 0 ? (rz > 0 ? "+" : "") + pct(rz / cs) + " on " + gsc(cs) + " closed · " : "") + wins + " of " + r.closed.length + " categories in profit</div></div>" +
+        '<div class="k sub">Closed trades</div>' + closedTable(r.closed) +
+        '<div class="k sub">Still held</div><div class="stats small">' +
+        '<div title="Items still held at today’s lowest price after the 5% cut, minus their cost"><div class="k">Unrealized</div><div class="v ' + cls(ur) + '">' + sgsc(ur) + "</div></div>" +
+        '<div title="Gold + items at today’s lowest price after the 5% cut"><div class="k">Fund value</div><div class="v">' + gsc(S.nav) + "</div></div>" +
+        '<div title="Everything the investors paid in"><div class="k">Paid in</div><div class="v">' + gsc(S.paid) + "</div></div>" +
+        '<div title="Fund value − management fee − paid in"><div class="k">Investors’ result</div><div class="v ' + cls(S.netResult) + '">' + sgsc(S.netResult) + " · " + x2(S.netMultiple) + "</div></div>" +
+        "</div>";
       b1 = chart(r.pts) +
         '<div class="stats">' +
         '<div title="Everything the investors paid in"><div class="k">Paid in</div><div class="v">' + gsc(S.paid) + "</div></div>" +
@@ -232,8 +262,10 @@
         r.inv.map((i) => "<tr><td>" + esc(i.name) + "</td><td>" + gsc(i.paid) + "</td><td>" + pct(i.share) + "</td><td>" + gsc(i.value) + '</td><td class="' + cls(i.gain) + '">' + sgsc(i.gain) + "</td></tr>").join("") +
         (() => { const t = (f) => r.inv.reduce((a, i) => a + f(i), 0), g = t((i) => i.gain); return '<tr class="tot"><td>Total (' + r.inv.length + ")</td><td>" + gsc(t((i) => i.paid)) + "</td><td>" + pct(t((i) => i.share)) + "</td><td>" + gsc(t((i) => i.value)) + '</td><td class="' + cls(g) + '">' + sgsc(g) + "</td></tr>"; })() + "</tbody></table>" +
         '<div class="k sub">Positions</div>' + positionsTable(r.pos);
-    } else { b1 = '<p class="note">No data yet.</p>'; b2 = b1; }
+    } else { b0 = b1 = b2 = '<p class="note">No data yet.</p>'; }
     el.innerHTML =
+      '<article class="slide" id="slide0">' + head() + ed("kicker0", "div", "kicker") + ed("title0", "h1") + ed("lead0", "p", "lead") + b0 +
+      '<div class="foot">' + ed("foot", "span") + ed("page0", "span") + "</div></article>" +
       '<article class="slide" id="slide1">' + head() + ed("kicker", "div", "kicker") + ed("title", "h1") + ed("lead", "p", "lead") + b1 + ed("note", "p", "note") +
       '<div class="foot">' + ed("foot", "span") + ed("page", "span") + "</div></article>" +
       '<article class="slide" id="slide2">' + head() + ed("kicker2", "div", "kicker") + ed("title2", "h1") + ed("lead2", "p", "lead") + b2 +
@@ -242,7 +274,7 @@
   document.addEventListener("input", (e) => {
     const k = e.target && e.target.dataset ? e.target.dataset.t : null;
     if (!k) return;
-    TEXT[k] = e.target.textContent; LS.set("fund_text2", TEXT);
+    TEXT[k] = e.target.textContent; LS.set("fund_text3", TEXT);
     document.querySelectorAll('[data-t="' + k + '"]').forEach((n) => { if (n !== e.target) n.textContent = TEXT[k]; });   // brand, fund and foot appear on both pages
   });
   document.addEventListener("focusout", () => setTimeout(() => last && paint(last), 0));
