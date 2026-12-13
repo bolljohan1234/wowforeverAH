@@ -2174,10 +2174,26 @@
     });
     return w;
   }
+  // vendor items bought with a currency (e.g. Tarnished Undermine Reals from Pix Xizzix): the currency amount, linked; AH gold price when there is one
+  const bisCost = (r) => (typeof r.cost === "string" ? JSON.parse(r.cost || "[]") : r.cost || []);
+  const curShort = (name) => (/undermine real/i.test(name || "") ? "Reals" : name || "currency");
+  function bisPriceCell(r) {
+    const cs = bisCost(r);
+    if (!cs.length) return r.price == null ? "–" : U.coin(r.price);
+    const w = el$("span", "bcost");
+    if (r.price != null) w.append(U.coin(r.price), " + ");
+    cs.forEach((c, i) => {
+      if (i) w.append(" + ");
+      const a = whLink("currency=" + c.currency, c.amount + " " + curShort(c.name));
+      a.title = c.name + ": looted from dungeon bosses (level 52+, once per boss per day). Not sold on the AH, so it has no gold price.";
+      w.append(a);
+    });
+    return w;
+  }
   function bisRow(r, slotText) {
     const rk = el$("span", "", String(r.r)); if (r.tier) rk.title = r.tier;
     const own = r.owned ? tn("✔", "up") : "";
-    const row = tr(r.spec + ":" + r.slot + ":" + r.id, [slotText, rk, bisItem(r), SRC_LABEL[r.source] || r.source || "—", bisWhere(r), own, r.price == null ? "–" : U.coin(r.price)]);
+    const row = tr(r.spec + ":" + r.slot + ":" + r.id, [slotText, rk, bisItem(r), SRC_LABEL[r.source] || r.source || "—", bisWhere(r), own, bisPriceCell(r)]);
     if (r.owned) row.classList.add("owned");
     return row;
   }
@@ -2211,14 +2227,18 @@
     for (const r of rows) { let s = slots.find((x) => x.slot === r.slot); if (!s) slots.push((s = { slot: r.slot, count: r.count || 1, items: [] })); s.items.push(r); }
     if (!slots.length) return bisEmpty(tb, "No items for this spec.");
     let total = 0, n = 0;
+    const cur = new Map();   // currency id -> {name, amount} summed over the missing items
     const out = slots.map((s) => {
       const done = s.items.slice(0, s.count).every((r) => r.owned);
       const pick = done ? s.items[0] : s.items.find((r) => !r.owned);
       if (!done && pick.price != null) { total += pick.price; n++; }
+      if (!done) for (const c of bisCost(pick)) { const x = cur.get(c.currency) || { name: c.name, amount: 0 }; x.amount += c.amount; cur.set(c.currency, x); }
       return bisRow(pick, s.slot);
     });
-    const tot = totRow(["Total", "", n + " on the AH now", "", "", "", U.coin(total)]);
-    tot.title = "Summed lowest buyout of the missing items listed on the AH right now";
+    const tc = el$("span", "bcost"); tc.append(U.coin(total));
+    for (const [id, c] of cur) { tc.append(" + "); const a = whLink("currency=" + id, c.amount + " " + curShort(c.name)); a.title = c.name + " needed for the missing vendor items"; tc.append(a); }
+    const tot = totRow(["Total", "", n + " on the AH now", "", "", "", tc]);
+    tot.title = "Summed lowest buyout of the missing items listed on the AH right now, plus the currency the missing vendor items cost";
     tb.replaceChildren(...out, tot);
   });
 })();
