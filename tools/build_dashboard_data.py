@@ -390,6 +390,7 @@ json.dump({"rows": vrows, "asof": vstamp}, open(os.path.join(out, "variants.json
 print("variant rows:", len(vrows), "as of", vstamp)
 
 # ---- BiS lists: the guide's choices (site/data/bis/<class>-<spec>/<phase>.json) joined with Blizzard's item data (name, quality, class, binding, icon) ----
+# name: Blizzard first; the guide's (Wowhead) name only when Blizzard does not know the item yet, and only on the BiS tab
 bis_rows = []
 _bdir = os.path.join(repo, "site", "data", "bis")
 _cats = json.load(open(_cf, encoding="utf-8")) if os.path.exists(_cf) else {}
@@ -417,7 +418,7 @@ for _key, _phase, _path in sorted(_bfiles):
                          "detail": json.dumps(_it.get("detail", []), separators=(",", ":"), ensure_ascii=False),
                          "cost": json.dumps(_it.get("cost", []), separators=(",", ":"), ensure_ascii=False),
                          "needs": json.dumps(_it.get("needs", []), separators=(",", ":"), ensure_ascii=False),
-                         "name": names.get(_i), "q": quality.get(_i), "icls": _c[0], "isub": _c[1] or "", "bind": _c[5],
+                         "name": names.get(_i) or _it.get("name"), "q": quality.get(_i), "icls": _c[0], "isub": _c[1] or "", "bind": _c[5],
                          "icon": icondoc.get("data", {}).get(_ic) if _ic else None})
 json.dump({"rows": bis_rows}, open(os.path.join(out, "bis.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("BiS rows:", len(bis_rows), "named:", sum(1 for r in bis_rows if r["name"]))

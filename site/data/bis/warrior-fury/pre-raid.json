@@ -31,7 +31,7 @@
     {"slot": "Shoulder", "rank": 2, "tier": "Great", "id": 12927, "source": "drop", "detail": [{"npc": 9816, "name": "Pyroguard Emberseer"}, {"text": "Upper Blackrock Spire"}]},
     {"slot": "Shoulder", "rank": 3, "tier": "Good", "id": 14503, "source": "drop", "detail": [{"npc": 10508, "name": "Ras Frostwhisper"}, {"text": "Scholomance"}]},
     {"slot": "Shoulder", "rank": 4, "tier": "Option", "id": 20517, "source": "quest", "detail": [{"quest": 8425, "name": "Voodoo Feathers"}, {"npc": 7572, "name": "Fallen Hero of the Horde", "giver": true}, {"text": "Swamp of Sorrows 34.2, 65.4"}]},
-    {"slot": "Back", "rank": 1, "tier": "BiS", "id": 272414, "source": "vendor", "cost": [{"currency": 3469, "name": "Tarnished Undermine Real", "amount": 75}], "detail": [{"npc": 227853, "name": "Pix Xizzix"}]},
+    {"slot": "Back", "rank": 1, "tier": "BiS", "id": 272414, "name": "Howler's Furs", "source": "vendor", "cost": [{"currency": 3469, "name": "Tarnished Undermine Real", "amount": 75}], "detail": [{"npc": 227853, "name": "Pix Xizzix"}]},
     {"slot": "Back", "rank": 2, "tier": "Great", "id": 13340, "source": "drop", "detail": [{"npc": 10440, "name": "Baron Rivendare"}, {"text": "Stratholme"}]},
     {"slot": "Back", "rank": 3, "tier": "Good", "id": 11626, "source": "drop", "detail": [{"npc": 9018, "name": "High Interrogator Gerstahn"}, {"text": "Blackrock Depths"}]},
     {"slot": "Back", "rank": 4, "tier": "Option", "id": 22337, "source": "drop", "detail": [{"npc": 16042, "name": "Lord Valthalak"}, {"text": "Upper Blackrock Spire"}]},
@@ -55,7 +55,7 @@
     {"slot": "Legs", "rank": 2, "tier": "BiS", "id": 22672, "source": "reputation", "detail": [{"text": "Silverwing Sentinels – Exalted"}], "side": "alliance"},
     {"slot": "Legs", "rank": 3, "tier": "Good", "id": 13498, "source": "drop", "detail": [{"npc": 10899, "name": "Goraluk Anvilcrack"}, {"text": "Upper Blackrock Spire"}]},
     {"slot": "Legs", "rank": 4, "tier": "Option", "id": 226859, "source": "vendor", "detail": [{"npc": 230317, "name": "Mokvar"}, {"text": "Orgrimmar"}], "cost": [{"copper": 226540}]},
-    {"slot": "Feet", "rank": 1, "tier": "BiS", "id": 287033, "source": "drop", "detail": [{"zone": 16554, "name": "Blackmaw Hold"}]},
+    {"slot": "Feet", "rank": 1, "tier": "BiS", "id": 287033, "name": "Furbolg Berserker's Boots", "source": "drop", "detail": [{"zone": 16554, "name": "Blackmaw Hold"}]},
     {"slot": "Feet", "rank": 2, "tier": "BiS", "id": 226857, "source": "vendor", "detail": [{"npc": 230317, "name": "Mokvar"}, {"text": "Orgrimmar"}], "cost": [{"copper": 167521}]},
     {"slot": "Feet", "rank": 3, "tier": "Good", "id": 12555, "source": "drop", "detail": [{"zone": 1584, "name": "Blackrock Depths"}]},
     {"slot": "Feet", "rank": 4, "tier": "Good", "id": 13967, "source": "drop", "detail": [{"npc": 10506, "name": "Kirtonos the Herald"}, {"text": "Scholomance"}]},
@@ -95,6 +95,6 @@
     {"slot": "Ranged", "rank": 1, "tier": "BiS", "id": 19107, "source": "quest", "detail": [{"quest": 8272, "name": "Hero of the Frostwolf", "side": "horde"}, {"npc": 13817, "name": "Voggah Deathgrip", "giver": true, "side": "horde"}, {"text": "Alterac Mountains 63.4, 60.4", "side": "horde"}, {"quest": 8271, "name": "Hero of the Stormpike", "side": "alliance"}], "needs": [{"faction": "Frostwolf Clan", "standing": "Exalted", "side": "horde"}, {"faction": "Stormpike Guard", "standing": "Exalted", "side": "alliance"}]},
     {"slot": "Ranged", "rank": 2, "tier": "BiS", "id": 12651, "source": "drop", "detail": [{"npc": 9236, "name": "Shadow Hunter Vosh'gajin"}, {"text": "Lower Blackrock Spire"}]},
     {"slot": "Ranged", "rank": 3, "tier": "Great", "id": 18323, "source": "drop", "detail": [{"npc": 11490, "name": "Zevrim Thornhoof"}, {"text": "Dire Maul"}]},
-    {"slot": "Ranged", "rank": 4, "tier": "Great", "id": 280020, "source": "drop", "detail": [{"npc": 261812, "name": "Thunderhoof"}]}
+    {"slot": "Ranged", "rank": 4, "tier": "Great", "id": 280020, "name": "Deep Jungle Rifle", "source": "drop", "detail": [{"npc": 261812, "name": "Thunderhoof"}]}
   ]
 }
