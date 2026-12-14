@@ -232,6 +232,7 @@
     const ub = document.querySelector(".upbar"); if (ub) ub.classList.toggle("off", !up);
     document.querySelectorAll("[data-up]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.up === name)));
     const tb = document.querySelector(".timebar"); if (tb) tb.classList.toggle("off", !["portfolio", "explorer", "info"].includes(name));   // only tabs with time charts
+    const cb = document.querySelector(".catbar"); if (cb) cb.classList.toggle("off", name === "bis");   // BiS lists are per slot, the category filter does not apply there
     dash.setLink(name);
   }
   function openSub(name) {
@@ -2153,7 +2154,7 @@
   function bisRows() {
     const L = new Map(rowsOf("latest").map((r) => [r.id, r.min])), own = bisOwned();
     const ph = curPhase();
-    const rows = bisAll().filter((r) => r.spec === WOW.bisSpec && r.phase === ph && (!r.side || r.side === WOW.side) && catOk(r.id)).slice()
+    const rows = bisAll().filter((r) => r.spec === WOW.bisSpec && r.phase === ph && (!r.side || r.side === WOW.side)).slice()
       .sort((a, b) => a.so - b.so || a.rank - b.rank);
     let slot = null, n = 0, prev = null;
     return rows.map((r) => {
