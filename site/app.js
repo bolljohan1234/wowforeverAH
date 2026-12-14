@@ -2127,6 +2127,17 @@
     ["Mage", ["Arcane", "Fire", "Frost"]], ["Warlock", ["Affliction", "Demonology", "Destruction"]], ["Druid", ["Balance", "Feral", "Restoration"]]];
   WOW.side = "horde";       // your faction: items and sources for the other faction are left out
   WOW.bisSpec = "warrior-fury";
+  // content phases: each spec has one file per phase (site/data/bis/<class>-<spec>/<phase>.json); phases without a file are placeholders
+  const BIS_PHASES = [["pre-raid", "Pre-raid BiS"], ["phase-1", "Phase 1"], ["phase-2", "Phase 2"], ["phase-3", "Phase 3"], ["phase-4", "Phase 4"], ["phase-5", "Phase 5"], ["phase-6", "Phase 6"]];
+  WOW.bisPhase = null;   // null = the newest phase that has a list for the picked spec
+  const bisPhases = () => {
+    const have = new Map();
+    for (const r of rowsOf("bis")) if (r.spec === WOW.bisSpec && !have.has(r.phase)) have.set(r.phase, r.phase_name || r.phase);
+    const list = BIS_PHASES.map(([k, l]) => ({ key: k, label: have.get(k) || l, has: have.has(k) }));
+    for (const [k, l] of have) if (!BIS_PHASES.some((p) => p[0] === k)) list.push({ key: k, label: l, has: true });
+    return list;
+  };
+  const curPhase = () => { const ph = bisPhases(), on = ph.filter((p) => p.has); if (WOW.bisPhase && on.some((p) => p.key === WOW.bisPhase)) return WOW.bisPhase; return on.length ? on[on.length - 1].key : null; };
   const specKey = (c, s) => (c + "-" + s).toLowerCase().replace(/[^a-z]+/g, "-");
   const WHB = "https://www.wowhead.com/forever/";
   const bisAll = () => rowsOf("bis");
@@ -2141,7 +2152,8 @@
   // one spec's rows, other faction left out, ranked again 1, 2, 3 … within each slot
   function bisRows() {
     const L = new Map(rowsOf("latest").map((r) => [r.id, r.min])), own = bisOwned();
-    const rows = bisAll().filter((r) => r.spec === WOW.bisSpec && (!r.side || r.side === WOW.side) && catOk(r.id)).slice()
+    const ph = curPhase();
+    const rows = bisAll().filter((r) => r.spec === WOW.bisSpec && r.phase === ph && (!r.side || r.side === WOW.side) && catOk(r.id)).slice()
       .sort((a, b) => a.so - b.so || a.rank - b.rank);
     let slot = null, n = 0, prev = null;
     return rows.map((r) => {
@@ -2246,8 +2258,16 @@
       const o = el$("option", "", c + " – " + s); o.value = specKey(c, s); o.disabled = !have.has(o.value); o.selected = o.value === WOW.bisSpec; return o;
     })));
   });
+  dash.draw("bis_phase", (sel) => {
+    const ph = bisPhases(), cur = curPhase(), sig = WOW.bisSpec + ":" + ph.map((p) => p.key + (p.has ? 1 : 0)).join(",") + ":" + cur;
+    if (sel.dataset.built === sig) return;
+    sel.dataset.built = sig;
+    sel.replaceChildren(...ph.map((p) => { const o = el$("option", "", p.has ? p.label : p.label + " – no list yet"); o.value = p.key; o.disabled = !p.has; o.selected = p.key === cur; return o; }));
+  });
+  const bisPh = document.getElementById("bisphase");
+  if (bisPh) bisPh.addEventListener("change", () => { WOW.bisPhase = bisPh.value; ["bis_next", "bis_all", "bis_src", "bis_prog", "bis_phase"].forEach((n) => dash.draw(n)); });
   const bisSel = document.getElementById("bisspec");
-  if (bisSel) bisSel.addEventListener("change", () => { WOW.bisSpec = bisSel.value; ["bis_next", "bis_all", "bis_src", "bis_prog"].forEach((n) => dash.draw(n)); });
+  if (bisSel) bisSel.addEventListener("change", () => { WOW.bisSpec = bisSel.value; ["bis_next", "bis_all", "bis_src", "bis_prog", "bis_phase"].forEach((n) => dash.draw(n)); });
   // share of the BiS pieces you own: per slot its top-ranked item (top two for rings and trinkets)
   dash.draw("bis_prog", (el) => {
     if (D("bis").status !== "ok") { el.replaceChildren(); return; }
@@ -2262,7 +2282,7 @@
     el.replaceChildren(el$("span", "lbl", "BiS owned"), bar, el$("span", "bppct", pct + "% · " + have + " / " + all));
   });
   dash.draw("bis_src", (el) => {
-    const r = bisAll().find((x) => x.spec === WOW.bisSpec);
+    const ph = curPhase(), r = bisAll().find((x) => x.spec === WOW.bisSpec && x.phase === ph);
     el.replaceChildren();
     if (r && r.guide) { const a = el$("a", "", "Guide ↗"); a.href = r.guide; a.target = "_blank"; a.rel = "noopener noreferrer"; el.append(a); }
   });
