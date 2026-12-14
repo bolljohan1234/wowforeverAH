@@ -1,0 +1,43 @@
+{
+  "class": "Warrior",
+  "spec": "Fury",
+  "phase": "Phase 1",
+  "guide": "https://conquestcapped.com/guides/wow-forever/wow-forever-fury-warrior-bis/",
+  "checked": "2026-12-14",
+  "slots": [
+    {"slot": "Head", "count": 1},
+    {"slot": "Shoulder", "count": 1},
+    {"slot": "Back", "count": 1},
+    {"slot": "Chest", "count": 1},
+    {"slot": "Wrist", "count": 1},
+    {"slot": "Hands", "count": 1},
+    {"slot": "Waist", "count": 1},
+    {"slot": "Legs", "count": 1},
+    {"slot": "Feet", "count": 1},
+    {"slot": "Neck", "count": 1},
+    {"slot": "Ring", "count": 2},
+    {"slot": "Trinket", "count": 2},
+    {"slot": "Main Hand", "count": 1},
+    {"slot": "Off Hand", "count": 1},
+    {"slot": "Ranged", "count": 1}
+  ],
+  "items": [
+    {"slot": "Head", "rank": 1, "tier": "BiS", "id": 280904, "source": "drop", "detail": [{"npc": 10184, "name": "Onyxia"}, {"text": "Onyxia's Lair"}, {"text": "tier token: turn in to Loren Ravenlock (Mount Hyjal) with the Eye of Blackhand and the Eye of Drakkisath"}]},
+    {"slot": "Shoulder", "rank": 1, "tier": "BiS", "id": 280903, "source": "drop", "detail": [{"text": "Tier token from Kathris the Haunted"}, {"text": "Hyjal Summit"}, {"text": "turn in to Loren Ravenlock (Mount Hyjal) with the Mantle of the Grand Crusader and the Shattered Pauldron of Rivendare"}]},
+    {"slot": "Back", "rank": 1, "tier": "BiS", "id": 278412, "source": "drop", "detail": [{"npc": 250074, "name": "Tracker Stillwind"}, {"text": "Hyjal Summit"}]},
+    {"slot": "Chest", "rank": 1, "tier": "BiS", "id": 280902, "source": "drop", "detail": [{"text": "Tier token from The Wild King"}, {"text": "Hyjal Summit"}, {"text": "turn in to Loren Ravenlock (Mount Hyjal) with the Direhorn Matriarch's Heart and the Stone Heart of the Watcher"}]},
+    {"slot": "Wrist", "rank": 1, "tier": "BiS", "id": 278322, "source": "drop", "detail": [{"npc": 253861, "name": "Elder Minderel"}, {"text": "Hyjal Summit"}]},
+    {"slot": "Hands", "rank": 1, "tier": "BiS", "id": 273945, "source": "crafted", "detail": [{"text": "Blacksmithing"}, {"text": "plans from Aisarra Nightmeadow (Mount Hyjal); Malleable Essence of Nature from raid loot"}]},
+    {"slot": "Waist", "rank": 1, "tier": "BiS", "id": 278303, "source": "drop", "detail": [{"npc": 249787, "name": "Anara Chillwind"}, {"text": "Hyjal Summit"}]},
+    {"slot": "Legs", "rank": 1, "tier": "BiS", "id": 22385, "source": "crafted", "detail": [{"text": "Blacksmithing (Armorsmith)"}]},
+    {"slot": "Feet", "rank": 1, "tier": "BiS", "id": 280900, "source": "drop", "detail": [{"text": "Tier token from Tracker Stillwind"}, {"text": "Hyjal Summit"}, {"text": "turn in to Loren Ravenlock (Mount Hyjal) with an Everfrost Sample and Gandling's Signet Ring"}]},
+    {"slot": "Neck", "rank": 1, "tier": "BiS", "id": 278271, "source": "drop", "detail": [{"npc": 250076, "name": "Ancient of Decay"}, {"text": "Hyjal Summit"}]},
+    {"slot": "Ring", "rank": 1, "tier": "BiS", "id": 278433, "source": "drop", "detail": [{"npc": 250075, "name": "Gharalis the Abyssal"}, {"text": "Hyjal Summit"}]},
+    {"slot": "Ring", "rank": 2, "tier": "BiS", "id": 19325, "source": "reputation", "detail": [{"npc": 13218, "name": "Grunnda Wolfheart"}, {"text": "Alterac Mountains"}], "cost": [{"copper": 755555}], "needs": [{"faction": "Frostwolf Clan", "standing": "Exalted"}]},
+    {"slot": "Trinket", "rank": 1, "tier": "BiS", "id": 13965, "source": "quest", "detail": [{"quest": 4974, "name": "For The Horde!", "side": "horde"}, {"npc": 4949, "name": "Thrall", "giver": true, "side": "horde"}, {"text": "Orgrimmar 32.0, 37.8", "side": "horde"}, {"quest": 5102, "name": "General Drakkisath's Demise", "side": "alliance"}]},
+    {"slot": "Trinket", "rank": 2, "tier": "BiS", "id": 22321, "source": "drop", "detail": [{"npc": 9568, "name": "Overlord Wyrmthalak"}, {"text": "Lower Blackrock Spire"}]},
+    {"slot": "Main Hand", "rank": 1, "tier": "BiS", "id": 11684, "source": "drop", "detail": [{"npc": 9019, "name": "Emperor Dagran Thaurissan"}, {"text": "Blackrock Depths"}]},
+    {"slot": "Off Hand", "rank": 1, "tier": "BiS", "id": 22384, "source": "crafted", "detail": [{"text": "Blacksmithing"}]},
+    {"slot": "Ranged", "rank": 1, "tier": "BiS", "id": 278666, "source": "drop", "detail": [{"npc": 259867, "name": "Chillhowl"}, {"text": "The Barrow Deeps"}]}
+  ]
+}
