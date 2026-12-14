@@ -2301,7 +2301,7 @@
     let last = null;
     tb.replaceChildren(...rows.map((r) => { const first = r.slot !== last; last = r.slot; const t = bisRow(r, first ? r.slot : ""); if (first) t.classList.add("bisgrp"); return t; }));
   });
-  // per slot: the best-ranked item you don't own, unless you already own the top items the slot holds (two for rings and trinkets)
+  // per slot: its top items (one, or two for rings and trinkets); the ones you own show as done
   dash.draw("bis_next", (tb) => {
     if (!ready(tb, ["bis", "latest"])) return;
     const rows = bisRows(), slots = [];
@@ -2309,14 +2309,15 @@
     if (!slots.length) return bisEmpty(tb, "No items for this spec.");
     let total = 0, n = 0;
     const cur = new Map();   // currency id -> {name, amount} summed over the missing items
-    const out = slots.map((s) => {
-      const done = s.items.slice(0, s.count).every((r) => r.owned);
-      const pick = done ? s.items[0] : s.items.find((r) => !r.owned);
-      const g = done ? null : bisGold(pick);
-      if (g != null) { total += g; n++; }
-      if (!done) for (const c of bisCost(pick)) { if (c.currency == null) continue; const x = cur.get(c.currency) || { name: c.name, amount: 0 }; x.amount += c.amount; cur.set(c.currency, x); }
-      return bisRow(pick, s.slot);
-    });
+    // a slot holds `count` items (two rings, two trinkets): one row for each of its top `count` items, owned ones shown as done
+    const out = slots.flatMap((s) => s.items.slice(0, s.count).map((pick, k) => {
+      if (!pick.owned) {
+        const g = bisGold(pick);
+        if (g != null) { total += g; n++; }
+        for (const c of bisCost(pick)) { if (c.currency == null) continue; const x = cur.get(c.currency) || { name: c.name, amount: 0 }; x.amount += c.amount; cur.set(c.currency, x); }
+      }
+      return bisRow(pick, k ? "" : s.slot);
+    }));
     const tc = el$("span", "bcost"); tc.append(U.coin(total));
     for (const [id, c] of cur) { tc.append(" + "); const a = whLink("currency=" + id, c.amount + " " + curShort(c.name)); a.title = c.name + " needed for the missing vendor items"; tc.append(a); }
     const tot = totRow(["Total", "", n + " priced in gold", "", "", "", tc]);
