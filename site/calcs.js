@@ -197,9 +197,12 @@
         // split into the part that was bought and the part that was collected (assumes sales and holdings mix in proportion)
         const fb = acquired ? g.bq / acquired : 0, held_b = Math.round(held * fb), sold_b = Math.round(g.sq * fb);
         const revenue_b = g.revenue * fb, realized_b = revenue_b - g.cost - dep * fb;
+        // realized / unrealized, as in Blackrock Capital (user 2026-12-14): held units keep their avg cost (collected = free);
+        // real = received − cost of every unit no longer held (sold, vendored or used up) − deposits lost; unreal = held at today's lowest price after the cut − their cost
+        const real = realized + costHeld, unreal = held > 0 ? (after == null ? 0 : after) - costHeld : 0;
         return {
           held_b: held_b, held_c: held - held_b, sold_b: sold_b, sold_c: g.sq - sold_b, fb: fb, bought: g.bq,
-          revenue_b: revenue_b, revenue_c: g.revenue - revenue_b, realized_b: realized_b, realized_c: realized - realized_b,
+          revenue_b: revenue_b, revenue_c: g.revenue - revenue_b, realized_b: realized_b, realized_c: realized - realized_b, real: real, unreal: unreal, real_b: realized_b + costHeld, real_c: realized - realized_b,
           item: g.item, id: g.id, paid: g.cost, dep: dep, qty: held, log_qty: logHeld, collected: g.cq, auto: g.auto || 0, sold: g.sq, revenue: g.revenue, realized: realized,
           cost: costHeld, avg: g.bq ? Math.round(g.cost / g.bq) : null, avg_sale: g.sq ? Math.round(g.revenue / g.sq) : null,
           vendor: vend, vendor_value: vend == null || !held ? null : vend * held, price: price, value: value, pl: pl, pct: pl == null || !costHeld ? null : pl / costHeld, med: n ? n.med : null, after: after, after_pl: after_pl, after_pct: after_pl == null || !costHeld ? null : after_pl / costHeld,
@@ -210,7 +213,7 @@
 
   dash.calc("portfolio", {
     title: "Portfolio summary",
-    description: "Totals. realized (Profit) = everything received from sales after the 5% cut minus everything paid for purchases. profit_today = Profit + everything you hold (bought and collected) at today's lowest buyout after the 5% cut.",
+    description: "Totals. real (Realized) = received from sales after the 5% cut − cost of the units no longer held − deposits lost. unreal (Unrealized) = what you hold at today's lowest buyout after the 5% cut − its cost. realized = received − everything paid − deposits lost; profit_today = realized + holdings after the cut = real + unreal.",
     inputs: ["ledger_pl", "snaps"],
     fn: (pl, snaps) => {
       const held = pl.filter((r) => r.qty > 0);
@@ -223,6 +226,7 @@
         pct: invested ? (value - invested) / invested : null,
         after_cut: Math.round(value * 0.95) - invested,
         profit_today: realized + Math.round(value * 0.95),
+        real: pl.reduce((a, r) => a + (r.real || 0), 0), unreal: pl.reduce((a, r) => a + (r.unreal || 0), 0),
         realized: realized, total: realized + value - invested, total_pct: invested ? (realized + value - invested) / invested : null, revenue: pl.reduce((a, r) => a + r.revenue, 0),
         snapshots: snaps.length, latest: snaps.length ? snaps[snaps.length - 1].t : null,
         unpriced: held.length - priced.length,
