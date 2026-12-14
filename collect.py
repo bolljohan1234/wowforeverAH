@@ -690,13 +690,13 @@ def update_icons(rows, token, budget_seconds=240):
         print("  icon problems (first few):", errs)
 
 
-BIS_DIR = Path("site/data/bis")  # one small file per class/spec with the guide's item ids; everything else about those items comes from Blizzard
+BIS_DIR = Path("site/data/bis")  # one small file per class/spec and phase (<class>-<spec>/<phase>.json) with the guide's item ids; everything else about those items comes from Blizzard
 
 
 def bis_rows(known):
     """Rows shaped like snapshot rows for the BiS items that are not on the auction house, so their names, classes and icons get looked up too."""
     ids = set()
-    for f in sorted(BIS_DIR.glob("*.json")):
+    for f in sorted(BIS_DIR.rglob("*.json")):
         try:
             ids.update(int(x["id"]) for x in json.loads(f.read_text(encoding="utf-8")).get("items", []))
         except Exception as e:

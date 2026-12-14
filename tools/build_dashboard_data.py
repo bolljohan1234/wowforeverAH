@@ -389,25 +389,29 @@ if os.path.exists(vpath):
 json.dump({"rows": vrows, "asof": vstamp}, open(os.path.join(out, "variants.json"), "w"), separators=(",", ":"))
 print("variant rows:", len(vrows), "as of", vstamp)
 
-# ---- BiS lists: the guide's choices (site/data/bis/<class>-<spec>.json) joined with Blizzard's item data (name, quality, class, binding, icon) ----
+# ---- BiS lists: the guide's choices (site/data/bis/<class>-<spec>/<phase>.json) joined with Blizzard's item data (name, quality, class, binding, icon) ----
 bis_rows = []
 _bdir = os.path.join(repo, "site", "data", "bis")
 _cats = json.load(open(_cf, encoding="utf-8")) if os.path.exists(_cf) else {}
-for _fn in sorted(os.listdir(_bdir)) if os.path.isdir(_bdir) else []:
-    if not _fn.endswith(".json"):
-        continue
+# files: site/data/bis/<class>-<spec>/<phase>.json (a flat <class>-<spec>.json still works, as phase "pre-raid")
+_bfiles = []
+for _root, _dirs, _files in os.walk(_bdir) if os.path.isdir(_bdir) else []:
+    for _f in _files:
+        if _f.endswith(".json"):
+            _rel = os.path.relpath(os.path.join(_root, _f), _bdir).replace(os.sep, "/")[:-5]
+            _bfiles.append((_rel.split("/")[0], _rel.split("/")[1] if "/" in _rel else "pre-raid", os.path.join(_root, _f)))
+for _key, _phase, _path in sorted(_bfiles):
     try:
-        _doc = json.load(open(os.path.join(_bdir, _fn), encoding="utf-8"))
+        _doc = json.load(open(_path, encoding="utf-8"))
     except Exception as e:
-        print("BiS file skipped:", _fn, e)
+        print("BiS file skipped:", _path, e)
         continue
-    _key = _fn[:-5]
     _order = {s["slot"]: (k, s.get("count", 1)) for k, s in enumerate(_doc.get("slots", []))}
     for _it in _doc.get("items", []):
         _i = str(_it["id"])
         _c = (_cats.get(_i, []) + [None] * 7)[:7]
         _ic = icon_of.get(_i)
-        bis_rows.append({"spec": _key, "cls_name": _doc.get("class"), "spec_name": _doc.get("spec"), "guide": _doc.get("guide"),
+        bis_rows.append({"spec": _key, "phase": _phase, "phase_name": _doc.get("phase") or _phase, "cls_name": _doc.get("class"), "spec_name": _doc.get("spec"), "guide": _doc.get("guide"),
                          "slot": _it["slot"], "so": _order.get(_it["slot"], (99, 1))[0], "count": _order.get(_it["slot"], (99, 1))[1],
                          "rank": _it["rank"], "tier": _it.get("tier"), "id": int(_i), "source": _it.get("source"), "side": _it.get("side"),
                          "detail": json.dumps(_it.get("detail", []), separators=(",", ":"), ensure_ascii=False),
