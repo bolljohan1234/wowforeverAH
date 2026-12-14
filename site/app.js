@@ -25,7 +25,8 @@
     const value = r.price != null && q > 0 ? r.price * q : (q > 0 ? null : 0), cost = inv ? r.cost : 0;
     const after = r.price != null && q > 0 ? Math.round(r.price * 0.95) * q : (q > 0 ? null : 0);
     const pl = value == null ? null : value - cost, after_pl = after == null ? null : after - cost;
-    return Object.assign({}, r, { qty: q, sold: sq, cost: cost, value: value, pl: pl, pct: pl == null || !cost ? null : pl / cost, after: after, after_pl: after_pl, after_pct: after_pl == null || !cost ? null : after_pl / cost,
+    const real = inv ? r.realized_b + cost : r.realized_c, unreal = q > 0 ? (after == null ? 0 : after) - cost : 0;
+    return Object.assign({}, r, { real: real, unreal: unreal, qty: q, sold: sq, cost: cost, value: value, pl: pl, pct: pl == null || !cost ? null : pl / cost, after: after, after_pl: after_pl, after_pct: after_pl == null || !cost ? null : after_pl / cost,
       vendor_value: r.vendor == null || !q ? null : r.vendor * q, revenue: inv ? r.revenue_b : r.revenue_c, realized: inv ? r.realized_b : r.realized_c, paid: inv ? r.paid : 0, collected: inv ? 0 : r.collected,
       avg_sale: r.avg_sale, avg: inv ? r.avg : null });
   };
@@ -36,6 +37,7 @@
     const invested = priced.reduce((a, r) => a + r.cost, 0), value = priced.reduce((a, r) => a + r.value, 0), realized = pl.reduce((a, r) => a + r.realized, 0), paid = pl.reduce((a, r) => a + (r.paid || 0), 0);
     return [Object.assign({}, base, { invested: invested, value: value, pl: value - invested, pct: invested ? (value - invested) / invested : null, paid: paid, after_cut: Math.round(value * 0.95) - invested, profit_today: realized + Math.round(value * 0.95),
       realized: realized, total: realized + value - invested, total_pct: invested ? (realized + value - invested) / invested : null, revenue: pl.reduce((a, r) => a + r.revenue, 0),
+      real: pl.reduce((a, r) => a + (r.real || 0), 0), unreal: pl.reduce((a, r) => a + (r.unreal || 0), 0),
       unpriced: held.length - priced.length, floor: held.reduce((a, r) => a + (r.vendor_value || 0), 0), floor_known: held.filter((r) => r.vendor_value != null).length })];
   };
   const scopedPF = () => { const sc = WOW.pfScope, rows = rowsOf("pf_items").filter((r) => catOk(r.id)); if (sc === "total") return rows;
@@ -411,11 +413,11 @@
   }
   stat("s_value", "portfolio", "value", (v) => U.coin(v, { trim: true }));
   // "Profit" is only what sales have made; what you would make selling everything today is shown under it
-  stat("s_profit", "portfolio", "realized", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
-  stat("s_iftoday", "portfolio", "profit_today", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
+  stat("s_profit", "portfolio", "real", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
+  stat("s_iftoday", "portfolio", "unreal", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
   stat("t_worth", "portfolio", "value", (v) => U.coin(v, { trim: true }));
-  stat("t_profit", "portfolio", "realized", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
-  stat("t_iftoday", "portfolio", "profit_today", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
+  stat("t_profit", "portfolio", "real", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
+  stat("t_iftoday", "portfolio", "unreal", (v) => U.coin(v, { signed: true, tone: true, trim: true }));
   dash.draw("status_strip", (el) => {
     const r = D("runs_summary"), s = D("snaps");
     if (r.status === "loading" || s.status === "loading") { el.replaceChildren(); return; }
@@ -497,13 +499,13 @@
     if (!ready(el, ["portfolio"])) return;
     const P = rowsS("portfolio")[0];
     if (!P) { el.replaceChildren(); return; }
-    if (WOW.tile === "after") el.replaceChildren(document.createTextNode("Profit is what your sales have made: what you received minus the avg cost per unit (collected = free) of the units sold. It stays empty until you sell. Profit if sold today is what you would make if you also sold everything you still hold at today's lowest price, after the 5% auction cut, minus what it cost you. Vendor value (total) is what an NPC vendor would pay for the units you hold: your safety net."));
+    if (WOW.tile === "after") el.replaceChildren();
     else el.replaceChildren(document.createTextNode("What you hold, at each item's lowest buyout, before the 5% auction cut. After the cut: "), U.coin(Math.round(P.after_cut + P.invested), { trim: false }), document.createTextNode("."));
   });
 
   // ---------- portfolio ----------
   // positions table, 26 columns: 1 Item, 2 Qty held, 3 Lowest now, 4 Median now, 5 Your avg buy price, 6 Break-even, 7 Paid total, (then Sold, Received, Worth, Share, ...) 7 Worth, 8 Share, 9 After 5% cut, 10 Vendor value each,
-  // 11 Vendor value total, 12 Profit, 13 Profit if sold today, 14 Profit %, 15 vs normal, 16 24 h, 17 Hold or sell?, 18 Collected, 19 List at, 20 After cut each, 21 Realistic total, 22 Days to sell, 23 Sale note
+  // 11 Vendor value total, 12 Realized, 13 Unrealized, 14 Unrealized %, 15 vs normal, 16 24 h, 17 Hold or sell?, 18 Collected, 19 List at, 20 After cut each, 21 Realistic total, 22 Days to sell, 23 Sale note
   // break-even: the lowest price per unit whose payout after the 5% cut (round(p × 0.95), the site's cut rule) covers the avg buy price
   const breakEven = (avg) => { if (!(avg > 0)) return null; let p = Math.ceil(avg / 0.95); while (p > 1 && Math.round((p - 1) * 0.95) >= avg) p--; while (Math.round(p * 0.95) < avg) p++; return p; };
   const beCell = (be, low) => {
@@ -515,12 +517,12 @@
     return w;
   };
   GSUM.pos = (rows) => {
-    const tot = (rowsS("portfolio")[0] || {}).value || 0, pt = sumOf(rows, (r) => r.pt), cost = sumOf(rows, (r) => r.paid || 0);
+    const tot = (rowsS("portfolio")[0] || {}).value || 0, ur = sumOf(rows, (r) => r.unreal || 0), hc = sumOf(rows, (r) => (r.qty > 0 ? r.cost || 0 : 0)), cost = sumOf(rows, (r) => r.paid || 0);
     return ["Total", U.num(sumOf(rows, (r) => r.qty)), "", "", "", "", gold(cost), U.num(sumOf(rows, (r) => r.sold || 0)), gold(sumOf(rows, (r) => r.revenue || 0)), gold(sumOf(rows, (r) => r.value)), share(sumOf(rows, (r) => r.value), tot), gold(sumOf(rows, (r) => r.afterT)),
-      "", gold(sumOf(rows, (r) => r.vendor_value)), goldS(sumOf(rows, (r) => r.realized)), goldS(pt), cost > 0 ? pctNode(pt / cost) : "—", "", "", "",
+      "", gold(sumOf(rows, (r) => r.vendor_value)), goldS(sumOf(rows, (r) => r.real || 0)), goldS(ur), hc > 0 ? pctNode(ur / hc) : "—", "", "", "",
       U.num(sumOf(rows, (r) => r.collected)), "", "", gold(sumOf(rows, (r) => r.real_total)), "", ""];
   };
-  GSUM.sales = (rows) => ["Total", U.num(sumOf(rows, (r) => r.sold)), "", gold(sumOf(rows, (r) => r.revenue)), goldS(sumOf(rows, (r) => r.realized)), U.num(sumOf(rows, (r) => r.qty))];
+  GSUM.sales = (rows) => ["Total", U.num(sumOf(rows, (r) => r.sold)), "", gold(sumOf(rows, (r) => r.revenue)), goldS(sumOf(rows, (r) => r.real)), U.num(sumOf(rows, (r) => r.qty))];
   const PLACES = ["bags", "bank", "mail", "AH", "equipped"];
   const holders = () => {
     const m = new Map();
@@ -543,7 +545,7 @@
   dash.draw("s_split", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
     const L = rowsOf("ledger_pl").filter((r) => catOk(r.id));
-    const b = L.reduce((a, r) => a + (r.realized_b || 0), 0), c = L.reduce((a, r) => a + (r.realized_c || 0), 0);
+    const b = L.reduce((a, r) => a + (r.real_b || 0), 0), c = L.reduce((a, r) => a + (r.real_c || 0), 0);
     if (WOW.pfScope !== "total" || (!b && !c)) { el.replaceChildren(); return; }
     el.replaceChildren("bought ", U.coin(b, { signed: true, tone: true, trim: true }), " · crafted & collected ", U.coin(c, { signed: true, tone: true, trim: true }));
   });
@@ -556,15 +558,15 @@
       const listAt = L ? Math.max(1, L.min - 1) : null, net = listAt ? Math.round(listAt * 0.95) : 0, useV = vend > net, each = useV ? vend : net;
       const days = T.sold_day > 0 && r.qty > 0 ? r.qty / T.sold_day : null;
       const note = !(r.qty > 0) ? (r.sold > 0 ? "All sold" : "None left") : !L ? (vend ? "No listings. Vendor pays " + U.coinText(vend) + " each" : "No listings") : useV ? "A vendor pays more" : days == null ? "Sales speed unknown yet" : days > 7 ? "Slow: more than a week of market sales" : days > 2 ? "Sells over several days" : "Should sell quickly";
-      const afterT = held ? Math.round(r.value * 0.95) : null, pt = (r.realized || 0) + (held ? afterT : 0);   // Profit (sales minus everything paid) plus what you hold, sold today
-      return Object.assign({}, r, { value: held ? r.value : null, share: held && tot ? r.value / tot : null, afterT: afterT, pt: pt, pt_pct: r.paid > 0 ? pt / r.paid : null, be: r.qty > 0 ? breakEven(r.avg) : null,
+      const afterT = held ? Math.round(r.value * 0.95) : null, pt = (r.real || 0) + (r.unreal || 0);   // Realized + Unrealized (= sales minus everything paid, plus what you hold sold today)
+      return Object.assign({}, r, { value: held ? r.value : null, share: held && tot ? r.value / tot : null, afterT: afterT, pt: pt, ur_pct: r.qty > 0 && r.cost > 0 ? r.unreal / r.cost : null, be: r.qty > 0 ? breakEven(r.avg) : null,
         dev7: A ? A.dev7 : null, chg24: A ? A.chg24 : null, advice: A ? A.advice : "", short: A ? A.short || A.advice : "", tone: A ? A.tone : "", list_at: r.qty > 0 ? listAt : null, each: r.qty > 0 ? each || null : null, real_total: each && r.qty > 0 ? each * r.qty : 0, days: days, note: note });
     });
-    // without a column sort, the biggest come first (by worth, or by profit if sold today in the Profit view); the category groups follow that order
+    // without a column sort, the biggest come first (by worth, or by realized + unrealized in the Profit view); the category groups follow that order
     const key = WOW.tile === "after" ? (r) => r.pt : (r) => (r.value == null ? -1 : r.value);
     base.sort((a, b) => key(b) - key(a));
     const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.price, (r) => r.med, (r) => r.avg, (r) => r.be, (r) => r.paid, (r) => r.sold, (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
-      (r) => (r.sold > 0 || r.paid > 0 || r.dep > 0 ? r.realized : null), (r) => r.pt, (r) => r.pt_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
+      (r) => (r.sold > 0 || r.paid > 0 || r.dep > 0 ? r.real : null), (r) => (r.qty > 0 ? r.unreal : null), (r) => r.ur_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
     const HM = D("holdings_tradeable").status === "ok" ? holders() : new Map();
     const qtyCell = (r) => {
@@ -574,7 +576,7 @@
       return s;
     };
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), cn(r.avg), beCell(r.be, r.price), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.revenue ? U.coin(r.revenue) : "—",
-      cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 || r.dep > 0 ? (() => { const c = U.coin(r.realized, { signed: true, tone: true }); if (r.dep > 0) { const w = el$("span", "", ""); w.append(c); w.title = "Includes " + U.coinText(r.dep) + " in deposits lost on listings that expired or were cancelled"; return w; } return c; })() : "—", U.coin(r.pt, { signed: true, tone: true }), r.pt_pct == null ? "—" : pctNode(r.pt_pct),
+      cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 || r.dep > 0 ? (() => { const c = U.coin(r.real, { signed: true, tone: true }); if (r.dep > 0) { const w = el$("span", "", ""); w.append(c); w.title = "Includes " + U.coinText(r.dep) + " in deposits lost on listings that expired or were cancelled"; return w; } return c; })() : "—", r.qty > 0 ? U.coin(r.unreal, { signed: true, tone: true }) : "—", r.ur_pct == null ? "—" : pctNode(r.ur_pct),
       devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
     if (rows.length) tb.append(totRow(GSUM.pos(rows)));
@@ -585,7 +587,7 @@
   });
   dash.draw("sales_rows", (tb) => {
     if (!ready(tb, ["ledger_pl"])) return;
-    const rows = tv("sales", rowsS("ledger_pl").filter((r) => r.sold > 0), [(r) => r.item, (r) => r.sold, (r) => r.avg_sale, (r) => r.revenue, (r) => r.realized, (r) => r.qty], (r) => r.item);
+    const rows = tv("sales", rowsS("ledger_pl").filter((r) => r.sold > 0), [(r) => r.item, (r) => r.sold, (r) => r.avg_sale, (r) => r.revenue, (r) => r.real, (r) => r.qty], (r) => r.item);
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), U.num(r.sold), U.coin(r.avg_sale), U.coin(r.revenue), U.coin(r.realized, { signed: true, tone: true }), U.num(r.qty)], r.id))));
     if (rows.length) tb.append(totRow(GSUM.sales(rows)));
   });
@@ -689,10 +691,10 @@
   }
   dash.draw("ch_pl", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
-    const pt = (r) => (r.realized || 0) + (r.qty > 0 && r.after != null ? r.after : 0), pp = (r) => (r.paid > 0 ? pt(r) / r.paid : null);
-    drillChart(el, "ch_pl", rowsS("ledger_pl").filter((r) => (r.qty > 0 && r.after != null) || r.paid > 0 || r.sold > 0), { val: pt, label: (r) => r.item, agg: "sum", cap: { top: 10, bottom: 10 }, fmt: signedShort, signed: true,
-      tip: (r) => [el$("div", "", r.item), (() => { const d = el$("div", "", "Profit if sold today, after the 5% cut: "); d.append(U.coin(pt(r), { signed: true, tone: true, trim: true }), " ", pctNode(pp(r))); return d; })()],
-      aria: "Profit or loss per item if sold today, after the 5% cut", empty: "No positions with a current price." });
+    const ur = (r) => r.unreal || 0, pp = (r) => (r.cost > 0 ? ur(r) / r.cost : null);
+    drillChart(el, "ch_pl", rowsS("ledger_pl").filter((r) => r.qty > 0 && r.after != null), { val: ur, label: (r) => r.item, agg: "sum", cap: { top: 10, bottom: 10 }, fmt: signedShort, signed: true,
+      tip: (r) => [el$("div", "", r.item), (() => { const d = el$("div", "", "Unrealized, after the 5% cut: "); d.append(U.coin(ur(r), { signed: true, tone: true, trim: true }), " ", pctNode(pp(r))); return d; })()],
+      aria: "Unrealized gain or loss per item you hold, at today's lowest price after the 5% cut", empty: "No positions with a current price." });
   });
   WOW.pf = new Set(["total"]);
   WOW.pfOpen = false; WOW.pfFind = ""; WOW.pfRange = "all";
@@ -1219,7 +1221,7 @@
     if (HP && HP.qty > 0) {
       const mine = (label, node) => { const d = el$("div", "mine"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); d.append(el$("span", "lbl", label), v); return d; };
       grid.append(mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Break-even", beCell(breakEven(HP.avg), L.min)), mine("Paid total", U.coin(HP.cost)),
-        mine("After 5% cut (total)", HP.after == null ? "—" : U.coin(HP.after)), mine("Profit if sold today", U.coin((HP.realized || 0) + (HP.qty > 0 && HP.after != null ? HP.after : 0), { signed: true, tone: true })));
+        mine("After 5% cut (total)", HP.after == null ? "—" : U.coin(HP.after)), mine("Realized", U.coin(HP.real || 0, { signed: true, tone: true })), mine("Unrealized", U.coin(HP.unreal || 0, { signed: true, tone: true })));
     }
     if (T) {
       const pc = (v) => (v == null ? "—" : pctNode(v));
@@ -2018,12 +2020,15 @@
 
   // ---------- profit history ----------
   // Profit over time: each day adds what you received from sales and subtracts what you paid for purchases
+  // realized over time (user 2026-12-14): each sale counts on its day as received − its units at the item's avg cost (collected = free);
+  // the cost of units used up outside sales has no date, so it lands on the last point (now), which always equals the Realized tile
   function salesSeries() {
-    const byDay = new Map(); let any = false;
+    const byDay = new Map(), P = new Map(rowsOf("ledger_pl").map((r) => [r.id, r])); let any = false, soldCost = 0;
+    const unitCost = (p) => { const acq = (p.bought || 0) + (p.collected || 0); return acq ? p.paid / acq : 0; };
     for (const r of rowsOf("ledger_all")) {
-      if (r.how === "collected") continue;
-      const v = r.qty * Number(r.unit || 0) * (r.how === "sold" || r.how === "vendored" ? 1 : -1);
-      byDay.set(r.date, (byDay.get(r.date) || 0) + v); any = true;
+      if (r.how !== "sold" && r.how !== "vendored" && r.how !== "buyback") continue;
+      const p = P.get(r.id), c = p ? r.qty * unitCost(p) : 0, sgn = r.how === "buyback" ? -1 : 1;
+      byDay.set(r.date, (byDay.get(r.date) || 0) + sgn * (r.qty * Number(r.unit || 0) - c)); soldCost += sgn * c; any = true;
     }
     // deposits lost on expired/cancelled listings count on the day the listing came back (user 2026-12-08)
     for (const d of rowsOf("deposits_saved")) if (d.kind === "lost" && d.dep > 0) { byDay.set(d.date, (byDay.get(d.date) || 0) - d.dep); any = true; }
@@ -2031,20 +2036,21 @@
     const days = [...byDay].sort((x, y) => (x[0] < y[0] ? -1 : 1));
     let cum = 0; const pts = [{ t: dayT(days[0][0]) - 86400e3, v: 0 }];
     for (const [d, p] of days) { cum += p; pts.push({ t: dayT(d), v: Math.round(cum) }); }
-    if (pts[pts.length - 1].t < Date.now()) pts.push({ t: Date.now(), v: Math.round(cum) });   // the line runs to now
+    const total = P.size ? [...P.values()].reduce((a, r) => a + (r.real || 0), 0) : cum;   // includes the cost of units used up
+    pts.push({ t: Math.max(Date.now(), pts[pts.length - 1].t + 1), v: Math.round(total) });   // the line runs to now
     return pts;
   }
   dash.draw("ch_profit", (el) => {
     if (!ready(el, ["ledger_all", "ledger_pl", "deposits_saved"])) return;
     const pts = salesSeries();
     if (!pts.length) return U.empty(el, "No purchases or sales yet.");
-    U.lineChart(el, [{ label: "Profit", color: U.pal[2 % U.pal.length], pts: pts }], [], { yfmt: signedShort, tipfmt: (v) => U.coin(v, { signed: true, tone: true, trim: false }), aria: "Profit over time: sales received minus purchases paid and deposits lost" });
+    U.lineChart(el, [{ label: "Realized", color: U.pal[2 % U.pal.length], pts: pts }], [], { yfmt: signedShort, tipfmt: (v) => U.coin(v, { signed: true, tone: true, trim: false }), aria: "Realized profit over time: sales after the cut minus the avg cost of the units sold and deposits lost; the last point adds the cost of units used up" });
   });
   dash.draw("ch_realized", (el) => {
     if (!ready(el, ["ledger_pl"])) return;
-    const rows = rowsOf("ledger_pl").filter((r) => r.sold > 0 || r.paid > 0 || r.dep > 0).sort((x, y) => y.realized - x.realized);
-    U.hbar(el, rows.map((r) => ({ id: r.id, label: r.item, v: r.realized, tip: [el$("div", "", r.item), (() => { const d = el$("div", "", "Profit (sales − paid): "); d.append(U.coin(r.realized, { signed: true, tone: true, trim: false })); return d; })()] })),
-      { onPick: (r) => select(r.id, true), fmt: signedShort, signed: true, aria: "Profit or loss from sales per item", empty: "Profit per item shows here once you record a sale." });
+    const rows = rowsOf("ledger_pl").filter((r) => (r.sold > 0 || r.paid > 0 || r.dep > 0) && Math.round(r.real || 0) !== 0).sort((x, y) => y.real - x.real);
+    U.hbar(el, rows.map((r) => ({ id: r.id, label: r.item, v: r.real, tip: [el$("div", "", r.item), (() => { const d = el$("div", "", "Realized: "); d.append(U.coin(r.real, { signed: true, tone: true, trim: false })); return d; })()] })),
+      { onPick: (r) => select(r.id, true), fmt: signedShort, signed: true, aria: "Realized gain or loss per item", empty: "Realized profit per item shows here once you sell or use up something you bought." });
   });
 
   // ---------- levelling planner ----------
