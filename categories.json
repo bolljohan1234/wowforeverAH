@@ -25910,6 +25910,33 @@ null,
 null,
 0
 ],
+"17194": [
+"Miscellaneous",
+"Holiday",
+5,
+0,
+"Non-equippable",
+null,
+0
+],
+"17196": [
+"Consumable",
+"Food & Drink",
+5,
+1,
+"Non-equippable",
+null,
+0
+],
+"17197": [
+"Consumable",
+"Food & Drink",
+10,
+1,
+"Non-equippable",
+null,
+0
+],
 "1720": [
 "Weapon",
 "Staff",
@@ -25917,6 +25944,15 @@ null,
 41,
 "Two-Hand",
 "Binds when equipped",
+0
+],
+"17201": [
+"Recipe",
+"Cooking",
+10,
+0,
+"Non-equippable",
+null,
 0
 ],
 "17202": [
@@ -54797,6 +54833,15 @@ null,
 26,
 0,
 "Non-equippable",
+null,
+0
+],
+"56": [
+"Armor",
+"Cloth",
+1,
+1,
+"Chest",
 null,
 0
 ],
