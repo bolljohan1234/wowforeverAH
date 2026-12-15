@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 31332354,
+ "topic_id": 2450860,
+ "post_number": 2,
+ "topic_title": "Is PvP Gear going to be updated as well?",
+ "category_id": 347,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-12-15T03:21:30Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/is-pvp-gear-going-to-be-updated-as-well/2450860/2",
+ "versions": [
+  {
+   "seen_utc": "2026-12-15T03:43:49Z",
+   "updated_utc": "2026-12-15T03:21:30Z",
+   "sha1": "f1d161c5763957a99d55272746fe072ac3331739",
+   "text": "Yes. We’ve been working on updates to PvP items. The summary of that work is:\n- Adjusting epic PvP armor to be iLvl 68\n- Adusting epic PvP chests and legs to be iLvl 70\n- Adjusting Rank 14 (High Warlord / Grand Marshal) weapons to be iLvl 68\n- Redistributing the stats on Rank 14 weapons toward Stamina\nOnce we’re done with this set of updates (probably tomorrow), the changes will be confirmed in the next hotfixes update."
+  }
+ ],
+ "checked_utc": "2026-12-15T03:43:49Z"
+}
