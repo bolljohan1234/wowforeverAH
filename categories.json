@@ -32183,6 +32183,15 @@ null,
 "Binds when picked up",
 0
 ],
+"2268": [
+"Weapon",
+"Sword",
+10,
+5,
+"Main Hand",
+null,
+0
+],
 "226857": [
 "Armor",
 "Plate",
@@ -32307,6 +32316,15 @@ null,
 5,
 "Main Hand",
 null,
+0
+],
+"2283": [
+"Armor",
+"Cloth",
+15,
+10,
+"Waist",
+"Binds when equipped",
 0
 ],
 "2287": [
@@ -34186,6 +34204,15 @@ null,
 "Metal & Stone",
 55,
 0,
+"Non-equippable",
+null,
+0
+],
+"249796": [
+"Consumable",
+"Food & Drink",
+55,
+45,
 "Non-equippable",
 null,
 0
@@ -37851,6 +37878,15 @@ null,
 1,
 "Non-equippable",
 null,
+0
+],
+"2546": [
+"Armor",
+"Mail",
+13,
+8,
+"Waist",
+"Binds when equipped",
 0
 ],
 "254681": [
