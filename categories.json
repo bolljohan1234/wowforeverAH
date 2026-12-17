@@ -15245,6 +15245,15 @@ null,
 "Binds when equipped",
 0
 ],
+"1461": [
+"Weapon",
+"Axe",
+25,
+20,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "14616": [
 "Armor",
 "Mail",
@@ -53693,6 +53702,15 @@ null,
 null,
 0
 ],
+"4949": [
+"Weapon",
+"Axe",
+21,
+16,
+"Main Hand",
+"Binds when equipped",
+0
+],
 "4951": [
 "Armor",
 "Leather",
@@ -61556,6 +61574,15 @@ null,
 1,
 0,
 "Non-equippable",
+null,
+0
+],
+"781": [
+"Weapon",
+"Mace",
+9,
+4,
+"Main Hand",
 null,
 0
 ],
