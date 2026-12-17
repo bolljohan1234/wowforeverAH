@@ -5111,6 +5111,15 @@ null,
 null,
 0
 ],
+"11810": [
+"Armor",
+"Miscellaneous",
+60,
+55,
+"Trinket",
+"Binds when picked up",
+1
+],
 "11813": [
 "Recipe",
 "Enchanting",
@@ -7001,6 +7010,15 @@ null,
 "Binds when equipped",
 0
 ],
+"12557": [
+"Armor",
+"Plate",
+59,
+54,
+"Shoulder",
+"Binds when picked up",
+0
+],
 "12587": [
 "Armor",
 "Leather",
@@ -7025,6 +7043,15 @@ null,
 63,
 58,
 "Two-Hand",
+"Binds when picked up",
+0
+],
+"12602": [
+"Armor",
+"Shield",
+63,
+58,
+"Off Hand",
 "Binds when picked up",
 0
 ],
@@ -7737,6 +7764,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"12895": [
+"Armor",
+"Plate",
+62,
+0,
+"Chest",
+"Binds when picked up",
 0
 ],
 "129": [
@@ -9269,6 +9305,15 @@ null,
 null,
 0
 ],
+"13162": [
+"Armor",
+"Plate",
+61,
+56,
+"Hands",
+"Binds when picked up",
+0
+],
 "1318": [
 "Weapon",
 "Axe",
@@ -9302,6 +9347,15 @@ null,
 60,
 55,
 "Trinket",
+"Binds when picked up",
+0
+],
+"13259": [
+"Armor",
+"Plate",
+61,
+56,
+"Feet",
 "Binds when picked up",
 0
 ],
@@ -9485,12 +9539,30 @@ null,
 null,
 0
 ],
+"13373": [
+"Armor",
+"Miscellaneous",
+60,
+55,
+"Finger",
+"Binds when picked up",
+1
+],
 "13379": [
 "Armor",
 "Miscellaneous",
 58,
 53,
 "Trinket",
+"Binds when picked up",
+0
+],
+"13397": [
+"Armor",
+"Cloth",
+61,
+56,
+"Back",
 "Binds when picked up",
 0
 ],
@@ -9879,6 +9951,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"13502": [
+"Armor",
+"Plate",
+63,
+58,
+"Waist",
+"Binds when picked up",
 0
 ],
 "13505": [
@@ -10986,6 +11067,15 @@ null,
 1,
 "Legs",
 null,
+0
+],
+"13952": [
+"Weapon",
+"Axe",
+62,
+57,
+"Main Hand",
+"Binds when picked up",
 0
 ],
 "13959": [
@@ -20969,6 +21059,15 @@ null,
 null,
 0
 ],
+"15413": [
+"Armor",
+"Plate",
+63,
+0,
+"Chest",
+"Binds when picked up",
+0
+],
 "15414": [
 "Trade Goods",
 "Leather",
@@ -24992,6 +25091,15 @@ null,
 null,
 0
 ],
+"16481": [
+"Armor",
+"Plate",
+65,
+60,
+"Wrist",
+"Binds when picked up",
+1
+],
 "1652": [
 "Container",
 "Bag",
@@ -25505,6 +25613,15 @@ null,
 null,
 0
 ],
+"16996": [
+"Weapon",
+"Bow",
+62,
+0,
+"Ranged",
+"Binds when picked up",
+0
+],
 "17007": [
 "Armor",
 "Mail",
@@ -25665,6 +25782,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"17044": [
+"Armor",
+"Miscellaneous",
+61,
+0,
+"Neck",
+"Binds when picked up",
 0
 ],
 "1705": [
@@ -26547,6 +26673,15 @@ null,
 33,
 "One-Hand",
 "Binds when equipped",
+0
+],
+"17705": [
+"Weapon",
+"Sword",
+53,
+0,
+"One-Hand",
+"Binds when picked up",
 0
 ],
 "17706": [
@@ -27872,6 +28007,15 @@ null,
 null,
 0
 ],
+"18466": [
+"Armor",
+"Miscellaneous",
+62,
+0,
+"Trinket",
+"Binds when picked up",
+1
+],
 "18486": [
 "Armor",
 "Cloth",
@@ -27897,6 +28041,15 @@ null,
 17,
 "Waist",
 null,
+0
+],
+"18499": [
+"Armor",
+"Shield",
+62,
+57,
+"Off Hand",
+"Binds when picked up",
 0
 ],
 "1850": [
@@ -28022,6 +28175,15 @@ null,
 63,
 58,
 "Two-Hand",
+"Binds when picked up",
+0
+],
+"18521": [
+"Armor",
+"Plate",
+63,
+58,
+"Feet",
 "Binds when picked up",
 0
 ],
@@ -28295,6 +28457,15 @@ null,
 "Binds when equipped",
 0
 ],
+"18673": [
+"Armor",
+"Shield",
+59,
+54,
+"Off Hand",
+"Binds when equipped",
+0
+],
 "18676": [
 "Armor",
 "Mail",
@@ -28321,6 +28492,15 @@ null,
 "Non-equippable",
 null,
 1
+],
+"18696": [
+"Armor",
+"Shield",
+62,
+57,
+"Off Hand",
+"Binds when picked up",
+0
 ],
 "18697": [
 "Armor",
@@ -29303,6 +29483,15 @@ null,
 null,
 0
 ],
+"19321": [
+"Armor",
+"Shield",
+60,
+60,
+"Off Hand",
+"Binds when picked up",
+1
+],
 "19323": [
 "Weapon",
 "Mace",
@@ -29780,12 +29969,30 @@ null,
 null,
 0
 ],
+"20057": [
+"Armor",
+"Plate",
+65,
+60,
+"Shoulder",
+"Binds when picked up",
+1
+],
 "20068": [
 "Armor",
 "Cloth",
 65,
 60,
 "Back",
+"Binds when picked up",
+0
+],
+"20071": [
+"Armor",
+"Miscellaneous",
+63,
+58,
+"Trinket",
 "Binds when picked up",
 0
 ],
@@ -29903,6 +30110,15 @@ null,
 63,
 58,
 "Waist",
+"Binds when picked up",
+1
+],
+"20212": [
+"Armor",
+"Plate",
+65,
+60,
+"Shoulder",
 "Binds when picked up",
 1
 ],
@@ -31949,6 +32165,15 @@ null,
 null,
 0
 ],
+"22328": [
+"Armor",
+"Plate",
+63,
+58,
+"Legs",
+"Binds when picked up",
+0
+],
 "22337": [
 "Armor",
 "Cloth",
@@ -32055,6 +32280,15 @@ null,
 15,
 "Back",
 "Binds when equipped",
+0
+],
+"22411": [
+"Armor",
+"Plate",
+63,
+58,
+"Head",
+"Binds when picked up",
 0
 ],
 "2243": [
@@ -32237,6 +32471,15 @@ null,
 "Binds when picked up",
 0
 ],
+"226860": [
+"Armor",
+"Plate",
+60,
+0,
+"Head",
+"Binds when picked up",
+0
+],
 "226861": [
 "Armor",
 "Plate",
@@ -32261,6 +32504,78 @@ null,
 65,
 0,
 "Waist",
+"Binds when picked up",
+0
+],
+"226865": [
+"Armor",
+"Plate",
+65,
+0,
+"Wrist",
+"Binds when picked up",
+0
+],
+"226866": [
+"Armor",
+"Plate",
+65,
+0,
+"Waist",
+"Binds when picked up",
+0
+],
+"226867": [
+"Armor",
+"Plate",
+65,
+0,
+"Shoulder",
+"Binds when picked up",
+0
+],
+"226868": [
+"Armor",
+"Plate",
+66,
+0,
+"Legs",
+"Binds when picked up",
+0
+],
+"226869": [
+"Armor",
+"Plate",
+60,
+0,
+"Head",
+"Binds when picked up",
+0
+],
+"226870": [
+"Armor",
+"Plate",
+55,
+0,
+"Hands",
+"Binds when picked up",
+0
+],
+"226871": [
+"Armor",
+"Plate",
+60,
+0,
+"Feet",
+"Binds when picked up",
+0
+],
+"226872": [
+"Armor",
+"Plate",
+60,
+0,
+"Chest",
 "Binds when picked up",
 0
 ],
@@ -35043,6 +35358,15 @@ null,
 44,
 "Hands",
 "Binds when equipped",
+0
+],
+"250577": [
+"Armor",
+"Plate",
+47,
+42,
+"Shoulder",
+"Binds when picked up",
 0
 ],
 "250586": [
@@ -41408,6 +41732,15 @@ null,
 "Binds when picked up",
 0
 ],
+"272440": [
+"Armor",
+"Miscellaneous",
+65,
+60,
+"Trinket",
+"Binds when picked up",
+0
+],
 "2725": [
 "Quest",
 "Quest",
@@ -41415,6 +41748,60 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"272506": [
+"Armor",
+"Plate",
+70,
+60,
+"Chest",
+"Binds when picked up",
+0
+],
+"272507": [
+"Armor",
+"Plate",
+68,
+60,
+"Head",
+"Binds when picked up",
+0
+],
+"272509": [
+"Armor",
+"Plate",
+68,
+60,
+"Shoulder",
+"Binds when picked up",
+0
+],
+"272513": [
+"Armor",
+"Plate",
+68,
+60,
+"Hands",
+"Binds when picked up",
+0
+],
+"272637": [
+"Armor",
+"Plate",
+60,
+55,
+"Shoulder",
+"Binds when picked up",
+0
+],
+"272789": [
+"Armor",
+"Plate",
+68,
+60,
+"Shoulder",
+"Binds when picked up",
 0
 ],
 "272791": [
@@ -42117,6 +42504,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"275736": [
+"Armor",
+"Miscellaneous",
+61,
+0,
+"Neck",
+"Binds when picked up",
 0
 ],
 "275737": [
