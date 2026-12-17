@@ -1,0 +1,21 @@
+{
+ "forum": "us",
+ "post_id": 31359721,
+ "topic_id": 2452040,
+ "post_number": 25,
+ "topic_title": "Weekly Raid lockout hasn't reset yet",
+ "category_id": 352,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-12-16T23:49:15Z",
+ "url": "https://us.forums.blizzard.com/en/wow/t/weekly-raid-lockout-hasnt-reset-yet/2452040/25",
+ "versions": [
+  {
+   "seen_utc": "2026-12-17T00:58:30Z",
+   "updated_utc": "2026-12-16T23:49:15Z",
+   "sha1": "fc327920ff7c69e17bf0291f343c63febd0e7ddf",
+   "text": "Confirming that we’ve been tracking a bug where some players are seeing lockout indicators in the Group Finder UI for raids they completed last week.\nFor every player we’ve checked into, we see those raids do in fact appear to be reset, and we believe the bug is just with the UI and you should be able to enter the instance this week and find that the instance has been correctly reset.\nThank you for your reports!"
+  }
+ ],
+ "checked_utc": "2026-12-17T00:58:30Z"
+}
