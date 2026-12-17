@@ -21,7 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Start from the newest main, not the commit from when the run was queued: a run that waited behind
+      # another collector run (concurrency group) would otherwise redo the same snapshot from stale files,
+      # and its commit then conflicts with the one that already landed (runs.csv, ladder.json.gz, ...).
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -62,8 +67,18 @@ jobs:
             echo "Nothing to commit"
           else
             git commit -m "Run $(date -u '+%Y-%m-%d %H:%M') UTC"
-            git pull --rebase --autostash || true
-            git push
+            # Other workflows (news signals, merged pull requests) also push to main, so retry if one landed first.
+            for i in 1 2 3 4 5; do
+              if ! git pull --rebase --autostash; then
+                git rebase --abort || true
+                echo "::error::Could not rebase this run's data onto main (conflict)"
+                exit 1
+              fi
+              git push && exit 0
+              sleep $(( i * 5 ))
+            done
+            echo "::error::Push to main was rejected 5 times"
+            exit 1
           fi
 
       - name: Start the next hourly run
