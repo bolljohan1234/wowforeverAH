@@ -6200,6 +6200,15 @@ null,
 null,
 0
 ],
+"1220": [
+"Weapon",
+"Axe",
+20,
+15,
+"Two-Hand",
+"Binds when equipped",
+0
+],
 "12202": [
 "Trade Goods",
 "Cooking",
@@ -10797,6 +10806,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"1391": [
+"Weapon",
+"Staff",
+18,
+13,
+"Two-Hand",
+"Binds when equipped",
 0
 ],
 "13910": [
@@ -30572,6 +30590,15 @@ null,
 "Binds when equipped",
 0
 ],
+"2055": [
+"Weapon",
+"Mace",
+4,
+1,
+"Main Hand",
+null,
+0
+],
 "20550": [
 "Armor",
 "Plate",
@@ -31163,6 +31190,15 @@ null,
 1,
 0,
 "Non-equippable",
+null,
+0
+],
+"2112": [
+"Armor",
+"Leather",
+9,
+4,
+"Chest",
 null,
 0
 ],
@@ -46320,6 +46356,15 @@ null,
 5,
 "Non-equippable",
 null,
+0
+],
+"3223": [
+"Weapon",
+"Mace",
+11,
+6,
+"Main Hand",
+"Binds when equipped",
 0
 ],
 "3224": [
@@ -65652,6 +65697,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"885": [
+"Weapon",
+"Axe",
+24,
+19,
+"Main Hand",
+"Binds when equipped",
 0
 ],
 "886": [
