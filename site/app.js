@@ -426,6 +426,8 @@
     const kids = [];
     const last = r.status === "ok" && r.data[0] ? r.data[0].last_data || r.data[0].last_run : null;
     kids.push(pill(last ? "Prices from " + U.when(last) + " (" + U.ago(last) + ")" : "No run yet", last && Date.now() - last > 6 * 3600e3 ? "down" : "up", "When Blizzard's prices last changed"));
+    const upd = dash.updatingTo ? dash.updatingTo() : 0;
+    if (upd) kids.push(pill("Loading prices from " + U.when(upd) + "…", "up", "Newer prices are being downloaded; the page updates by itself when they are in"));
     const SC = D("scan_saved"), sc = SC.status === "ok" && SC.data[0] ? SC.data[0] : null;
     if (sc) kids.push(pill((sc.t > (last || 0) ? "Using your AH scan from " : "Your AH scan (older, not used) from ") + U.when(sc.t) + " (" + U.ago(sc.t) + ")", sc.t > (last || 0) ? "up" : "",
       "Prices from the Scan AH button in the addon. The newest of your scan, your AH searches (addon 0.5.7) and Blizzard's prices is used for every Lowest now; history, averages and sales estimates always come from Blizzard's snapshots."));
