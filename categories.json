@@ -33875,6 +33875,24 @@ null,
 null,
 0
 ],
+"2471": [
+"Armor",
+"Leather",
+50,
+45,
+"Waist",
+null,
+0
+],
+"2472": [
+"Armor",
+"Leather",
+50,
+45,
+"Legs",
+null,
+0
+],
 "247239": [
 "Consumable",
 "Potions",
@@ -33908,6 +33926,24 @@ null,
 45,
 35,
 "Non-equippable",
+null,
+0
+],
+"2473": [
+"Armor",
+"Leather",
+50,
+45,
+"Feet",
+null,
+0
+],
+"2474": [
+"Armor",
+"Leather",
+50,
+45,
+"Wrist",
 null,
 0
 ],
@@ -49295,6 +49331,15 @@ null,
 "3892": [
 "Armor",
 "Cloth",
+50,
+45,
+"Head",
+null,
+0
+],
+"3893": [
+"Armor",
+"Leather",
 50,
 45,
 "Head",
