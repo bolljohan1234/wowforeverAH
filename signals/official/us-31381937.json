@@ -17,5 +17,5 @@
    "text": "I have good news!\nWith a hotfix that is now live, Camping buffs are no longer lost when a player receives a similar buff. Now, the Camping buff shifts to provide 0 value while the non-Camping buff is active, but the Camping buff remains in place and resumes its effect once the non-Camping buff expires or is cancelled.\nFor example, if a Paladin buffs a player with Blessing of Wisdom and the player has an active Mana Well buff, the Mana Well buff will be set to 0mp5 until the Blessing of Wisdom is removed. This applies to any rank of Blessing of Wisdom even if it is weaker than the currently active Mana Well buff."
   }
  ],
- "checked_utc": "2026-12-20T12:51:21Z"
+ "checked_utc": "2026-12-20T14:51:20Z"
 }
