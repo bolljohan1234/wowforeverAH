@@ -1,0 +1,21 @@
+{
+ "forum": "eu",
+ "post_id": 6606019,
+ "topic_id": 653109,
+ "post_number": 1,
+ "topic_title": "Mage Tuning Incoming - 23 December",
+ "category_id": 360,
+ "author": "Kaivax",
+ "author_title": "Community Manager",
+ "created_utc": "2026-12-21T18:54:05Z",
+ "url": "https://eu.forums.blizzard.com/en/wow/t/mage-tuning-incoming-23-december/653109/1",
+ "versions": [
+  {
+   "seen_utc": "2026-12-21T20:44:11Z",
+   "updated_utc": "2026-12-21T19:00:21Z",
+   "sha1": "3f7d7651eab582f362e93d819bb96cf67c7c880d",
+   "text": "With scheduled weekly maintenance in each region, we’ll implement the following adjustments to increase the damage that Mages deal with several Fire and Arcane abilities, based on preliminary data.\nClasses\n- Mage\n  - Pyroblast (non-periodic) base impact damage increased by 11%.\n  - Fire Blast base damage increased by 9%.\n  - Fireball (non-periodic) base impact damage increased by 13%.\n  - Scorch base damage increased by 12%\n  - Arcane Missiles base damage increased by 13%.\n  - Arcane Blast base damage increased by 14%.\n  - Arcane Wrath base damage increased by 19%.\nWe will continue to monitor class performance and we expect to make additional class changes in January, based on what we see after this adjustment."
+  }
+ ],
+ "checked_utc": "2026-12-21T20:44:11Z"
+}
