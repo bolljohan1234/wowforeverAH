@@ -34937,6 +34937,15 @@ null,
 null,
 0
 ],
+"250080": [
+"Consumable",
+"Food & Drink",
+15,
+5,
+"Non-equippable",
+null,
+0
+],
 "250081": [
 "Consumable",
 "Food & Drink",
@@ -56031,6 +56040,15 @@ null,
 0,
 "Non-equippable",
 null,
+0
+],
+"5744": [
+"Weapon",
+"Sword",
+12,
+7,
+"Main Hand",
+"Binds when equipped",
 0
 ],
 "5749": [
