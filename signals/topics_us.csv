@@ -38,7 +38,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2357869,347,Hunter stable slots,2026-09-22T14:40:05Z,2026-12-11T23:40:09Z,56,2181,208,False
 2358051,347,PLEASE remove Rogue poison spell animations,2026-09-22T17:10:16Z,2026-12-03T01:10:07Z,13,513,14,False
 2358236,347,WoW: Forever Meet the New Skyborne,2026-09-22T19:00:31Z,2026-12-04T21:09:44Z,43,12373,175,False
-2358494,347,"Blizzard - nobody elected Xaryu, Esfand, or Guzu to be their representatives",2026-09-22T21:29:12Z,2026-12-23T03:24:14Z,407,34102,2330,False
+2358494,347,"Blizzard - nobody elected Xaryu, Esfand, or Guzu to be their representatives",2026-09-22T21:29:12Z,2026-12-23T03:24:14Z,407,34110,2330,False
 2358607,347,Remove Sky Elves pls,2026-09-22T23:57:58Z,2026-12-21T01:49:16Z,1901,35682,3764,False
 2359225,347,Get to Know the World of Warcraft: Forever Legacy System,2026-09-23T17:00:09Z,2026-12-14T21:30:14Z,80,11020,289,False
 2359229,347,Why can't Shaman dual wield in WoW Forever?,2026-09-23T17:03:20Z,2026-12-20T17:57:21Z,40,17390,140,False
@@ -102,7 +102,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2372455,347,Penance must go,2026-10-05T00:18:29Z,2026-12-12T04:47:43Z,225,5642,347,False
 2372458,348,"""Shall We Begin"" 11/13 Hyjal [Oce] Adult Horde - Friday/Sat - LF1 Dps 1 Healer",2026-10-05T00:26:44Z,2026-12-20T10:43:59Z,65,1762,1,False
 2372602,347,They ruined the orc female model,2026-10-05T04:20:29Z,2026-12-04T21:49:59Z,14,746,22,False
-2372611,347,Engineering profession is super weak,2026-10-05T04:31:34Z,2026-12-23T03:28:51Z,23,1275,26,False
+2372611,347,Engineering profession is super weak,2026-10-05T04:31:34Z,2026-12-23T03:28:51Z,23,1277,26,False
 2372717,347,Stormwind Summoning Circle is Missing,2026-10-05T08:10:04Z,2026-12-13T22:26:14Z,4,600,0,False
 2372727,347,Paladin Seals,2026-10-05T08:44:53Z,2026-12-08T07:06:22Z,5,416,9,False
 2372807,349,"Put Dungeon XP Back on Mobs, like Classic",2026-10-05T12:49:10Z,2026-11-04T20:38:48Z,255,4455,718,False
@@ -147,7 +147,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2380635,347,Bring in Monk!,2026-10-13T01:43:29Z,2026-12-07T00:24:10Z,38,880,35,False
 2381043,347,"Feral: Shifting Power, Furor, and the whole ""bear weaving"" discussion",2026-10-13T17:29:30Z,2026-12-03T07:48:42Z,10,283,12,False
 2381225,348,[NA] [A] [PvE] New Morning/Daytime guild wants you,2026-10-13T20:22:12Z,2026-12-09T08:19:04Z,26,931,4,False
-2381433,347,Temporary Economy Holds For RMT,2026-10-13T23:58:34Z,2026-12-23T04:26:30Z,661,52592,1965,False
+2381433,347,Temporary Economy Holds For RMT,2026-10-13T23:58:34Z,2026-12-23T04:26:30Z,661,52616,1981,False
 2381589,348,Pull more from Dark ages of Cam to sustain horizontal progression,2026-10-14T01:38:08Z,2026-12-17T14:02:18Z,10,134,8,False
 2381670,347,Rogue needs Cloak of Shadows,2026-10-14T02:47:33Z,2026-12-08T23:30:47Z,49,1386,76,False
 2381710,348,<Rewound> NA-Horde-PVE Sun/Mon 7p-10p EST & Sun/Wed 8p-11p EST,2026-10-14T03:40:53Z,2026-12-22T20:52:08Z,7,245,1,False
@@ -160,7 +160,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2383326,347,Please add campfire timer to fire duration,2026-10-15T17:28:12Z,2026-12-19T15:39:41Z,10,175,22,False
 2383516,348,NA | PVP | Alliance | Priest/Druid LF Guild Late night,2026-10-15T20:31:46Z,2026-12-03T05:41:27Z,4,92,2,False
 2383804,348,[H] [NA] <Dungeon Brew> Casual,2026-10-15T23:19:38Z,2026-12-06T23:21:54Z,5,202,3,False
-2384653,347,[BUG] FPS capped to 60,2026-10-16T15:02:04Z,2026-12-13T01:48:53Z,53,5467,60,False
+2384653,347,[BUG] FPS capped to 60,2026-10-16T15:02:04Z,2026-12-23T10:24:35Z,54,5725,68,False
 2384949,347,Is WoW Forever setup for failure?,2026-10-16T19:16:23Z,2026-12-11T21:01:02Z,32,1090,26,False
 2385085,347,Alliance Racials Are Just Better,2026-10-16T22:40:44Z,2026-11-30T19:10:24Z,2,227,7,False
 2385149,347,Melee is unfun due to white hit balancing,2026-10-16T23:06:11Z,2026-12-02T07:50:40Z,273,4166,185,False
@@ -212,7 +212,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2395476,348,[H/PVP] <Midlife Parses> LATE NIGHT Wed/Th/Mon 9PM PST - Hardcore Mindset,2026-10-29T03:37:56Z,2026-12-15T19:53:05Z,10,238,0,False
 2395792,347,[Suggestion] Enlightenment / Prestige System for WoW Forever,2026-10-29T16:08:39Z,2026-12-08T07:02:30Z,4,102,3,False
 2395799,347,The WoW: Forever Podcast: Episode 6 - All About Tech ft. ‪@Shobek,2026-10-29T16:17:57Z,2026-11-27T13:14:37Z,112,14996,258,False
-2395850,347,OCE vs NA DAY/NIGHT CYCLE – Devs Want Your Feedback,2026-10-29T17:26:31Z,2026-12-23T04:18:07Z,1965,27973,4702,False
+2395850,347,OCE vs NA DAY/NIGHT CYCLE – Devs Want Your Feedback,2026-10-29T17:26:31Z,2026-12-23T04:18:07Z,1965,27981,4702,False
 2396100,347,Direction concerns and feedback,2026-10-29T22:55:03Z,2026-12-08T03:22:18Z,2,36,0,False
 2396212,348,[Horde][PvE] The Red Room | 20/40-Man Raid Recruitment | Recruiting DPS,2026-10-30T02:08:34Z,2026-12-20T17:16:01Z,73,2278,18,False
 2396219,347,Forever isn't classic or retail,2026-10-30T02:19:14Z,2026-12-07T15:25:01Z,39,721,73,False
@@ -275,7 +275,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2401482,347,Anyone know how to make a macro in Forever to whisper someone?,2026-11-05T00:44:33Z,2026-12-07T05:47:36Z,8,1889,4,False
 2401554,347,"Is it just me, or is WoW Forever way too easy?",2026-11-05T01:22:19Z,2026-12-03T01:57:59Z,179,8573,427,False
 2401596,347,Collectors Edition woes,2026-11-05T02:03:37Z,2026-12-15T09:33:07Z,45,1505,61,False
-2401635,347,Cant track seals in cooldown manager,2026-11-05T02:34:26Z,2026-12-23T03:51:10Z,45,7599,125,False
+2401635,347,Cant track seals in cooldown manager,2026-11-05T02:34:26Z,2026-12-23T03:51:10Z,45,7600,125,False
 2401654,347,Please let us disable the fog. it looks really bad (edited),2026-11-05T02:47:55Z,2026-12-05T03:47:34Z,100,2792,298,False
 2401691,347,Preferred Account Location not working?,2026-11-05T03:16:13Z,2026-12-17T10:57:39Z,36,1722,71,False
 2401720,347,$30 for 1 new race on a game with a sub price is absolutely shameless,2026-11-05T03:34:15Z,2026-12-04T15:53:11Z,15,476,25,False
@@ -340,7 +340,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2403826,347,Lacerating Strikes and Survival Improvements for Forever,2026-11-06T17:46:00Z,2026-12-13T18:32:00Z,2,981,6,False
 2403852,352,Gamepad stick input hides the mouse cursor and moves it to screen center even with GamePadCursorCentering 0,2026-11-06T18:09:27Z,2026-11-30T02:44:34Z,6,794,17,False
 2403883,347,Where is Reward: Pouch of Violet Dust,2026-11-06T18:31:31Z,2026-12-01T00:49:35Z,39,9339,69,False
-2403914,352,"Server Routing Issue ""Preferred Account Location"" defaulted to AU (Im in NA-East)",2026-11-06T18:58:10Z,2026-12-23T06:23:08Z,1498,34930,4079,False
+2403914,352,"Server Routing Issue ""Preferred Account Location"" defaulted to AU (Im in NA-East)",2026-11-06T18:58:10Z,2026-12-23T06:23:08Z,1498,34964,4079,False
 2403965,352,Account bugged. Unable to tame beast,2026-11-06T19:36:25Z,2026-12-03T05:42:03Z,3,692,1,False
 2403974,347,Controller AoE aiming,2026-11-06T19:44:27Z,2026-12-14T03:20:22Z,12,615,3,False
 2403992,352,Too many mobs - layering,2026-11-06T19:52:53Z,2026-12-12T22:51:03Z,6,261,1,False
@@ -365,7 +365,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2404748,352,Test of Endurance quest,2026-11-07T09:18:30Z,2026-12-09T22:03:34Z,4,628,9,False
 2404762,352,Rotmenders 5 set piece doesn't work,2026-11-07T09:43:58Z,2026-12-10T18:30:14Z,13,384,7,False
 2404764,352,Underwater SFX Processing is extremely bass-heavy,2026-11-07T09:49:33Z,2026-12-06T05:30:53Z,2,143,4,False
-2404789,347,Why are paladin seals not available on the advanced cooldown manager?,2026-11-07T10:42:23Z,2026-12-23T03:50:31Z,11,455,0,False
+2404789,347,Why are paladin seals not available on the advanced cooldown manager?,2026-11-07T10:42:23Z,2026-12-23T03:50:31Z,11,458,0,False
 2404858,348,"Horde Semi serious PvE/PvP Guild, (Christian friendly) PvP Ruleset",2026-11-07T13:31:15Z,2026-12-01T23:50:49Z,5,123,4,False
 2404861,347,The Faction Imbalance in WoW Forever PvP Is MASSIVE,2026-11-07T13:35:37Z,2026-12-14T15:33:13Z,642,43137,1253,False
 2404886,352,Druid Frustrating Shapeshift BUG,2026-11-07T14:05:40Z,2026-12-12T05:26:57Z,14,1837,38,False
@@ -433,7 +433,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2406501,352,Skinning broken,2026-11-08T18:23:48Z,2026-12-11T04:20:37Z,41,5230,45,False
 2406513,352,Profession Linking,2026-11-08T18:30:16Z,2026-12-22T20:00:42Z,27,6376,87,False
 2406516,352,Waylaid Crates giving incorrect rewards,2026-11-08T18:32:03Z,2026-12-09T13:24:17Z,4,386,1,False
-2406555,347,The majority WANTS increased dungeon XP,2026-11-08T19:18:25Z,2026-12-23T08:42:00Z,7003,95855,9541,False
+2406555,347,The majority WANTS increased dungeon XP,2026-11-08T19:18:25Z,2026-12-23T10:50:56Z,7008,95982,9553,False
 2406595,347,Dungeon Enemy XP Increased - November 8,2026-11-08T19:47:33Z,2026-12-19T22:11:50Z,997,85460,2542,False
 2406672,352,"Purchased Dual Spec, Gold Taken, Spec Still Locked",2026-11-08T20:30:54Z,2026-12-06T22:49:36Z,18,604,21,False
 2406711,347,Fishing-extravaganza WOW Forever,2026-11-08T20:58:52Z,2026-12-03T11:15:03Z,18,729,23,False
@@ -460,7 +460,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2407189,352,Ghost wolf removes Water Walking,2026-11-09T04:32:27Z,2026-12-01T20:46:08Z,6,365,4,False
 2407200,352,Flametongue totem rank 2 not working,2026-11-09T04:57:21Z,2026-11-26T20:44:54Z,5,128,0,False
 2407201,352,Azurky is Unknown,2026-11-09T04:58:13Z,2026-12-12T15:30:16Z,7,288,14,False
-2407211,347,Current state of casters,2026-11-09T05:12:06Z,2026-12-07T20:55:21Z,423,12156,1207,False
+2407211,347,Current state of casters,2026-11-09T05:12:06Z,2026-12-23T10:03:51Z,425,12635,1208,False
 2407291,347,What Blizzard Has Done to the Mage Class is Unacceptable,2026-11-09T05:56:12Z,2026-12-16T11:08:44Z,38,2764,127,False
 2407336,352,"""Eight-Legged Menaces""",2026-11-09T06:58:29Z,2026-12-02T23:13:52Z,4,1236,2,False
 2407345,352,Quest: Daily Delivery,2026-11-09T07:08:34Z,2026-12-03T03:30:47Z,3,1064,31,False
@@ -539,7 +539,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2409580,352,Hunter Pet Skills,2026-11-10T15:51:30Z,2026-12-02T08:35:17Z,9,452,13,False
 2409689,352,Hunter: All Arcane Shot Ranks Have Same Mana Cost,2026-11-10T16:31:11Z,2026-12-05T17:50:08Z,3,100,0,False
 2409699,352,"Fingers of frost ONLY procs when Frostbite does, making the talent useless",2026-11-10T16:34:43Z,2026-12-22T15:44:02Z,5,271,12,False
-2409725,347,Let me use a tent if I buy one,2026-11-10T16:44:31Z,2026-12-23T06:12:15Z,5,275,2,False
+2409725,347,Let me use a tent if I buy one,2026-11-10T16:44:31Z,2026-12-23T06:12:15Z,5,277,2,False
 2409745,348,[NA] Horde PvE <Adult Supervision>,2026-11-10T16:55:44Z,2026-11-30T19:14:27Z,10,434,0,False
 2409758,352,PVP Rank 3 characters not receiving Rank Points after cap increase,2026-11-10T16:59:06Z,2026-12-16T14:46:03Z,317,10097,2783,False
 2409768,352,Paladin Class Quest Tome of Divinity/ Valor Cant Complete,2026-11-10T17:05:56Z,2026-12-01T01:13:45Z,5,769,14,False
@@ -561,7 +561,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2410091,352,Aimed Shot animation gets stuck,2026-11-10T20:38:54Z,2026-12-03T05:11:12Z,2,39,1,False
 2410101,347,Armor “Theft”,2026-11-10T20:50:35Z,2026-12-19T07:15:35Z,63,904,27,False
 2410115,352,Interact with Target broken,2026-11-10T21:03:08Z,2026-12-07T22:02:44Z,2,96,0,False
-2410125,352,Hunter Pet Bug (Entering/Leaving Combat),2026-11-10T21:08:00Z,2026-12-23T04:53:44Z,9,305,10,False
+2410125,352,Hunter Pet Bug (Entering/Leaving Combat),2026-11-10T21:08:00Z,2026-12-23T04:53:44Z,9,307,10,False
 2410128,348,Old School <The Millennion> players?,2026-11-10T21:09:23Z,2026-12-09T07:47:59Z,7,131,1,False
 2410170,352,Sleeping Bag Quest at Pocket Litter,2026-11-10T21:42:58Z,2026-12-11T03:06:20Z,3,356,2,False
 2410189,348,[RP-PVP][NA][Alliance] <Frog Crimes Inc.> LGBT Friendly guild recruiting!,2026-11-10T21:51:19Z,2026-12-16T04:10:59Z,3,187,1,False
@@ -666,7 +666,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2413271,352,Dc'd Constantly,2026-11-12T21:45:48Z,2026-12-17T04:13:29Z,18,562,7,False
 2413285,352,Feral Combo Points Disappearing/Resetting in Combat,2026-11-12T21:47:29Z,2026-12-13T16:19:28Z,6,185,2,False
 2413320,352,"Night Elf's ""Quickness"" does not stack with other movement speed increases",2026-11-12T21:58:15Z,2026-11-30T18:43:33Z,3,279,6,False
-2413343,352,BUG Undead Female Rogue stealth weapon animation,2026-11-12T22:03:17Z,2026-12-19T17:36:41Z,6,228,8,False
+2413343,352,BUG Undead Female Rogue stealth weapon animation,2026-11-12T22:03:17Z,2026-12-23T10:22:17Z,7,256,10,False
 2413354,352,PvP guards hitting you flag you,2026-11-12T22:07:00Z,2026-12-20T04:58:21Z,9,708,11,False
 2413405,347,Launcher Says No Active Subscription,2026-11-12T22:34:14Z,2026-12-17T04:10:35Z,12,552,15,False
 2413430,347,Craftsman writs feel underwhelming,2026-11-12T22:59:46Z,2026-12-05T20:47:59Z,22,781,51,False
@@ -688,7 +688,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2413832,347,Undead paladins don't get a Sunken Temple class quest,2026-11-13T04:10:59Z,2026-12-18T00:40:53Z,20,1588,13,False
 2413836,352,"[BUG] Yes, I'm calling this a bug, because it's BS",2026-11-13T04:25:52Z,2026-12-07T22:49:22Z,3,144,5,False
 2413909,347,"Unsealed wrath is garbage, is this the plan to keep ret as a meme ? Blizz had it good with SOD, why this?",2026-11-13T06:06:42Z,2026-12-03T04:55:31Z,41,1274,70,False
-2413963,347,Warlocks worst class in the game,2026-11-13T07:23:51Z,2026-12-23T07:13:10Z,1350,29439,3683,False
+2413963,347,Warlocks worst class in the game,2026-11-13T07:23:51Z,2026-12-23T07:13:10Z,1350,29455,3686,False
 2413964,347,Thick logs are overpriced,2026-11-13T07:25:18Z,2026-12-16T21:38:31Z,11,1030,28,False
 2413971,352,Zeppelins not arriving again... Gom'gol,2026-11-13T07:38:00Z,2026-12-01T18:39:54Z,6,315,5,False
 2413989,352,Campfires Broken,2026-11-13T08:07:51Z,2026-12-03T23:31:38Z,18,366,13,False
@@ -774,7 +774,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2415969,347,Limited Supply Patterns,2026-11-14T19:26:56Z,2026-11-30T19:44:09Z,5,102,1,False
 2415984,352,Auction House Abuses,2026-11-14T19:34:40Z,2026-12-13T06:01:19Z,7,250,9,False
 2415988,347,Paladin seals,2026-11-14T19:38:38Z,2026-12-11T23:52:06Z,6,664,4,False
-2416023,347,Unsealed Wrath sucks and unfun,2026-11-14T20:13:27Z,2026-12-23T06:26:36Z,15,450,28,False
+2416023,347,Unsealed Wrath sucks and unfun,2026-11-14T20:13:27Z,2026-12-23T06:26:36Z,15,454,28,False
 2416048,352,White Traditional Hanbok appearance collected but missing from transmog collection,2026-11-14T20:34:01Z,2026-12-02T11:30:51Z,3,181,11,False
 2416076,352,Unable to learn smelt dark iron,2026-11-14T21:03:46Z,2026-12-08T01:57:35Z,3,394,4,False
 2416090,352,"Unable to progress quest past ""... and that note you found""",2026-11-14T21:14:30Z,2026-12-10T04:31:31Z,5,709,9,False
@@ -800,7 +800,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2416359,347,Checklist of reasons I'm done with forever,2026-11-15T01:35:01Z,2026-12-12T09:03:21Z,19,706,17,False
 2416398,347,Transmog Restrictions,2026-11-15T02:13:53Z,2026-12-07T22:58:48Z,12,1557,90,False
 2416403,347,Feedback: Azeroth Commerce Authority,2026-11-15T02:17:11Z,2026-12-04T11:17:35Z,7,240,8,False
-2416508,352,[Bug] Fury Visor,2026-11-15T03:11:50Z,2026-12-23T06:45:43Z,3,86,7,False
+2416508,352,[Bug] Fury Visor,2026-11-15T03:11:50Z,2026-12-23T06:45:43Z,3,87,7,False
 2416535,347,"""Rift Away"" quest bugged?",2026-11-15T03:48:31Z,2026-12-06T20:34:16Z,6,1541,11,False
 2416537,352,Latest update introduced micro stutters,2026-11-15T03:50:20Z,2026-12-02T17:36:39Z,4,335,4,False
 2416557,347,I get no audio in forever,2026-11-15T04:10:53Z,2026-12-18T20:47:05Z,19,2002,6,False
@@ -1101,7 +1101,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2423508,347,Forever is way overcrowded,2026-11-20T14:25:06Z,2026-12-02T15:58:02Z,19,801,52,False
 2423524,352,Quest: Again with zapped giants,2026-11-20T14:46:10Z,2026-12-08T13:51:06Z,3,202,1,False
 2423549,347,Enchanting Vellums,2026-11-20T15:17:16Z,2026-12-04T20:11:46Z,95,1360,294,False
-2423573,347,Paladin sucks in WoW Forever. Devs need to acknowledge this and give the class a rework soon,2026-11-20T15:46:10Z,2026-12-23T08:00:09Z,173,8426,297,False
+2423573,347,Paladin sucks in WoW Forever. Devs need to acknowledge this and give the class a rework soon,2026-11-20T15:46:10Z,2026-12-23T10:33:15Z,174,8479,318,False
 2423627,347,"Discipline Sucks, All Because You Broke Penance",2026-11-20T16:42:54Z,2026-12-15T06:45:38Z,9,418,25,False
 2423668,352,Reagent Economy STILL BROKEN (DEATH IS TRIGGERING IT),2026-11-20T17:23:16Z,2026-12-12T04:15:33Z,10,701,7,False
 2423686,347,'Warriors are devastating in pvp',2026-11-20T17:35:06Z,2026-12-10T17:56:19Z,108,2886,223,False
@@ -1232,7 +1232,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2425596,347,Cooldown manager wont stay turned off,2026-11-22T13:40:28Z,2026-12-08T16:43:07Z,2,108,7,False
 2425598,352,Macros no longer work 11-22-26,2026-11-22T13:46:31Z,2026-11-24T20:00:16Z,4,358,6,False
 2425599,347,Another Another reduced dungeon experience post,2026-11-22T13:49:14Z,2026-12-03T15:40:06Z,20,302,19,False
-2425608,347,Forced to Waste 5 Legacy Points? - Double Crafters @ 300,2026-11-22T14:15:21Z,2026-12-23T07:14:30Z,45,933,22,False
+2425608,347,Forced to Waste 5 Legacy Points? - Double Crafters @ 300,2026-11-22T14:15:21Z,2026-12-23T07:14:30Z,45,949,22,False
 2425611,352,Please fix bosses not respawning on wipes,2026-11-22T14:18:29Z,2026-11-25T10:37:17Z,2,291,2,False
 2425628,352,Guild Discord link: the Link button does nothing,2026-11-22T14:38:43Z,2026-11-24T00:35:30Z,3,99,8,False
 2425637,347,"Please, Can We Get Retail's Ghost Wolf Models in Forever?",2026-11-22T14:50:47Z,2026-12-04T16:42:01Z,10,225,10,False
@@ -1343,7 +1343,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2427028,352,Shadow Reach - talent bug,2026-11-23T20:58:35Z,2026-12-12T22:31:42Z,5,67,3,False
 2427030,352,[PvP] Alterac Valley Alliance Archdruid Blood Turn-In Exploit,2026-11-23T21:00:19Z,2026-11-23T21:00:19Z,1,21,0,False
 2427035,352,Spirit tap not working as intended,2026-11-23T21:02:55Z,2026-11-23T21:02:55Z,1,57,0,False
-2427045,347,Azshara QUESTS,2026-11-23T21:21:02Z,2026-12-23T08:27:23Z,3,869,0,False
+2427045,347,Azshara QUESTS,2026-11-23T21:21:02Z,2026-12-23T08:27:23Z,3,902,0,False
 2427051,347,WoW Forever: Dual Spec and Respec Suggestions,2026-11-23T21:29:29Z,2026-12-01T17:45:19Z,14,480,6,False
 2427052,352,Verner Osgood quests missing,2026-11-23T21:30:42Z,2026-11-23T21:30:42Z,1,12,0,False
 2427064,352,Clearcasting is not working for mages,2026-11-23T21:43:31Z,2026-11-24T06:15:23Z,3,79,4,False
@@ -1396,7 +1396,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2427444,352,[PvP] Alterac Valley Alliance Archdruid Blood Turn-In Exploit,2026-11-24T03:42:00Z,2026-11-24T03:42:00Z,1,51,1,False
 2427457,352,Quest Bug: Free At Last,2026-11-24T03:58:37Z,2026-11-24T03:58:37Z,1,41,0,False
 2427459,352,Character broken. Again,2026-11-24T04:04:51Z,2026-11-24T04:04:51Z,1,16,0,False
-2427463,352,"Blinding Powder has sellPrice, but unable to sell it to a vendor",2026-11-24T04:09:46Z,2026-12-23T03:44:43Z,12,1883,28,False
+2427463,352,"Blinding Powder has sellPrice, but unable to sell it to a vendor",2026-11-24T04:09:46Z,2026-12-23T03:44:43Z,12,1884,28,False
 2427469,352,Edit Mode Completely Broken After Importing a UI Layout – Affects Both PvE and PvP Rulesets,2026-11-24T04:16:40Z,2026-12-10T04:10:09Z,3,237,1,False
 2427470,352,Shadowforge Gate,2026-11-24T04:17:41Z,2026-11-24T04:50:43Z,2,32,1,False
 2427471,352,Druid Form Bar Paging is Broken & Unplayable,2026-11-24T04:18:33Z,2026-11-24T04:18:33Z,1,70,0,False
@@ -1746,7 +1746,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2429603,352,Catalogue of the Wayward - No Leather Rewards,2026-11-26T04:56:27Z,2026-11-26T04:56:27Z,1,31,0,False
 2429606,347,Alterac Valley Not Awarding Marks of Honor,2026-11-26T04:56:52Z,2026-12-15T16:40:21Z,8,1045,23,False
 2429611,352,Transfer aborted: instance not found. Loading screens stuck/kicked out of game,2026-11-26T05:03:28Z,2026-11-26T14:27:56Z,4,69,2,False
-2429614,347,Reagent Economy is a trap for Rogues,2026-11-26T05:11:29Z,2026-12-04T02:32:56Z,27,1299,24,False
+2429614,347,Reagent Economy is a trap for Rogues,2026-11-26T05:11:29Z,2026-12-23T09:14:49Z,28,3154,36,False
 2429615,352,Wrong Stats on Item,2026-11-26T05:19:18Z,2026-11-28T22:46:17Z,2,34,0,False
 2429626,352,Remove Stances/Stance-Dancing,2026-11-26T05:39:09Z,2026-12-03T15:04:03Z,3,86,2,False
 2429632,352,"""Book Return"" Quest is Broken",2026-11-26T05:54:14Z,2026-11-26T05:54:14Z,1,30,0,False
@@ -1861,7 +1861,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2430314,352,Reagent Economy legacy not working properly,2026-11-26T23:25:25Z,2026-11-26T23:25:25Z,1,18,0,False
 2430316,347,Feral Druid is STILL BUGGED and horrible in pvp,2026-11-26T23:30:38Z,2026-12-07T02:27:56Z,30,486,7,False
 2430319,352,[Shaman] Clearcasting Does not Always Remove Mana Cost,2026-11-26T23:37:27Z,2026-11-26T23:37:27Z,1,28,1,False
-2430323,347,Tanks In PVP,2026-11-26T23:41:06Z,2026-12-23T08:27:11Z,41,1181,72,False
+2430323,347,Tanks In PVP,2026-11-26T23:41:06Z,2026-12-23T09:08:26Z,42,1238,74,False
 2430333,352,Stuck animations,2026-11-26T23:49:17Z,2026-11-29T16:12:33Z,2,34,1,False
 2430341,352,Nameplate view distance completely broken,2026-11-27T00:08:05Z,2026-12-04T23:32:47Z,3,109,3,False
 2430348,347,Blasted lands gold farmers,2026-11-27T00:25:52Z,2026-12-02T16:59:38Z,19,476,11,False
@@ -1988,7 +1988,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2431098,347,The game at 60 makes it feel like 99% of dev time went into graphics,2026-11-27T21:55:43Z,2026-11-30T20:36:22Z,111,3766,386,False
 2431099,347,Is Anyone Really Surprised There’s a Healer Shortage?,2026-11-27T21:57:58Z,2026-12-03T03:16:33Z,191,3718,368,False
 2431102,352,Sell tab prefills a lower buyout than Buy shows for random-enchant gear,2026-11-27T22:03:31Z,2026-11-27T22:03:31Z,1,26,0,False
-2431104,352,Periodic Disconnect in WoW Forever but Internet is just fine,2026-11-27T22:04:36Z,2026-12-23T03:22:45Z,248,13121,447,False
+2431104,352,Periodic Disconnect in WoW Forever but Internet is just fine,2026-11-27T22:04:36Z,2026-12-23T03:22:45Z,248,13128,447,False
 2431107,348,"[H][PvE] <Dawning> Social/PvE Guild, Raids Tues/Thurs 5-8PM Central",2026-11-27T22:09:01Z,2026-12-10T19:36:03Z,3,84,1,False
 2431108,352,Self-cast blessings disappear in combat (Undead Paladin),2026-11-27T22:09:15Z,2026-11-27T22:33:38Z,2,44,1,False
 2431112,347,Wow Forever Melee Combat Animation,2026-11-27T22:12:20Z,2026-12-17T13:52:07Z,19,424,12,False
@@ -2061,7 +2061,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2431470,352,Wastewander thief/bandit spawn,2026-11-28T06:29:21Z,2026-11-28T06:29:21Z,1,19,0,False
 2431473,352,BWL Wall glitch making people stuck,2026-11-28T06:34:13Z,2026-11-28T06:34:13Z,1,25,0,False
 2431475,347,Hunters Need an EMERGENCY Nerf,2026-11-28T06:49:00Z,2026-12-11T18:47:19Z,639,10059,1013,False
-2431487,347,Login servers down,2026-11-28T07:35:22Z,2026-12-23T03:14:26Z,423,7942,603,False
+2431487,347,Login servers down,2026-11-28T07:35:22Z,2026-12-23T03:14:26Z,423,7973,603,False
 2431490,352,Alane Ayrole does not open Shadoweave Tailoring trainer,2026-11-28T07:40:04Z,2026-11-30T07:24:05Z,2,40,1,False
 2431510,352,+Skinning - BROKEN,2026-11-28T08:31:38Z,2026-11-29T00:55:20Z,7,259,3,False
 2431512,352,Enveloping Winds,2026-11-28T08:33:01Z,2026-11-28T08:33:01Z,1,19,0,False
@@ -2380,7 +2380,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2433153,352,Twilight Focus is NOT 70%,2026-11-30T02:19:09Z,2026-12-06T04:54:42Z,2,45,2,False
 2433154,347,Are there AI reply bots here?,2026-11-30T02:20:10Z,2026-11-30T18:04:37Z,34,300,27,False
 2433158,352,"Camp Benefits tooltip on other players shows YOUR camp benefits, not theirs",2026-11-30T02:31:18Z,2026-11-30T02:31:19Z,1,14,0,False
-2433173,348,RP-PvP feels empty: please revisit layering for smaller rulesets,2026-11-30T02:46:42Z,2026-12-22T21:53:33Z,6,376,6,False
+2433173,348,RP-PvP feels empty: please revisit layering for smaller rulesets,2026-11-30T02:46:42Z,2026-12-22T21:53:33Z,6,377,6,False
 2433174,347,Goodbye WoW forever,2026-11-30T02:50:10Z,2026-12-06T18:42:59Z,84,2612,224,False
 2433186,352,Blizzard why is there still NO WORD about the disconnects?,2026-11-30T03:11:20Z,2026-11-30T03:11:20Z,1,29,1,False
 2433193,352,Sunder Armor debuff from Enraged Apparition lacks details,2026-11-30T03:17:03Z,2026-11-30T03:17:03Z,1,36,0,False
@@ -3653,7 +3653,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2436076,352,Character stuck - help,2026-12-02T10:01:13Z,2026-12-02T10:01:13Z,1,28,0,False
 2436077,347,Factions & Rewards for going at war?,2026-12-02T10:07:25Z,2026-12-02T10:10:17Z,2,49,1,False
 2436078,347,New HP buffs aren't terrible,2026-12-02T10:07:52Z,2026-12-02T23:49:54Z,4,218,2,False
-2436079,352,Feral druid dash not working properly?,2026-12-02T10:08:24Z,2026-12-23T07:12:35Z,3,105,3,False
+2436079,352,Feral druid dash not working properly?,2026-12-02T10:08:24Z,2026-12-23T07:12:35Z,3,109,3,False
 2436082,347,Just Nerf Already!,2026-12-02T10:12:09Z,2026-12-02T11:41:23Z,62,886,35,False
 2436085,347,Can u stop listening to streamers?,2026-12-02T10:19:03Z,2026-12-02T10:25:57Z,2,161,1,False
 2436086,347,Beta was Alpha. Live is Beta,2026-12-02T10:19:25Z,2026-12-02T10:32:43Z,4,122,8,False
@@ -3928,7 +3928,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2436562,347,Using damage meter pre-60?,2026-12-02T18:54:56Z,2026-12-02T19:14:45Z,4,79,4,False
 2436564,347,The absolute state of warrior,2026-12-02T18:57:08Z,2026-12-02T18:57:08Z,1,39,1,False
 2436565,347,"7500/21000 into Argent Dawn exalted, still no mage boots",2026-12-02T18:57:52Z,2026-12-02T19:11:58Z,3,70,0,False
-2436566,347,"Devs, Aggrend, please SAY NO to Tauren Priests and Paladins",2026-12-02T18:58:04Z,2026-12-22T10:11:35Z,274,5792,388,False
+2436566,347,"Devs, Aggrend, please SAY NO to Tauren Priests and Paladins",2026-12-02T18:58:04Z,2026-12-23T10:50:12Z,277,5856,389,False
 2436567,347,"Revert sweeping changes, implement resilience gear",2026-12-02T18:58:17Z,2026-12-02T19:08:24Z,3,61,0,False
 2436568,347,Remember we all have to suffer this mess because they just wont nerf hunters,2026-12-02T18:58:34Z,2026-12-02T19:01:46Z,3,94,6,False
 2436569,347,Dear Blizzard,2026-12-02T18:58:44Z,2026-12-02T19:00:25Z,2,48,0,False
@@ -4760,7 +4760,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2438243,347,More Racial Flavor for Classes in WoW: Forever,2026-12-04T01:35:58Z,2026-12-04T04:51:21Z,3,62,7,False
 2438244,352,Ghost Wolves Emote Much More Frequently Than Intended,2026-12-04T01:36:36Z,2026-12-04T01:36:36Z,1,8,0,False
 2438248,347,"Lf1DP, also all loot and orbs HR",2026-12-04T01:46:29Z,2026-12-04T01:46:29Z,1,33,0,False
-2438249,347,I don't know,2026-12-04T01:47:08Z,2026-12-23T04:11:59Z,10,166,4,False
+2438249,347,I don't know,2026-12-04T01:47:08Z,2026-12-23T04:11:59Z,10,168,4,False
 2438250,347,"WoW not so ""forever""",2026-12-04T01:49:34Z,2026-12-04T01:58:13Z,5,114,3,False
 2438251,347,Paid race changes?,2026-12-04T01:49:51Z,2026-12-11T23:47:57Z,6,99,4,False
 2438252,347,"""Rogues will be the best single target damage""",2026-12-04T01:51:41Z,2026-12-04T22:49:26Z,94,1891,97,False
@@ -5011,7 +5011,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2438828,352,[Build 71139] 3D Acceleration Crash / ERROR #149 Soft Lock & Shader Corruption on Intel Iris Xe (Started Dec 3),2026-12-04T16:52:26Z,2026-12-04T18:48:45Z,3,19,3,False
 2438829,347,Druid in unplayable,2026-12-04T16:52:32Z,2026-12-04T17:04:42Z,5,145,8,False
 2438832,347,Where are all the large gathering bags?,2026-12-04T16:55:14Z,2026-12-04T17:09:59Z,6,93,3,False
-2438834,347,Can I report people for dumping a train of mobs on me?,2026-12-04T16:59:25Z,2026-12-23T05:02:42Z,89,1069,66,False
+2438834,347,Can I report people for dumping a train of mobs on me?,2026-12-04T16:59:25Z,2026-12-23T05:02:42Z,89,1074,66,False
 2438838,347,Fix and Buff the Campfire End-Game placement items,2026-12-04T17:02:19Z,2026-12-04T17:02:19Z,1,22,0,False
 2438840,347,Why Skyborne is the least played race,2026-12-04T17:04:54Z,2026-12-05T05:14:38Z,4,181,5,False
 2438841,347,Why even keep playing? Apparently Dec 9th 2026 is going to determine everyone's Forever future,2026-12-04T17:05:11Z,2026-12-04T23:47:46Z,20,423,20,False
@@ -5680,7 +5680,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2440056,347,Nerfing PvE for PvP reasons - for decades,2026-12-05T10:07:03Z,2026-12-05T10:09:27Z,3,92,7,False
 2440057,352,Ravager proc randomly cancels,2026-12-05T10:08:26Z,2026-12-05T10:08:26Z,1,13,0,False
 2440060,347,Commerce Authority & Lowbie Recipes,2026-12-05T10:10:37Z,2026-12-05T10:37:55Z,11,93,2,False
-2440065,347,Can we finally nerf shadow priests now?,2026-12-05T10:29:40Z,2026-12-23T05:49:18Z,211,4052,220,False
+2440065,347,Can we finally nerf shadow priests now?,2026-12-05T10:29:40Z,2026-12-23T05:49:18Z,211,4061,220,False
 2440068,347,Stop calling for nerfs,2026-12-05T10:31:09Z,2026-12-05T14:30:09Z,24,419,21,False
 2440069,347,What did you name your new rogue?,2026-12-05T10:34:57Z,2026-12-05T23:14:11Z,23,361,14,False
 2440070,347,Halflings as a new playable Alliance race,2026-12-05T10:36:38Z,2026-12-05T11:19:02Z,3,71,1,False
@@ -5972,7 +5972,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2440630,348,"(Horde PVE, OCE) Lionheart Helm craft",2026-12-05T20:54:08Z,2026-12-05T20:54:08Z,1,10,0,False
 2440631,348,PVE - Alliance - 60 HPriest - Ready to raid,2026-12-05T20:54:13Z,2026-12-06T04:06:58Z,2,15,0,False
 2440632,347,Hunter Nerf,2026-12-05T20:54:29Z,2026-12-08T07:10:35Z,58,700,120,False
-2440635,347,Quest: An Epic Ride,2026-12-05T20:56:49Z,2026-12-23T04:46:00Z,3,157,1,False
+2440635,347,Quest: An Epic Ride,2026-12-05T20:56:49Z,2026-12-23T04:46:00Z,3,159,1,False
 2440636,347,"Cerulean Dye almost 2g each, needed for low lvl patterns",2026-12-05T20:58:13Z,2026-12-05T22:30:17Z,31,334,17,False
 2440637,347,Welcome to Melee Craft PvP,2026-12-05T21:00:00Z,2026-12-05T21:04:08Z,2,77,1,False
 2440638,347,Hunter Nerfs,2026-12-05T21:00:10Z,2026-12-05T21:00:10Z,1,26,2,False
@@ -6292,7 +6292,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2441199,347,Anyone Resubbed After This Patch?,2026-12-06T11:20:15Z,2026-12-06T14:12:41Z,14,401,8,False
 2441200,347,Mount Hyal: Griefable quest [Anywhere but here] + fix your reporting features its so outdated,2026-12-06T11:20:33Z,2026-12-06T11:29:10Z,4,88,0,False
 2441201,347,If you're going to force phase refresh us,2026-12-06T11:20:54Z,2026-12-06T17:46:27Z,5,108,6,False
-2441202,347,Respec costs not resetting weekly? & Action bars,2026-12-06T11:21:03Z,2026-12-23T05:32:36Z,13,496,9,False
+2441202,347,Respec costs not resetting weekly? & Action bars,2026-12-06T11:21:03Z,2026-12-23T05:32:36Z,13,498,9,False
 2441203,352,Respec cost & Action bars bug,2026-12-06T11:24:38Z,2026-12-06T11:24:38Z,1,19,0,False
 2441204,347,The mass crying in these forums,2026-12-06T11:26:44Z,2026-12-06T14:24:50Z,16,262,24,False
 2441205,347,Small change to dwarves that i wish happened a long time ago,2026-12-06T11:31:27Z,2026-12-06T11:31:27Z,1,52,3,False
@@ -7561,7 +7561,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2443606,347,Petition for pouch of violet dust,2026-12-08T18:23:33Z,2026-12-16T14:49:39Z,51,639,59,False
 2443607,348,[NA] [Alliance] Looking for casual RPers in the normal ruleset,2026-12-08T18:23:41Z,2026-12-08T18:23:41Z,1,17,1,False
 2443609,347,Blizzard can we address the gathering issue with your mega servers?,2026-12-08T18:24:40Z,2026-12-15T21:39:27Z,13,355,5,False
-2443614,347,Resto Shaman horrible in PvP,2026-12-08T18:31:26Z,2026-12-23T05:39:33Z,10,419,4,False
+2443614,347,Resto Shaman horrible in PvP,2026-12-08T18:31:26Z,2026-12-23T08:59:55Z,11,456,5,False
 2443616,347,Wowsims are a problem,2026-12-08T18:33:09Z,2026-12-08T20:16:51Z,2,116,2,False
 2443618,347,"Blizz, please address Fog complaints",2026-12-08T18:34:21Z,2026-12-11T18:01:10Z,2,61,6,False
 2443620,347,The Gold Farming Mentality is A Psychological Need,2026-12-08T18:37:24Z,2026-12-08T18:37:24Z,1,50,0,False
@@ -9067,7 +9067,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2446147,352,Paladin making mobs disappear,2026-12-10T20:13:18Z,2026-12-10T22:35:31Z,3,40,0,False
 2446148,347,World of Warcraft Forever: Thoughts on Endgame,2026-12-10T20:14:46Z,2026-12-10T20:23:55Z,4,69,3,False
 2446149,347,Consumables,2026-12-10T20:15:24Z,2026-12-10T20:15:24Z,1,32,0,False
-2446150,347,Hybrid DPS Are out performing Pure DPS This Needs to be Fixed!,2026-12-10T20:16:07Z,2026-12-23T08:51:13Z,267,4077,321,False
+2446150,347,Hybrid DPS Are out performing Pure DPS This Needs to be Fixed!,2026-12-10T20:16:07Z,2026-12-23T10:26:12Z,273,4230,349,False
 2446151,347,The podcast episodes unironically are making things so much worse,2026-12-10T20:17:06Z,2026-12-10T20:17:06Z,1,67,1,False
 2446152,348,<Skyguard> RP-PvE Horde,2026-12-10T20:17:32Z,2026-12-10T20:17:32Z,1,9,0,False
 2446154,347,Why shouldn't it be free to change your talents?,2026-12-10T20:19:28Z,2026-12-10T22:53:24Z,20,297,17,False
@@ -9089,7 +9089,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2446185,347,Warrior Cleave and Execute issues,2026-12-10T20:49:57Z,2026-12-10T20:49:57Z,1,28,0,False
 2446187,347,2 hours for deivant hide and counting,2026-12-10T20:53:55Z,2026-12-10T20:53:55Z,1,43,1,False
 2446188,347,Arms and Fury Have no place in Blizzards version of inclusivity,2026-12-10T20:56:05Z,2026-12-10T20:56:05Z,1,42,2,False
-2446190,347,Warlock PVP is underwhelming,2026-12-10T20:57:33Z,2026-12-23T07:52:12Z,92,1184,90,False
+2446190,347,Warlock PVP is underwhelming,2026-12-10T20:57:33Z,2026-12-23T07:52:12Z,92,1203,91,False
 2446191,347,Dragonslayer buff event times,2026-12-10T20:57:41Z,2026-12-10T20:57:41Z,1,20,0,False
 2446192,347,Arms warrior is simultaneously the worst pvp and worst pve spec in the game,2026-12-10T20:59:08Z,2026-12-10T21:00:12Z,3,39,6,False
 2446194,347,Why does survival hunter,2026-12-10T21:00:19Z,2026-12-10T21:00:20Z,1,33,3,False
@@ -11580,7 +11580,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2450405,347,Half of the team for Alliance in non-AV BGs are AFK,2026-12-14T17:54:47Z,2026-12-14T17:54:48Z,1,39,0,False
 2450406,347,When are you doing something about the exploiting streamers?,2026-12-14T17:55:30Z,2026-12-14T17:55:30Z,1,29,0,False
 2450407,347,Would Mages Trade?,2026-12-14T17:56:01Z,2026-12-14T19:45:25Z,60,300,22,False
-2450408,347,"The promise of ""forever"" that died because of the minorities",2026-12-14T17:56:11Z,2026-12-23T08:05:46Z,27,813,42,False
+2450408,347,"The promise of ""forever"" that died because of the minorities",2026-12-14T17:56:11Z,2026-12-23T10:06:54Z,29,976,51,False
 2450410,347,PVP - Arathi Basin and WSG,2026-12-14T17:58:52Z,2026-12-19T05:03:50Z,24,453,6,False
 2450411,348,<Booty Bay Yacht Club> | Active 10-Man Raids | Raid Leader & Core Spots Open,2026-12-14T17:59:51Z,2026-12-14T17:59:51Z,1,13,0,False
 2450412,352,Camp Fire Buff not working,2026-12-14T18:00:18Z,2026-12-14T18:01:49Z,2,25,0,False
@@ -11864,7 +11864,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2450873,347,Pvp balance items lol,2026-12-15T01:00:07Z,2026-12-15T02:35:31Z,4,99,7,False
 2450875,352,Natural Reaction procs rage increase outside of bear form,2026-12-15T01:00:22Z,2026-12-15T01:00:23Z,1,7,0,False
 2450876,352,Aint Funny having Hecular Minons Camp,2026-12-15T01:02:14Z,2026-12-15T01:02:14Z,1,9,0,False
-2450877,347,AH Bots Are Ruining Economy,2026-12-15T01:03:16Z,2026-12-23T02:45:48Z,10,294,9,False
+2450877,347,AH Bots Are Ruining Economy,2026-12-15T01:03:16Z,2026-12-23T02:45:48Z,10,297,9,False
 2450879,347,Im a newb to forums and can't read,2026-12-15T01:06:57Z,2026-12-15T01:06:57Z,1,16,0,False
 2450880,347,Hunter Needs a 4th Spec,2026-12-15T01:08:33Z,2026-12-16T23:03:18Z,38,763,16,False
 2450881,347,I'm tired of playing poverty simulator!,2026-12-15T01:11:47Z,2026-12-17T14:28:57Z,441,7605,1068,False
@@ -12018,7 +12018,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2451098,347,Raise the item level,2026-12-15T05:47:21Z,2026-12-15T05:47:21Z,1,27,0,False
 2451100,347,Campfire system is super cringe,2026-12-15T05:50:23Z,2026-12-20T09:38:55Z,49,1345,120,False
 2451101,347,Raid consumes and tuning of the raids,2026-12-15T05:51:56Z,2026-12-15T05:51:56Z,1,36,0,False
-2451102,347,When Being the Best Means Nothing,2026-12-15T06:01:52Z,2026-12-23T07:32:41Z,24,723,16,False
+2451102,347,When Being the Best Means Nothing,2026-12-15T06:01:52Z,2026-12-23T07:32:41Z,24,728,16,False
 2451103,347,Idea for horizontal progression items,2026-12-15T06:04:53Z,2026-12-15T06:23:03Z,14,52,2,False
 2451104,347,Level 26/27 Mob for Level 20 Pet Quest?,2026-12-15T06:07:07Z,2026-12-15T06:07:07Z,1,40,0,False
 2451107,348,"Fully attuned, 62ilvl Rogue LF Guild. Ready to go! [PvP] [300 engi]",2026-12-15T06:09:19Z,2026-12-18T19:13:37Z,2,41,0,False
@@ -12105,7 +12105,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2451222,347,[Feedback] Loving WoW: Forever — Don't Change Your Core Philosophy,2026-12-15T12:21:30Z,2026-12-15T14:27:31Z,4,62,4,False
 2451223,352,No Rogue training dialog,2026-12-15T12:22:11Z,2026-12-15T12:22:11Z,1,6,0,False
 2451224,347,LF Old WoW Video,2026-12-15T12:25:36Z,2026-12-17T14:43:18Z,3,61,0,False
-2451226,352,Fresh Holly - removes mount speed,2026-12-15T12:33:34Z,2026-12-21T00:48:48Z,6,357,5,False
+2451226,352,Fresh Holly - removes mount speed,2026-12-15T12:33:34Z,2026-12-23T10:36:41Z,7,402,5,False
 2451228,347,Population Drop Confusion?,2026-12-15T12:34:15Z,2026-12-15T12:34:15Z,1,62,2,False
 2451229,347,Why hasn't execute been fixed?!,2026-12-15T12:35:08Z,2026-12-15T12:40:49Z,2,64,1,False
 2451230,347,"Battlegrounds Feedback: Matchmaking, AFK Incentives, Gear Balance, and Map Variety",2026-12-15T12:40:05Z,2026-12-15T12:40:05Z,1,44,0,False
@@ -12345,7 +12345,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2451661,347,"Broken, easily abused loot system",2026-12-15T18:42:04Z,2026-12-15T18:42:05Z,1,45,0,False
 2451662,352,Druid Shifting Breaks Bars,2026-12-15T18:42:17Z,2026-12-15T18:42:18Z,1,8,0,False
 2451664,347,Was finally able to log in today,2026-12-15T18:42:39Z,2026-12-15T18:42:39Z,1,20,0,False
-2451665,347,"Lag and disconnects, US East, yet again",2026-12-15T18:42:45Z,2026-12-23T03:43:30Z,610,7621,565,False
+2451665,347,"Lag and disconnects, US East, yet again",2026-12-15T18:42:45Z,2026-12-23T03:43:30Z,610,7636,565,False
 2451666,347,Your servers are a joke and I want compensation,2026-12-15T18:43:16Z,2026-12-15T19:28:29Z,11,244,10,False
 2451667,347,WoW Forever Devs: Know Your Audience,2026-12-15T18:43:34Z,2026-12-15T18:43:34Z,1,29,0,False
 2451669,352,Signet of Expertise Vanished,2026-12-15T18:47:08Z,2026-12-15T18:47:08Z,1,11,0,False
@@ -12470,7 +12470,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2451860,347,Stop Giving Rank Points For Losing Battlegrounds,2026-12-15T21:00:52Z,2026-12-18T00:25:55Z,29,374,22,False
 2451861,352,Apprentice riding bug still not solved for Paladins and Warlocks as of 12/15,2026-12-15T21:01:03Z,2026-12-15T21:01:03Z,1,7,0,False
 2451862,347,What is the legnth of forever,2026-12-15T21:02:40Z,2026-12-15T21:04:29Z,2,35,0,False
-2451863,347,Group Finder needs to be automated,2026-12-15T21:03:00Z,2026-12-22T02:07:06Z,359,3744,406,False
+2451863,347,Group Finder needs to be automated,2026-12-15T21:03:00Z,2026-12-23T10:43:10Z,362,3846,408,False
 2451865,347,Why is the legacy system still incomplete?,2026-12-15T21:04:30Z,2026-12-17T14:12:51Z,13,399,20,False
 2451866,347,TBC devs solved many of these issues 20 years ago,2026-12-15T21:05:31Z,2026-12-16T00:09:05Z,5,185,9,False
 2451867,352,Hello whats going gon,2026-12-15T21:06:00Z,2026-12-15T21:18:18Z,7,113,1,False
@@ -12570,7 +12570,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452036,347,Mage talent tree free refund for nerf to frostbolt procs of winterchill,2026-12-15T23:10:08Z,2026-12-15T23:10:09Z,1,42,1,False
 2452038,347,"New gear effects are ""meme"" or Fun?",2026-12-15T23:10:49Z,2026-12-15T23:10:49Z,1,24,0,False
 2452039,347,Ironic. WoW Forever has killed my interest in WoW...Forever,2026-12-15T23:12:44Z,2026-12-16T01:10:32Z,4,171,4,False
-2452040,352,Weekly Raid lockout hasn't reset yet,2026-12-15T23:13:51Z,2026-12-23T07:01:04Z,41,4835,64,False
+2452040,352,Weekly Raid lockout hasn't reset yet,2026-12-15T23:13:51Z,2026-12-23T07:01:04Z,41,4861,64,False
 2452041,347,Can We Stop Doomposting and Give WoW Forever a Chance?,2026-12-15T23:14:04Z,2026-12-17T22:54:12Z,174,2216,302,False
 2452042,347,"Resistance Gear, Cantrips, and Raid Nerfs",2026-12-15T23:15:26Z,2026-12-15T23:15:26Z,1,16,0,False
 2452043,352,Feared into disconnect,2026-12-15T23:16:53Z,2026-12-15T23:16:53Z,1,9,0,False
@@ -12720,7 +12720,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452346,347,Either nerf Horde racials or buff Alliance racials,2026-12-16T02:52:55Z,2026-12-16T02:52:55Z,1,52,0,False
 2452347,352,Enrage is bugged after the patch,2026-12-16T02:55:05Z,2026-12-16T02:55:05Z,1,22,0,False
 2452348,347,Raid Difficulty Is Not the Problem. Horizontal Progression Is,2026-12-16T02:55:46Z,2026-12-16T06:13:38Z,4,141,1,False
-2452350,347,PVP Queue time,2026-12-16T02:57:17Z,2026-12-22T16:59:13Z,34,843,17,False
+2452350,347,PVP Queue time,2026-12-16T02:57:17Z,2026-12-23T09:13:38Z,35,902,21,False
 2452351,347,Barrows deeps gy/AV water,2026-12-16T02:57:27Z,2026-12-16T02:57:27Z,1,21,1,False
 2452352,347,PvP is Dying,2026-12-16T03:00:48Z,2026-12-17T03:28:25Z,39,1034,70,False
 2452353,348,[NA][Alliance][PvE] <Prism Pact>,2026-12-16T03:01:02Z,2026-12-21T03:13:12Z,5,124,0,False
@@ -12883,7 +12883,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452573,347,What are you doing?,2026-12-16T10:15:59Z,2026-12-16T10:55:46Z,4,165,5,False
 2452574,347,More barbershop customisation,2026-12-16T10:16:12Z,2026-12-16T10:16:12Z,1,36,2,False
 2452576,352,Will randomly get a black screen for about 2-5 seconds i can hear all the audio and music still in my headset,2026-12-16T10:18:56Z,2026-12-16T17:05:52Z,3,27,0,False
-2452577,352,"Rift Away (Quest 84213) – Missing Mech Arm, Unable to Turn In",2026-12-16T10:19:55Z,2026-12-23T04:51:41Z,2,66,4,False
+2452577,352,"Rift Away (Quest 84213) – Missing Mech Arm, Unable to Turn In",2026-12-16T10:19:55Z,2026-12-23T04:51:41Z,2,67,4,False
 2452579,347,17% hit for druid bear hit cap? =C,2026-12-16T10:36:25Z,2026-12-16T11:21:37Z,7,193,3,False
 2452581,347,Is RP-PvP a failing experiment?,2026-12-16T10:38:19Z,2026-12-16T20:29:24Z,144,1114,213,False
 2452582,347,Horizontal Progression via Talents,2026-12-16T10:39:44Z,2026-12-16T10:41:14Z,2,31,0,False
@@ -12970,7 +12970,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452699,352,Scholomance Gold Farming exploit,2026-12-16T14:52:58Z,2026-12-16T14:52:58Z,1,42,0,False
 2452701,352,Raid Lockouts Not Resetting,2026-12-16T14:53:44Z,2026-12-16T14:53:44Z,1,72,0,False
 2452702,347,Bag Space Proposal,2026-12-16T14:56:04Z,2026-12-16T15:06:24Z,8,57,2,False
-2452703,347,Now what? It's just dying,2026-12-16T14:57:42Z,2026-12-23T08:15:15Z,398,8517,877,False
+2452703,347,Now what? It's just dying,2026-12-16T14:57:42Z,2026-12-23T08:15:15Z,398,8559,878,False
 2452704,352,WSG Rezzing and in Combat Bug,2026-12-16T14:59:27Z,2026-12-18T19:15:24Z,2,15,0,False
 2452705,347,WSG is all about let alliance Win Now ? Where is Blizzard?,2026-12-16T14:59:42Z,2026-12-16T20:27:22Z,18,406,7,False
 2452706,347,I guess WOW Forever is not for me,2026-12-16T15:01:05Z,2026-12-17T18:26:37Z,129,2890,216,False
@@ -13095,7 +13095,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452898,347,Groups doing hard reserves,2026-12-16T18:16:59Z,2026-12-17T17:39:57Z,19,299,9,False
 2452899,347,Layering on Rp/Rp-pvp Got to go,2026-12-16T18:18:22Z,2026-12-16T18:18:22Z,1,16,0,False
 2452900,347,Battleground Qs BROKE,2026-12-16T18:19:03Z,2026-12-16T18:19:03Z,1,30,1,False
-2452901,347,Can we buff dungeon xp already? I am burnt on questing,2026-12-16T18:19:49Z,2026-12-23T06:31:48Z,142,2321,322,False
+2452901,347,Can we buff dungeon xp already? I am burnt on questing,2026-12-16T18:19:49Z,2026-12-23T06:31:48Z,142,2326,322,False
 2452902,347,Please ban these advertisers in Group finder,2026-12-16T18:23:06Z,2026-12-16T18:29:57Z,7,79,2,False
 2452903,347,About those Crafts Writs,2026-12-16T18:24:38Z,2026-12-19T06:56:53Z,4,110,1,False
 2452904,347,3 days of Alliance BGs,2026-12-16T18:25:09Z,2026-12-17T05:44:47Z,44,907,48,False
@@ -13103,7 +13103,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2452907,347,"REMOVE Double Sap, NOW!",2026-12-16T18:38:30Z,2026-12-16T18:48:59Z,6,112,2,False
 2452908,347,Mage Fix: Fingers of Frost does Not Apply to Arcane Wrath,2026-12-16T18:39:08Z,2026-12-16T18:39:08Z,1,32,0,False
 2452911,347,Why dont you tell developers to make consumes persist on death,2026-12-16T18:44:38Z,2026-12-16T21:17:50Z,6,93,0,False
-2452912,347,DDoS again?,2026-12-16T18:45:15Z,2026-12-23T03:50:05Z,297,7238,322,False
+2452912,347,DDoS again?,2026-12-16T18:45:15Z,2026-12-23T03:50:05Z,297,7240,322,False
 2452913,347,Looks like US East servers are doing the thing. Again,2026-12-16T18:45:18Z,2026-12-16T19:12:36Z,14,245,31,False
 2452915,352,Arcane Wrath doesn't benefit from Shatter Talent,2026-12-16T18:47:08Z,2026-12-16T19:10:54Z,2,13,1,False
 2452917,347,East Coast DCs for 3 days in a row,2026-12-16T18:48:26Z,2026-12-16T19:48:52Z,6,98,5,False
@@ -13184,7 +13184,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2453109,348,[A][US][PVE] Prot warrior and balance druid LF 7-7:30pm starts,2026-12-16T20:45:45Z,2026-12-16T20:45:45Z,1,9,0,False
 2453110,347,Blizz hotfixed warrior enrage...pvp doesn't feel any different,2026-12-16T20:47:33Z,2026-12-16T21:07:45Z,6,102,1,False
 2453111,347,32 Priest and about to just give up!,2026-12-16T20:47:34Z,2026-12-20T00:49:57Z,123,2520,160,False
-2453112,347,World Latency issue in major Cities,2026-12-16T20:49:40Z,2026-12-23T07:14:22Z,8,261,6,False
+2453112,347,World Latency issue in major Cities,2026-12-16T20:49:40Z,2026-12-23T07:14:22Z,8,264,6,False
 2453113,347,(Hardcore mode) Be nice and do not train/drags mobs over other players/ex-party memebers,2026-12-16T20:51:49Z,2026-12-16T21:15:41Z,5,63,1,False
 2453114,348,Thur/Sun 7-10pm PT <Thirteen Orphans> 4/13 - 5/9 - 1/1 Alliance PvP,2026-12-16T20:52:58Z,2026-12-16T20:52:59Z,1,6,0,False
 2453115,347,[Feedback] Resto Shaman Doesn't Need More Numbers—Chain Heal Needs Mechanical Fixes for Forever's Raids,2026-12-16T20:53:15Z,2026-12-16T21:11:19Z,2,44,3,False
@@ -13418,7 +13418,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2453590,352,Character stuck as a snowman,2026-12-17T02:42:50Z,2026-12-17T02:42:50Z,1,14,0,False
 2453592,347,Natural Flasks Are More Expensive After the Consume Changes,2026-12-17T02:44:26Z,2026-12-18T12:28:50Z,2,135,2,False
 2453594,347,Fix Bloodpetal Poison Druid Quest NOW,2026-12-17T02:52:48Z,2026-12-17T02:52:48Z,1,20,0,False
-2453595,347,Remove world buffs from bgs!,2026-12-17T02:53:21Z,2026-12-17T02:53:21Z,1,30,0,False
+2453595,347,Remove world buffs from bgs!,2026-12-17T02:53:21Z,2026-12-23T09:50:36Z,2,58,0,False
 2453598,347,Request (re: PvP flagging in Hardcore),2026-12-17T02:58:31Z,2026-12-17T02:58:32Z,1,18,2,False
 2453599,347,Horde BG map design advantages - Need rework,2026-12-17T03:01:18Z,2026-12-17T03:03:59Z,2,41,0,False
 2453600,352,Santa Hats are Cloth,2026-12-17T03:03:33Z,2026-12-19T13:20:48Z,4,94,1,False
@@ -13476,7 +13476,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2453671,347,Barrow Deeps is an absolute joke now,2026-12-17T04:24:17Z,2026-12-21T19:52:53Z,119,4094,235,False
 2453672,347,Forever Collectors Edition,2026-12-17T04:24:31Z,2026-12-17T04:24:31Z,1,21,0,False
 2453673,347,Why Expertise? Weapon skill was all we needed,2026-12-17T04:29:21Z,2026-12-17T04:51:52Z,5,98,5,False
-2453674,355,Mob Respawn Rates,2026-12-17T04:31:07Z,2026-12-17T04:31:07Z,1,81,0,False
+2453674,355,Mob Respawn Rates,2026-12-17T04:31:07Z,2026-12-17T04:31:07Z,1,82,0,False
 2453675,347,Some predictions about the raids over the next week(s),2026-12-17T04:33:18Z,2026-12-17T05:12:19Z,3,76,0,False
 2453677,347,Please fix BattleGround queues,2026-12-17T04:35:02Z,2026-12-17T04:52:23Z,7,82,1,False
 2453679,347,Can you please make more categories for WoW Forever forums?,2026-12-17T04:37:02Z,2026-12-17T04:37:02Z,1,25,1,False
@@ -13943,7 +13943,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2454382,347,"Yeah, game DOES need polling",2026-12-17T22:36:37Z,2026-12-17T23:11:58Z,7,63,6,False
 2454386,347,Low-Level Mage Perma-CC?,2026-12-17T22:38:02Z,2026-12-20T05:37:05Z,16,169,5,False
 2454387,347,Iam not done!,2026-12-17T22:40:21Z,2026-12-17T22:40:21Z,1,19,0,False
-2454388,347,Forever Wish List,2026-12-17T22:42:36Z,2026-12-23T08:05:58Z,3,42,1,False
+2454388,347,Forever Wish List,2026-12-17T22:42:36Z,2026-12-23T10:04:28Z,5,69,1,False
 2454389,347,AB infested with premades,2026-12-17T22:43:33Z,2026-12-17T22:44:48Z,2,39,0,False
 2454390,347,WSG queues broken for horde,2026-12-17T22:44:31Z,2026-12-18T03:45:34Z,3,84,0,False
 2454391,347,Re-skin gear for hard mode raids,2026-12-17T22:46:11Z,2026-12-20T10:46:48Z,85,688,47,False
@@ -14012,7 +14012,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2454555,347,Wow Forever Raid ID Lockout for the working adults,2026-12-18T00:31:26Z,2026-12-18T00:31:26Z,1,24,0,False
 2454556,347,I would roll a mage if,2026-12-18T00:32:25Z,2026-12-18T00:33:22Z,2,46,1,False
 2454559,352,UD Paladin Charger Quest softlocked,2026-12-18T00:37:50Z,2026-12-18T00:37:50Z,1,10,0,False
-2454560,352,Wild Growth is not working with Nature's Focus,2026-12-18T00:40:32Z,2026-12-23T02:54:40Z,2,26,0,False
+2454560,352,Wild Growth is not working with Nature's Focus,2026-12-18T00:40:32Z,2026-12-23T02:54:40Z,2,27,0,False
 2454561,347,Pre-Raid BiS + 50g in consumes = terrible end game,2026-12-18T00:43:34Z,2026-12-18T00:45:46Z,4,56,0,False
 2454562,347,Binds to Account Gear?,2026-12-18T00:44:25Z,2026-12-18T00:44:26Z,1,16,0,False
 2454563,347,"Professions, particularly items from the Supply Crate faction recipes, need another look",2026-12-18T00:45:51Z,2026-12-18T00:45:52Z,1,18,0,False
@@ -14498,7 +14498,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2455343,347,WoW Forever the best version ever!,2026-12-18T19:51:04Z,2026-12-18T20:38:23Z,16,140,11,False
 2455345,352,Cannot get free mount if you use paid for mount first,2026-12-18T19:51:36Z,2026-12-18T22:05:19Z,3,55,0,False
 2455347,347,"Sup yall, it's me, it's ya BOY",2026-12-18T19:53:05Z,2026-12-19T04:16:22Z,16,404,13,False
-2455349,355,Allowing for more Hunter pet slots is the best way to enable horizontal progression for hunters,2026-12-18T19:56:47Z,2026-12-23T05:08:10Z,3,60,3,False
+2455349,355,Allowing for more Hunter pet slots is the best way to enable horizontal progression for hunters,2026-12-18T19:56:47Z,2026-12-23T05:08:10Z,3,62,3,False
 2455350,352,Hyjal Summit – Bosses Immune to Paladin Judgement Debuffs,2026-12-18T20:00:27Z,2026-12-18T20:00:27Z,1,9,0,False
 2455351,348,Wow forever new crafting recipes,2026-12-18T20:01:58Z,2026-12-18T20:01:58Z,1,13,0,False
 2455352,352,Dire Maul West - Immol'thar fight,2026-12-18T20:02:46Z,2026-12-19T23:34:37Z,2,37,1,False
@@ -14561,7 +14561,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2455451,347,So is WOW forever endgame actually fun?,2026-12-18T21:49:52Z,2026-12-19T05:15:29Z,17,343,8,False
 2455452,352,Spells being cast on NPCs you aren't targeting,2026-12-18T21:53:14Z,2026-12-18T21:53:14Z,1,18,0,False
 2455454,347,Could you see yourself playing both Retail and Forever?,2026-12-18T21:53:26Z,2026-12-18T21:59:23Z,2,42,0,False
-2455456,347,"Stop assigning me ""TANK"" when I queue and get invited as DPS",2026-12-18T21:54:38Z,2026-12-23T07:55:52Z,4,217,0,False
+2455456,347,"Stop assigning me ""TANK"" when I queue and get invited as DPS",2026-12-18T21:54:38Z,2026-12-23T07:55:52Z,4,238,0,False
 2455457,347,I'm a Sad'dorei,2026-12-18T21:56:30Z,2026-12-19T01:17:55Z,73,536,54,False
 2455459,347,New level 60 zone,2026-12-18T21:58:53Z,2026-12-19T01:11:36Z,4,79,2,False
 2455461,347,Does anyone actually finish the troll temper quest?,2026-12-18T22:00:06Z,2026-12-18T22:57:38Z,12,154,9,False
@@ -14653,7 +14653,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2455635,347,Blizzard don't offer yearly subscription deals unless they see their sub numbers dropping fast,2026-12-19T00:41:58Z,2026-12-19T01:04:37Z,3,75,2,False
 2455636,347,Sky elves don't get to touch war mounts?,2026-12-19T00:42:07Z,2026-12-19T00:42:07Z,1,47,1,False
 2455637,347,Can we get rid off on profesion locked appareances?,2026-12-19T00:43:55Z,2026-12-19T02:00:17Z,2,69,1,False
-2455638,347,Warsong Gulch Is an Absolute Disaster for Horde,2026-12-19T00:44:07Z,2026-12-22T04:22:49Z,37,1366,43,False
+2455638,347,Warsong Gulch Is an Absolute Disaster for Horde,2026-12-19T00:44:07Z,2026-12-23T09:11:05Z,38,1564,55,False
 2455643,347,Grindin and Groovin,2026-12-19T00:54:31Z,2026-12-19T01:12:06Z,3,24,5,False
 2455644,348,"[NA/OCE] [Horde] [PvP] <BlackList> is recruiting - Raids Sat & Sun 6pm ET / 3pm PT, 330+ in Discord",2026-12-19T00:56:35Z,2026-12-19T00:56:35Z,1,9,0,False
 2455646,352,Legacy talents not being rewarded?,2026-12-19T00:57:15Z,2026-12-19T07:38:09Z,7,60,0,False
@@ -14844,7 +14844,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2455936,347,Stop silently nerfing dungeon farming,2026-12-19T13:16:30Z,2026-12-19T13:52:30Z,6,203,1,False
 2455940,347,RP in RP-PvP Horde?,2026-12-19T13:23:58Z,2026-12-19T23:19:03Z,22,218,18,False
 2455942,347,"Blizzard has enough profits, they don't care if you quit the game over your complaint",2026-12-19T13:29:55Z,2026-12-19T14:11:19Z,5,83,3,False
-2455943,347,Layering Has Completely Destroyed World PvP,2026-12-19T13:30:07Z,2026-12-23T06:43:07Z,14,409,32,False
+2455943,347,Layering Has Completely Destroyed World PvP,2026-12-19T13:30:07Z,2026-12-23T10:42:31Z,15,431,36,False
 2455945,347,Fix BG Queues,2026-12-19T13:35:11Z,2026-12-19T13:41:08Z,2,47,1,False
 2455947,347,"Suggestion for a system to ""recover"" previously complete quest rewards",2026-12-19T13:39:14Z,2026-12-19T13:39:14Z,1,20,0,False
 2455948,348,[NA][Alliance][PvP] <gumbo> — We're Delicious! | Sun/Wed | Raiding & WPvP | 4/5 BD,2026-12-19T13:40:59Z,2026-12-20T22:50:33Z,2,35,0,False
@@ -15092,7 +15092,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456519,352,Q's QQing about Q's,2026-12-19T23:39:42Z,2026-12-19T23:39:42Z,1,20,0,False
 2456520,347,Why cant we buy the PVP gear prior to LVL 55?,2026-12-19T23:39:51Z,2026-12-20T03:09:56Z,9,219,1,False
 2456521,347,How to Fix the Battleground Problem,2026-12-19T23:47:30Z,2026-12-22T04:08:50Z,11,191,3,False
-2456528,347,Boycott WSG,2026-12-19T23:51:06Z,2026-12-23T08:25:59Z,16,400,17,False
+2456528,347,Boycott WSG,2026-12-19T23:51:06Z,2026-12-23T10:36:09Z,23,611,20,False
 2456530,347,Devs: Child OF Tortolla,2026-12-19T23:52:54Z,2026-12-19T23:52:54Z,1,39,0,False
 2456531,352,General Marcus Jonathan,2026-12-19T23:55:54Z,2026-12-20T16:01:42Z,2,20,0,False
 2456533,348,(A) Normal LFM DPS,2026-12-19T23:58:18Z,2026-12-19T23:58:18Z,1,14,0,False
@@ -15109,7 +15109,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456604,347,No fix for battleground Q bug before the holiday break?,2026-12-20T00:47:42Z,2026-12-20T01:39:38Z,6,60,2,False
 2456612,347,Natural Flask Costs Are Still Too High – Add Marefoil and Demonsage to Crates!,2026-12-20T00:53:30Z,2026-12-20T00:53:30Z,1,35,0,False
 2456613,352,3 Piece Enhance Shaman set bonus not extending Windfury Totem by 10 yards,2026-12-20T00:54:24Z,2026-12-20T00:54:24Z,1,12,0,False
-2456614,347,Constant premades in BGs when queueing solo,2026-12-20T00:55:28Z,2026-12-23T05:32:58Z,69,446,42,False
+2456614,347,Constant premades in BGs when queueing solo,2026-12-20T00:55:28Z,2026-12-23T09:12:27Z,70,504,42,False
 2456615,347,PvP is at risk of dying once mark demand dries up and idea to fix it,2026-12-20T00:56:08Z,2026-12-20T02:17:57Z,9,173,4,False
 2456616,347,"Blizzard, don't make game easier. Increase the Vanilla feeling. Let us enjoy the leveling",2026-12-20T00:56:17Z,2026-12-20T01:11:23Z,3,56,1,False
 2456617,347,Save the game revert stamina changes,2026-12-20T00:57:17Z,2026-12-20T01:13:38Z,4,84,7,False
@@ -15128,7 +15128,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456634,347,Why is there a 200ms lag in forever,2026-12-20T01:30:25Z,2026-12-20T01:30:25Z,1,21,0,False
 2456636,347,1 hour horde bg ques on saturday night,2026-12-20T01:34:25Z,2026-12-20T01:36:57Z,3,49,1,False
 2456637,347,Don't bother!,2026-12-20T01:35:06Z,2026-12-20T01:35:06Z,1,46,0,False
-2456639,347,It's time to nerf the ZF farm,2026-12-20T01:38:44Z,2026-12-23T07:19:08Z,126,3173,215,False
+2456639,347,It's time to nerf the ZF farm,2026-12-20T01:38:44Z,2026-12-23T07:19:08Z,126,3226,219,False
 2456640,347,End game with horizontal progression,2026-12-20T01:39:57Z,2026-12-22T22:01:09Z,98,1209,50,False
 2456641,347,Critter Carrier single use?!?!,2026-12-20T01:43:21Z,2026-12-20T18:23:06Z,3,57,3,False
 2456642,347,Warlock ezmode?,2026-12-20T01:44:01Z,2026-12-20T03:10:39Z,5,127,1,False
@@ -15207,7 +15207,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456751,347,WoW Forever has ended my Blizzard Fandom,2026-12-20T05:14:57Z,2026-12-20T09:03:34Z,9,458,24,False
 2456752,347,I so enjoy Blizzard promoting toxic behaviour,2026-12-20T05:20:35Z,2026-12-21T17:57:19Z,40,727,49,False
 2456754,347,Request: Create A Separate PvP Forum,2026-12-20T05:28:34Z,2026-12-21T07:04:30Z,87,674,72,False
-2456755,347,MoP Is the key to a true WoW forever,2026-12-20T05:29:04Z,2026-12-20T13:00:32Z,61,595,44,False
+2456755,347,MoP Is the key to a true WoW forever,2026-12-20T05:29:04Z,2026-12-23T10:00:43Z,61,689,49,False
 2456756,352,Learning to Ride Paladin bug,2026-12-20T05:29:05Z,2026-12-20T05:29:06Z,1,8,0,False
 2456758,347,Gnomish battle chicken,2026-12-20T05:30:50Z,2026-12-20T05:30:50Z,1,35,0,False
 2456760,347,Farholde quests cost me money,2026-12-20T05:36:47Z,2026-12-20T05:36:47Z,1,41,0,False
@@ -15236,7 +15236,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456793,352,Wow Forever Horde Premades,2026-12-20T07:27:56Z,2026-12-20T07:27:56Z,1,25,1,False
 2456794,348,Wow Forever- Ninja looter- Onyxia's Lair - Player: Flagged Ai<Mud>,2026-12-20T07:32:35Z,2026-12-20T07:32:35Z,1,51,0,False
 2456795,347,Single Difficulty Hard Raids,2026-12-20T07:33:36Z,2026-12-21T02:15:10Z,36,390,17,False
-2456797,347,World Buffs Are Out Of Control,2026-12-20T07:44:09Z,2026-12-22T19:34:56Z,159,2409,248,False
+2456797,347,World Buffs Are Out Of Control,2026-12-20T07:44:09Z,2026-12-23T10:37:56Z,160,2436,248,False
 2456799,347,Tier 0.5 bad luck protection,2026-12-20T07:47:16Z,2026-12-20T21:52:22Z,13,346,7,False
 2456800,347,PSA For Horde Traveling to Blackrock Mountain,2026-12-20T07:49:23Z,2026-12-20T07:49:24Z,1,83,1,False
 2456801,348,Over 50s - where are you?,2026-12-20T07:51:14Z,2026-12-21T08:34:06Z,3,119,4,False
@@ -15253,9 +15253,9 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2456817,347,Saying updates will slow the same as saying its over for Forever,2026-12-20T09:04:10Z,2026-12-20T09:04:10Z,1,70,3,False
 2456820,352,Feign Death is still completely broken,2026-12-20T09:14:31Z,2026-12-21T01:26:29Z,4,70,2,False
 2456821,348,[H][NA PVE] Enh Shaman LF Late Night West Coast guild,2026-12-20T09:19:08Z,2026-12-20T16:57:29Z,2,18,0,False
-2456822,347,R11 - PvP Mounts,2026-12-20T09:26:34Z,2026-12-23T04:14:06Z,22,652,21,False
+2456822,347,R11 - PvP Mounts,2026-12-20T09:26:34Z,2026-12-23T04:14:06Z,22,653,21,False
 2456823,352,Potential Abuse of Free Trial Accounts in WoW Forever,2026-12-20T09:33:50Z,2026-12-20T09:33:50Z,1,34,0,False
-2456824,352,Free Trial Summoning Assistants and Subscription Fairness,2026-12-20T09:39:59Z,2026-12-20T15:14:28Z,2,42,2,False
+2456824,352,Free Trial Summoning Assistants and Subscription Fairness,2026-12-20T09:39:59Z,2026-12-23T08:57:10Z,3,76,2,False
 2456825,347,WoW F designed to build Wotlk hype,2026-12-20T09:47:38Z,2026-12-21T03:08:26Z,15,485,23,False
 2456826,352,Rest Exp Not Applying to Kills,2026-12-20T09:50:29Z,2026-12-20T09:50:29Z,1,19,0,False
 2456828,347,Fire blast/ice lance,2026-12-20T10:03:24Z,2026-12-20T22:16:43Z,5,118,3,False
@@ -15492,7 +15492,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457220,352,DC and stuck on server load screen,2026-12-20T22:25:04Z,2026-12-20T22:25:04Z,1,13,2,False
 2457222,347,Blizz needs to add game time for all these ddos down time days. game is unloggable & unplayable,2026-12-20T22:25:26Z,2026-12-20T22:25:27Z,1,32,0,False
 2457223,352,Arcane Missles,2026-12-20T22:26:59Z,2026-12-21T04:55:16Z,3,48,2,False
-2457226,347,"Blizzard, PvP Battleground queues need a serious look urgently",2026-12-20T22:29:28Z,2026-12-22T18:23:36Z,18,522,25,False
+2457226,347,"Blizzard, PvP Battleground queues need a serious look urgently",2026-12-20T22:29:28Z,2026-12-23T09:13:11Z,19,579,25,False
 2457227,347,No bugs to experience,2026-12-20T22:30:06Z,2026-12-20T22:30:06Z,1,15,0,False
 2457228,347,"Okay since the servers are down, I had an idea",2026-12-20T22:31:32Z,2026-12-20T22:31:32Z,1,41,0,False
 2457230,352,Scourge of The Downs quest doesnt share,2026-12-20T22:36:11Z,2026-12-20T23:28:38Z,2,14,0,False
@@ -15543,7 +15543,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457358,347,Quality of life - Forever,2026-12-21T01:16:57Z,2026-12-21T01:47:31Z,4,57,1,False
 2457360,347,Queue BGs anywhere in world,2026-12-21T01:19:51Z,2026-12-21T03:56:44Z,8,106,4,False
 2457361,352,Dodging in PVE,2026-12-21T01:20:36Z,2026-12-21T01:20:36Z,1,14,0,False
-2457368,347,World buffs ruin the game,2026-12-21T01:25:37Z,2026-12-23T04:42:40Z,210,3049,353,False
+2457368,347,World buffs ruin the game,2026-12-21T01:25:37Z,2026-12-23T10:30:21Z,211,3064,354,False
 2457369,352,Summon Charger missing after Judgment and Redemption (VEGETA BEKHOUSE - OCEANIC),2026-12-21T01:25:48Z,2026-12-21T01:25:49Z,1,7,0,False
 2457371,347,Herbing feels pointless,2026-12-21T01:28:16Z,2026-12-21T02:11:43Z,9,154,1,False
 2457373,347,Just go ahead and add Wow Token in,2026-12-21T01:35:27Z,2026-12-21T01:50:11Z,12,148,22,False
@@ -15586,8 +15586,8 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457423,352,Tracked Reputation Overrides Experience Bar When Entering a Battleground,2026-12-21T03:00:18Z,2026-12-21T03:00:18Z,1,8,0,False
 2457424,347,PVP is finished unless rank points are changed,2026-12-21T03:02:33Z,2026-12-21T03:51:37Z,4,218,3,False
 2457426,347,More loot for the new dungeons?,2026-12-21T03:09:46Z,2026-12-21T03:09:46Z,1,38,0,False
-2457427,352,Pet Bug on Nythus,2026-12-21T03:11:20Z,2026-12-21T03:11:20Z,1,10,0,False
-2457430,347,Lower epic riding cost,2026-12-21T03:18:09Z,2026-12-23T03:04:40Z,223,2959,264,False
+2457427,352,Pet Bug on Nythus,2026-12-21T03:11:20Z,2026-12-23T10:05:05Z,2,33,0,False
+2457430,347,Lower epic riding cost,2026-12-21T03:18:09Z,2026-12-23T03:04:40Z,223,2963,264,False
 2457431,352,Gamepad warlock pop out menu and unable to remove lower ranked pet spells from action bar,2026-12-21T03:23:14Z,2026-12-21T03:23:14Z,1,9,0,False
 2457434,352,Stop constant layer switching,2026-12-21T03:29:25Z,2026-12-21T03:29:26Z,1,30,0,False
 2457435,347,Player profession training,2026-12-21T03:30:12Z,2026-12-21T03:30:12Z,1,17,0,False
@@ -15663,7 +15663,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457532,347,"Can Confirm, PVP Queues Bugged (and cooked)",2026-12-21T08:03:00Z,2026-12-21T08:11:31Z,4,139,2,False
 2457533,347,"Healthstones, bandages and early healing potions",2026-12-21T08:07:21Z,2026-12-21T08:07:21Z,1,50,0,False
 2457534,347,"Where is the ""Forever"" in WoW: Forever?",2026-12-21T08:25:00Z,2026-12-22T11:22:05Z,49,1055,133,False
-2457535,347,Wow Token Petition,2026-12-21T08:28:04Z,2026-12-23T06:50:03Z,254,3379,710,False
+2457535,347,Wow Token Petition,2026-12-21T08:28:04Z,2026-12-23T10:42:16Z,256,3405,711,False
 2457536,347,Alliance solo PVP experience is miserable and unplayable,2026-12-21T08:32:19Z,2026-12-21T09:27:41Z,7,218,1,False
 2457538,347,Raids felt way better before the latest nerf,2026-12-21T08:44:55Z,2026-12-21T12:01:20Z,3,149,3,False
 2457541,347,Redistribute Scholo loots,2026-12-21T08:55:51Z,2026-12-22T12:51:22Z,7,352,0,False
@@ -15710,7 +15710,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457597,347,Watching my friends list slowly turn grey feels like reliving a familiar yet heartbreaking all over again,2026-12-21T12:39:11Z,2026-12-22T10:34:09Z,19,671,32,False
 2457598,347,Buff Hunter or Nerf Hybid classes,2026-12-21T12:47:12Z,2026-12-21T20:19:00Z,28,429,33,False
 2457599,347,I want GKP,2026-12-21T12:55:41Z,2026-12-21T13:00:45Z,4,96,1,False
-2457600,348,[H][PvE] <Dawning> Recruiting DPS/Tanks for Tues/Thurs Raiding,2026-12-21T12:56:40Z,2026-12-23T04:28:08Z,2,40,0,False
+2457600,348,[H][PvE] <Dawning> Recruiting DPS/Tanks for Tues/Thurs Raiding,2026-12-21T12:56:40Z,2026-12-23T04:28:08Z,2,42,0,False
 2457601,347,Why no sky elf warmount,2026-12-21T13:01:54Z,2026-12-21T13:02:38Z,2,51,0,False
 2457603,347,Impressions from a Lv.60 PvP server Warlock,2026-12-21T13:08:20Z,2026-12-21T13:08:20Z,1,71,0,False
 2457604,352,WF Totem unaffected by Spiritcaller 3 set bonus,2026-12-21T13:12:39Z,2026-12-21T13:12:39Z,1,13,0,False
@@ -15748,10 +15748,10 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457646,352,Loot tables,2026-12-21T14:41:36Z,2026-12-21T14:41:36Z,1,19,1,False
 2457648,347,Vertical Growth Versus Horizontal Growth,2026-12-21T14:41:48Z,2026-12-21T14:41:48Z,1,20,1,False
 2457649,347,Why are Hybrids Higher DPS than Mage in PvE Single Target?,2026-12-21T14:42:21Z,2026-12-21T20:24:46Z,14,349,4,False
-2457650,347,Wasn't Forever supposed to be SoCiAl JoUrNeY?,2026-12-21T14:42:40Z,2026-12-23T07:55:04Z,105,1743,181,False
+2457650,347,Wasn't Forever supposed to be SoCiAl JoUrNeY?,2026-12-21T14:42:40Z,2026-12-23T09:58:11Z,110,1846,199,False
 2457651,347,"It's the little things - Mage, Ice Lance",2026-12-21T14:47:59Z,2026-12-21T14:50:58Z,2,46,1,False
 2457652,347,Please give us popular item model appearance items,2026-12-21T14:48:40Z,2026-12-21T14:48:40Z,1,30,0,False
-2457654,347,Why can't wolves learn claw?,2026-12-21T14:55:21Z,2026-12-23T04:44:12Z,38,314,26,False
+2457654,347,Why can't wolves learn claw?,2026-12-21T14:55:21Z,2026-12-23T04:44:12Z,38,315,26,False
 2457655,347,On the Topic of WoW Tokens as a heavy WoW Token buyer,2026-12-21T15:01:55Z,2026-12-21T15:46:15Z,4,78,7,False
 2457656,347,"Using the cheapest crit elixir feels bad, but makes sense",2026-12-21T15:03:09Z,2026-12-21T17:40:13Z,6,151,2,False
 2457657,347,Give us more ways to farm tier 0,2026-12-21T15:05:19Z,2026-12-21T20:47:30Z,7,151,2,False
@@ -15798,7 +15798,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457721,347,Leave the multibillion dollar indie company alone!,2026-12-21T16:17:00Z,2026-12-21T18:05:52Z,5,110,8,False
 2457728,347,Please no WoW Token,2026-12-21T16:22:56Z,2026-12-21T16:22:56Z,1,13,0,False
 2457729,347,Cat form feral charge is terrible,2026-12-21T16:23:06Z,2026-12-21T16:23:06Z,1,43,0,False
-2457730,347,What's your progress!,2026-12-21T16:24:06Z,2026-12-23T06:54:19Z,21,208,8,False
+2457730,347,What's your progress!,2026-12-21T16:24:06Z,2026-12-23T06:54:19Z,21,210,8,False
 2457734,347,Can't Wait to Play,2026-12-21T16:25:03Z,2026-12-21T16:30:37Z,2,39,1,False
 2457735,347,Blacksmithing Needs a Rework: (suggestions),2026-12-21T16:26:02Z,2026-12-21T16:37:27Z,3,53,4,False
 2457737,347,Bye bye Retail Randys,2026-12-21T16:27:53Z,2026-12-21T16:48:53Z,3,138,2,False
@@ -15813,7 +15813,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457768,347,Give my incubus his whip!,2026-12-21T16:40:53Z,2026-12-21T16:40:53Z,1,28,1,False
 2457769,347,Alliance solo queue vs premades,2026-12-21T16:40:57Z,2026-12-21T16:43:01Z,2,43,1,False
 2457780,347,No Realms are currently Available?,2026-12-21T16:44:51Z,2026-12-21T16:44:51Z,1,14,1,False
-2457782,347,Deadgame that didnt take long,2026-12-21T16:45:22Z,2026-12-23T03:57:12Z,122,1533,132,False
+2457782,347,Deadgame that didnt take long,2026-12-21T16:45:22Z,2026-12-23T03:57:12Z,122,1540,132,False
 2457786,347,Pricing for the level 60 boost item?,2026-12-21T16:46:38Z,2026-12-21T18:28:26Z,8,229,1,False
 2457801,347,PVP Layer Abusers,2026-12-21T16:53:22Z,2026-12-21T17:31:27Z,3,87,2,False
 2457809,347,Revert the Stamina Buffs,2026-12-21T16:56:04Z,2026-12-21T22:14:52Z,45,493,24,False
@@ -15873,7 +15873,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457890,347,Rooted every time i touch a druid,2026-12-21T18:49:34Z,2026-12-22T04:17:33Z,59,694,39,False
 2457891,352,Sul'thaze the Lasher discrepancy,2026-12-21T18:51:30Z,2026-12-21T18:59:31Z,3,20,0,False
 2457892,347,Thank you Blizzard,2026-12-21T18:53:21Z,2026-12-22T14:58:30Z,9,167,3,False
-2457893,347,Mage Tuning Incoming - December 22,2026-12-21T18:54:02Z,2026-12-23T07:29:51Z,686,58500,1371,False
+2457893,347,Mage Tuning Incoming - December 22,2026-12-21T18:54:02Z,2026-12-23T07:29:51Z,686,58941,1389,False
 2457894,347,Victory Rush,2026-12-21T18:55:26Z,2026-12-22T05:03:45Z,22,267,13,False
 2457895,347,"Why is the WoW Token fine for retail and WOTLK Classic, but not Forever?",2026-12-21T18:58:24Z,2026-12-21T21:13:41Z,13,193,20,False
 2457898,347,Frostfire Bolt still so bad,2026-12-21T19:03:42Z,2026-12-21T19:10:56Z,4,62,0,False
@@ -15884,7 +15884,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457905,347,Hybrid tax doesnt exist,2026-12-21T19:16:03Z,2026-12-21T20:49:46Z,28,219,13,False
 2457906,347,Disable buff countdown timer in cities and using flight path,2026-12-21T19:16:24Z,2026-12-21T19:16:24Z,1,16,1,False
 2457909,352,Feign Death,2026-12-21T19:17:16Z,2026-12-22T00:51:19Z,3,45,3,False
-2457912,347,Why does 10m Barrow Deeps drop only 1 item per boss with huge loot tables?,2026-12-21T19:20:35Z,2026-12-23T05:28:30Z,3,222,3,False
+2457912,347,Why does 10m Barrow Deeps drop only 1 item per boss with huge loot tables?,2026-12-21T19:20:35Z,2026-12-23T05:28:30Z,3,225,3,False
 2457913,347,Fix lock pets,2026-12-21T19:21:08Z,2026-12-21T21:46:01Z,11,78,8,False
 2457914,347,Clueless Devs as usual!,2026-12-21T19:21:16Z,2026-12-21T20:32:03Z,16,254,7,False
 2457915,347,Shadow priests and warlocks need a nerf,2026-12-21T19:21:37Z,2026-12-21T22:16:28Z,140,827,87,False
@@ -15897,7 +15897,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457923,347,Aquatic Form still bugged - Day 20,2026-12-21T19:29:09Z,2026-12-21T19:29:09Z,1,20,1,False
 2457924,347,Moonkin (Humanoid form),2026-12-21T19:29:30Z,2026-12-21T19:29:31Z,1,27,0,False
 2457925,347,Hybrids need more gear restrictions as they continue to outshine,2026-12-21T19:33:39Z,2026-12-21T19:41:59Z,3,36,0,False
-2457927,347,Don't raid? Then Forever has no endgame for you,2026-12-21T19:34:45Z,2026-12-22T23:45:02Z,151,2317,197,False
+2457927,347,Don't raid? Then Forever has no endgame for you,2026-12-21T19:34:45Z,2026-12-23T10:47:48Z,152,2372,197,False
 2457928,347,Mage Tuning (Hunter POV),2026-12-21T19:39:10Z,2026-12-21T20:07:44Z,10,146,5,False
 2457929,347,What's the f point of playing Hunter anymore?,2026-12-21T19:39:53Z,2026-12-21T23:59:45Z,16,471,22,False
 2457930,347,No WoW Token!,2026-12-21T19:42:58Z,2026-12-21T19:45:42Z,2,35,3,False
@@ -15907,7 +15907,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457935,347,How to instantly get people to resub,2026-12-21T19:46:14Z,2026-12-21T19:46:14Z,1,44,0,False
 2457936,347,"Where is the focus on the world, especially at 60?",2026-12-21T19:46:24Z,2026-12-22T10:22:38Z,19,319,22,False
 2457937,347,So is fire spec still going to be wand until you have enough mana for a scorch?,2026-12-21T19:47:12Z,2026-12-21T19:56:15Z,4,72,0,False
-2457940,347,R14 Weapons Needed to Be Buffed!,2026-12-21T19:50:40Z,2026-12-23T04:31:56Z,94,1538,93,False
+2457940,347,R14 Weapons Needed to Be Buffed!,2026-12-21T19:50:40Z,2026-12-23T04:31:56Z,94,1542,93,False
 2457941,347,Tank pally taunt,2026-12-21T19:52:30Z,2026-12-21T20:43:54Z,5,70,0,False
 2457942,347,Yet Another Hunter Feedback Thread,2026-12-21T19:52:31Z,2026-12-21T20:07:56Z,5,66,11,False
 2457943,347,Rated BGs?,2026-12-21T19:53:42Z,2026-12-21T20:50:24Z,6,42,0,False
@@ -15922,7 +15922,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457954,347,2 week ban for profanity but 1 day ban for game breaking bugg abuse and gold buying,2026-12-21T20:08:26Z,2026-12-22T23:51:07Z,320,2787,425,False
 2457956,347,Engineering: Remove or Enforce the specialization requirement,2026-12-21T20:12:52Z,2026-12-21T20:12:52Z,1,44,0,False
 2457957,352,Bag removal bug,2026-12-21T20:14:43Z,2026-12-21T20:14:44Z,1,12,0,False
-2457960,347,PVP Groups are using Addons and Sync to Cheat Premades against Solo Queuers,2026-12-21T20:19:52Z,2026-12-22T15:32:01Z,16,507,18,False
+2457960,347,PVP Groups are using Addons and Sync to Cheat Premades against Solo Queuers,2026-12-21T20:19:52Z,2026-12-23T10:10:51Z,19,673,25,False
 2457961,352,Slam⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀,2026-12-21T20:22:49Z,2026-12-21T20:52:35Z,3,20,3,False
 2457963,347,Holy Paladin needs more,2026-12-21T20:23:51Z,2026-12-21T21:21:52Z,11,81,4,False
 2457964,347,Horde RP-PVE DoA? Did I make a mistake rolling here?,2026-12-21T20:25:01Z,2026-12-22T00:56:31Z,12,158,2,False
@@ -15938,11 +15938,11 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457979,347,WoW Community is F Tier,2026-12-21T20:40:46Z,2026-12-21T20:43:55Z,4,72,1,False
 2457980,347,Latency in Major Cities,2026-12-21T20:46:04Z,2026-12-22T20:43:40Z,9,71,6,False
 2457981,347,Blacksmithing Leveling Costs vs. Other Professions,2026-12-21T20:48:57Z,2026-12-21T21:10:15Z,7,84,3,False
-2457984,347,Premades are ruining the game and its Blizzards fault,2026-12-21T20:52:16Z,2026-12-23T08:52:16Z,29,336,20,False
+2457984,347,Premades are ruining the game and its Blizzards fault,2026-12-21T20:52:16Z,2026-12-23T08:52:16Z,29,373,21,False
 2457985,352,Earth's Grasp,2026-12-21T20:53:01Z,2026-12-21T20:53:01Z,1,7,0,False
 2457986,352,Totems not inheriting player hit %,2026-12-21T20:56:50Z,2026-12-21T20:56:50Z,1,17,0,False
 2457987,347,Ode to the current Frost Mage Tragedy,2026-12-21T20:58:56Z,2026-12-22T05:34:07Z,24,245,17,False
-2457989,347,Dungeon Invites (Knock it off),2026-12-21T21:00:40Z,2026-12-23T07:00:37Z,149,2114,268,False
+2457989,347,Dungeon Invites (Knock it off),2026-12-21T21:00:40Z,2026-12-23T07:00:37Z,149,2120,268,False
 2457990,347,Introduce MMR to Battlegrounds,2026-12-21T21:00:50Z,2026-12-22T22:03:12Z,32,337,12,False
 2457991,347,Petition: Add Meaningful PvP Consequences to WoW Forever,2026-12-21T21:01:41Z,2026-12-21T21:22:51Z,9,109,5,False
 2457992,347,"If you are new and thinking about committing days of your time to WoW Forever, read this first",2026-12-21T21:03:03Z,2026-12-21T21:38:07Z,6,101,9,False
@@ -15950,7 +15950,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2457996,347,Fix Frost you cowards,2026-12-21T21:20:10Z,2026-12-22T18:54:00Z,73,771,42,False
 2457997,347,"Just remember, a little profanity? week silence. active RMT? nothing",2026-12-21T21:22:52Z,2026-12-22T00:50:43Z,86,520,71,False
 2457999,347,Economy Hold/Ban with no interaction?,2026-12-21T21:23:55Z,2026-12-21T21:37:11Z,4,53,0,False
-2458001,347,"Mages get buffed, Hunters get ignored",2026-12-21T21:30:44Z,2026-12-23T06:42:33Z,156,1717,142,False
+2458001,347,"Mages get buffed, Hunters get ignored",2026-12-21T21:30:44Z,2026-12-23T06:42:33Z,156,1723,142,False
 2458005,347,Easy Premade Fix,2026-12-21T21:34:03Z,2026-12-21T21:34:03Z,1,28,0,False
 2458007,347,"Why am i, how am i",2026-12-21T21:37:24Z,2026-12-21T21:37:24Z,1,19,0,False
 2458008,347,Blizz atleast stop dropping the ball on simplest crap,2026-12-21T21:37:36Z,2026-12-21T21:49:11Z,5,65,0,False
@@ -15988,7 +15988,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458059,347,Mage buffs too OP?,2026-12-21T22:41:36Z,2026-12-22T16:27:28Z,36,915,39,False
 2458060,347,Wow Forever and the rush to 60,2026-12-21T22:42:34Z,2026-12-21T22:49:19Z,2,64,1,False
 2458061,347,What is going on with fear?,2026-12-21T22:49:40Z,2026-12-21T22:49:40Z,1,45,3,False
-2458063,347,WoW Forever: A Failure or Work in Progress?,2026-12-21T22:50:36Z,2026-12-23T06:53:32Z,59,1133,81,False
+2458063,347,WoW Forever: A Failure or Work in Progress?,2026-12-21T22:50:36Z,2026-12-23T06:53:32Z,59,1141,81,False
 2458068,347,Any word on how long Forever PTR is going be down?,2026-12-21T22:55:39Z,2026-12-21T22:55:40Z,1,34,0,False
 2458069,347,Make Timbermaw spawn DYNAMIC,2026-12-21T22:58:07Z,2026-12-21T23:27:56Z,3,64,1,False
 2458125,348,"[NA] [PvE] [Horde] [Forever] <Hulu> 7/9 Barrow, 10/13 Hyjal - LF DPS & Healers for chill raid environment",2026-12-21T23:09:22Z,2026-12-22T18:50:19Z,2,48,0,False
@@ -16002,7 +16002,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458137,347,The State of Leveling from 50–60,2026-12-21T23:28:55Z,2026-12-22T00:21:41Z,12,214,7,False
 2458139,347,New feature quest bag,2026-12-21T23:34:01Z,2026-12-22T06:06:48Z,4,80,2,False
 2458140,347,"""There's nothing to do""",2026-12-21T23:37:14Z,2026-12-21T23:37:14Z,1,46,1,False
-2458141,347,Moms play this game too and we have something to say,2026-12-21T23:37:27Z,2026-12-23T07:51:28Z,93,2626,293,False
+2458141,347,Moms play this game too and we have something to say,2026-12-21T23:37:27Z,2026-12-23T10:08:40Z,95,2704,303,False
 2458142,347,Sync Queue,2026-12-21T23:37:30Z,2026-12-21T23:37:30Z,1,22,0,False
 2458145,347,These forums are trash,2026-12-21T23:42:16Z,2026-12-22T02:06:08Z,45,310,32,False
 2458146,347,"Nerf Auction House Flipping, Improve Gear, World Events",2026-12-21T23:42:29Z,2026-12-21T23:42:29Z,1,19,1,False
@@ -16076,7 +16076,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458241,347,Been unable to play for a week,2026-12-22T01:41:34Z,2026-12-22T02:40:37Z,13,136,6,False
 2458242,348,<Vordach> | Horde - PvE - NA-East,2026-12-22T01:42:17Z,2026-12-23T04:21:28Z,2,30,0,False
 2458246,352,Daze mechanic while mounted is bugged,2026-12-22T01:46:18Z,2026-12-22T01:46:18Z,1,14,0,False
-2458247,347,"May be a hot take, but WoW Forever could do something way different",2026-12-22T01:47:33Z,2026-12-23T07:31:19Z,35,669,38,False
+2458247,347,"May be a hot take, but WoW Forever could do something way different",2026-12-22T01:47:33Z,2026-12-23T07:31:19Z,35,677,38,False
 2458248,348,"If mages are allowed no instance farms, no one should have them",2026-12-22T01:49:33Z,2026-12-22T01:49:33Z,1,37,0,False
 2458249,347,LFG is busted,2026-12-22T01:49:34Z,2026-12-22T01:53:02Z,3,66,2,False
 2458251,347,Why is every mage farm nerfed but ZF remains?,2026-12-22T01:53:05Z,2026-12-22T21:13:25Z,43,1394,29,False
@@ -16105,7 +16105,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458286,347,Some of you are playing this game wrong,2026-12-22T02:47:53Z,2026-12-22T02:55:40Z,3,78,0,False
 2458288,347,Skinning/Leatherworking are bad,2026-12-22T02:49:29Z,2026-12-22T02:54:57Z,2,69,1,False
 2458292,347,Undo the Strider Kick/Aimed Shot nerf,2026-12-22T02:51:22Z,2026-12-22T03:23:20Z,12,80,3,False
-2458293,347,What a huge let down!,2026-12-22T02:54:10Z,2026-12-23T08:26:56Z,95,1282,76,False
+2458293,347,What a huge let down!,2026-12-22T02:54:10Z,2026-12-23T08:26:56Z,95,1330,76,False
 2458295,348,‡ The Ironcloaks ‡ Roleplay ‡ NA ‡ Alliance ‡,2026-12-22T02:57:08Z,2026-12-22T02:57:09Z,1,26,3,False
 2458298,347,Everything Easy = Dead Game,2026-12-22T02:59:30Z,2026-12-22T19:28:43Z,141,1634,238,False
 2458299,347,Fun thread: New specs ideas you can come up with!,2026-12-22T02:59:58Z,2026-12-22T03:01:15Z,2,29,1,False
@@ -16118,16 +16118,16 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458314,347,Immune to bleed / magic - tanking impact,2026-12-22T03:29:23Z,2026-12-22T06:22:40Z,7,150,3,False
 2458315,352,Transmog gun to bow shoots bullets not arrows,2026-12-22T03:37:20Z,2026-12-22T03:37:20Z,1,17,1,False
 2458317,347,I drop Alchemy table and I am layered shortly,2026-12-22T03:38:25Z,2026-12-22T06:49:53Z,5,231,12,False
-2458319,347,“Go Back to Retail”,2026-12-22T03:41:13Z,2026-12-23T06:24:34Z,110,1270,123,False
+2458319,347,“Go Back to Retail”,2026-12-22T03:41:13Z,2026-12-23T06:24:34Z,110,1275,123,False
 2458320,347,Is it ok to sell reserved character names?,2026-12-22T03:41:42Z,2026-12-22T03:59:59Z,4,118,1,False
 2458322,352,[Bug] Spirit of Aquementas unavailable as quest reward – It's Dangerous to Go Alone,2026-12-22T03:43:31Z,2026-12-22T03:43:32Z,1,10,0,False
 2458323,347,4 hordes for every alliance,2026-12-22T03:43:42Z,2026-12-22T04:20:44Z,4,147,0,False
 2458324,347,Doesn’t Token contradict the idea of a journey?,2026-12-22T03:44:25Z,2026-12-22T04:12:52Z,7,83,1,False
-2458326,347,Don't Buff Hunters,2026-12-22T03:50:20Z,2026-12-23T07:00:37Z,165,1480,379,False
+2458326,347,Don't Buff Hunters,2026-12-22T03:50:20Z,2026-12-23T07:00:37Z,165,1502,380,False
 2458327,347,Exploit early! Exploit often!,2026-12-22T03:53:17Z,2026-12-22T04:38:11Z,12,308,4,False
 2458330,347,Bring Classic-Style Death Knights & Reworked Demon Hunters to WoW Forever,2026-12-22T03:59:40Z,2026-12-22T20:59:05Z,64,547,35,False
 2458332,347,WSG BG barrier to entry - broken,2026-12-22T04:03:13Z,2026-12-22T05:47:12Z,8,149,7,False
-2458334,347,World Buffs in Battlegrounds,2026-12-22T04:07:50Z,2026-12-23T03:11:14Z,3,61,4,False
+2458334,347,World Buffs in Battlegrounds,2026-12-22T04:07:50Z,2026-12-23T03:11:14Z,3,62,4,False
 2458335,347,Who is selling at NPC price?,2026-12-22T04:11:03Z,2026-12-22T04:57:47Z,7,144,6,False
 2458336,347,Twinks? 10 chars,2026-12-22T04:12:13Z,2026-12-22T14:55:41Z,5,163,0,False
 2458337,347,Please allow one-way transfers from PvP to Normal,2026-12-22T04:17:39Z,2026-12-22T04:54:44Z,8,121,4,False
@@ -16139,25 +16139,25 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458343,352,"Duel spec broken hunter, lone wolf & savage rend not working",2026-12-22T04:34:52Z,2026-12-22T04:34:52Z,1,27,2,False
 2458344,347,Sleeping Bags,2026-12-22T04:35:10Z,2026-12-23T00:08:02Z,10,218,15,False
 2458345,347,Too many healers?,2026-12-22T04:39:27Z,2026-12-22T06:14:43Z,5,263,1,False
-2458348,347,Classic Era Already Exist,2026-12-22T04:51:13Z,2026-12-23T05:47:02Z,105,1259,140,False
+2458348,347,Classic Era Already Exist,2026-12-22T04:51:13Z,2026-12-23T10:40:22Z,106,1274,140,False
 2458350,347,Where Is the Old Destruction Warlock? The Loss of a Specialization's Identity,2026-12-22T04:52:38Z,2026-12-22T08:50:39Z,4,169,0,False
 2458352,355,Wow Forever RPPVP Dynasty guild breaking rules,2026-12-22T04:57:33Z,2026-12-22T04:57:34Z,1,30,0,False
 2458353,347,"SOD, Unironically, Did it Better",2026-12-22T04:58:56Z,2026-12-23T02:41:40Z,77,1233,108,False
 2458354,347,Advertising Gameplay Sabotage Premades,2026-12-22T05:00:51Z,2026-12-22T22:54:04Z,39,631,41,False
 2458355,347,I think raid lockouts are putting an end to raids and raid progression,2026-12-22T05:00:53Z,2026-12-22T05:00:54Z,1,51,0,False
 2458356,352,Shadow Priest AoE Reasonable Idea,2026-12-22T05:02:43Z,2026-12-22T05:02:43Z,1,20,0,False
-2458357,347,Reasonable Shadow Priest AoE,2026-12-22T05:04:32Z,2026-12-23T03:22:40Z,15,283,7,False
+2458357,347,Reasonable Shadow Priest AoE,2026-12-22T05:04:32Z,2026-12-23T03:22:40Z,15,284,7,False
 2458359,347,Mage feels underpowered,2026-12-22T05:06:55Z,2026-12-22T05:25:02Z,9,114,4,False
 2458360,348,Kill Stealing,2026-12-22T05:08:13Z,2026-12-22T17:16:57Z,2,68,0,False
 2458361,347,What if we are all wrong,2026-12-22T05:08:18Z,2026-12-22T06:22:51Z,16,311,8,False
-2458362,347,Hunter patch notes (wish list),2026-12-22T05:09:11Z,2026-12-23T06:41:51Z,79,971,72,False
+2458362,347,Hunter patch notes (wish list),2026-12-22T05:09:11Z,2026-12-23T06:41:51Z,79,974,72,False
 2458363,352,Wrack Appears to Not be Working as Described (Bugged?),2026-12-22T05:11:39Z,2026-12-22T05:11:39Z,1,18,0,False
 2458366,347,PvP Needs a Meaningful Reward System and a Place in the Game Economy,2026-12-22T05:20:39Z,2026-12-22T05:54:20Z,5,96,5,False
 2458368,352,Helcular's Rod,2026-12-22T05:22:14Z,2026-12-22T08:13:07Z,2,69,0,False
 2458369,347,Players who kick for not being at Dungeon want Summoning Stones!,2026-12-22T05:23:52Z,2026-12-22T05:23:52Z,1,74,0,False
 2458370,348,[NA][PVE][Alliance] Geared Prot Warrior LF Raiding Guild,2026-12-22T05:26:50Z,2026-12-22T05:26:50Z,1,15,0,False
 2458373,347,"Daze, Daze, Daze, Daze....ENOUGH!",2026-12-22T05:34:50Z,2026-12-22T05:52:00Z,8,201,6,False
-2458375,347,Remove taunt from judgement,2026-12-22T05:36:37Z,2026-12-23T08:02:26Z,43,664,69,False
+2458375,347,Remove taunt from judgement,2026-12-22T05:36:37Z,2026-12-23T08:02:26Z,43,678,69,False
 2458377,347,Thank You For Nerfing Mage Dungeon Farms,2026-12-22T05:41:06Z,2026-12-22T05:41:06Z,1,93,1,False
 2458378,347,Raising weapon skill?,2026-12-22T05:50:56Z,2026-12-22T06:06:38Z,5,86,7,False
 2458379,348,Worst version of Holy Paladin of all time,2026-12-22T05:52:46Z,2026-12-22T05:52:46Z,1,28,0,False
@@ -16184,7 +16184,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458410,347,"It's a bit early, but",2026-12-22T08:23:36Z,2026-12-22T09:44:01Z,6,180,10,False
 2458411,347,Can't PvP as Alliance,2026-12-22T08:25:01Z,2026-12-22T08:25:01Z,1,125,0,False
 2458412,347,Why am i constantly getting matched with premades when solo queing,2026-12-22T08:33:38Z,2026-12-22T08:33:38Z,1,87,1,False
-2458413,347,PvP is the True endgame,2026-12-22T08:45:46Z,2026-12-23T04:43:16Z,38,502,47,False
+2458413,347,PvP is the True endgame,2026-12-22T08:45:46Z,2026-12-23T04:43:16Z,38,506,47,False
 2458417,347,WoW Forever Hardcore should have battlegrounds,2026-12-22T09:01:20Z,2026-12-22T10:52:18Z,2,115,1,False
 2458418,347,"Hey, you. Big Gamer, Level 60 and all that. What now?",2026-12-22T09:05:35Z,2026-12-22T19:01:15Z,46,949,49,False
 2458420,347,Forever Mage Clunkiness and Why - PLZ FIX,2026-12-22T09:12:04Z,2026-12-22T09:12:04Z,1,68,0,False
@@ -16196,7 +16196,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458426,347,Looking for a NA alliance pvp focused guild,2026-12-22T10:30:51Z,2026-12-22T10:30:51Z,1,27,0,False
 2458427,347,"R14 weapon + PvP Rings, Necks, Cloaks",2026-12-22T10:32:20Z,2026-12-22T10:39:53Z,4,162,0,False
 2458429,347,"When Honor Capped, What Then?",2026-12-22T10:49:59Z,2026-12-22T21:04:29Z,18,406,61,False
-2458431,347,Fix the dammn BG queue issue...please,2026-12-22T11:21:31Z,2026-12-22T19:39:23Z,22,425,21,False
+2458431,347,Fix the dammn BG queue issue...please,2026-12-22T11:21:31Z,2026-12-23T09:47:29Z,27,534,33,False
 2458432,347,Make Azeroth Commerce Authority items BoA,2026-12-22T11:29:54Z,2026-12-22T12:46:43Z,2,91,2,False
 2458435,347,Just hit 57. Haven't run a single dungeon at my level. Having fun!,2026-12-22T12:05:56Z,2026-12-22T19:34:51Z,30,1007,48,False
 2458436,347,World Buffs should not affect BGs,2026-12-22T12:06:32Z,2026-12-22T12:13:40Z,3,76,2,False
@@ -16212,7 +16212,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458452,347,HA! Blizz confirmed no wow token coming,2026-12-22T13:32:49Z,2026-12-22T16:17:15Z,31,513,30,False
 2458453,347,Consumables Healing,2026-12-22T13:36:20Z,2026-12-22T13:36:21Z,1,42,0,False
 2458454,347,Wow Forever Hardcore - BG enabled,2026-12-22T13:45:26Z,2026-12-22T13:47:20Z,2,45,0,False
-2458455,347,Hunters at well of sorrows are a great example,2026-12-22T13:46:32Z,2026-12-23T05:19:45Z,5,231,6,False
+2458455,347,Hunters at well of sorrows are a great example,2026-12-22T13:46:32Z,2026-12-23T05:19:45Z,5,234,6,False
 2458456,348,[A] PvP Chad Hunter LF Guild,2026-12-22T13:46:57Z,2026-12-22T13:46:57Z,1,20,0,False
 2458457,347,Dungeon EXP Post getting removed from reddit,2026-12-22T13:52:36Z,2026-12-22T16:52:58Z,29,321,29,False
 2458461,347,Release Ranked seasonal Arena,2026-12-22T13:56:10Z,2026-12-23T02:31:34Z,10,106,8,False
@@ -16221,12 +16221,12 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458491,347,Phased from sleeping bag,2026-12-22T14:03:51Z,2026-12-22T14:04:49Z,3,39,2,False
 2458498,347,Turn Off WBuffs in BGs,2026-12-22T14:06:46Z,2026-12-22T14:06:46Z,1,49,2,False
 2458499,347,What changes haven’t been botched?,2026-12-22T14:07:23Z,2026-12-22T16:36:18Z,8,108,6,False
-2458513,355,Please buff current r12/13/14 gears n weapons,2026-12-22T14:20:21Z,2026-12-22T14:20:21Z,1,27,0,False
+2458513,355,Please buff current r12/13/14 gears n weapons,2026-12-22T14:20:21Z,2026-12-22T14:20:21Z,1,28,0,False
 2458514,352,Ban Battle Ground Pre-Made Add-Ons,2026-12-22T14:22:22Z,2026-12-22T14:22:22Z,1,38,0,False
 2458515,352,Gnome costume only works in gadget,2026-12-22T14:26:17Z,2026-12-22T14:26:17Z,1,17,0,False
 2458516,347,Taking a Break,2026-12-22T14:26:59Z,2026-12-22T14:26:59Z,1,50,1,False
 2458517,347,Talk about WoW being down,2026-12-22T14:33:33Z,2026-12-22T14:33:33Z,1,41,1,False
-2458518,347,I miss retail,2026-12-22T14:34:11Z,2026-12-23T06:37:39Z,110,1540,145,False
+2458518,347,I miss retail,2026-12-22T14:34:11Z,2026-12-23T06:37:39Z,110,1554,145,False
 2458519,347,Constructive Feedback: Making Smite Priest DPS Viable in Raids,2026-12-22T14:36:03Z,2026-12-22T17:34:49Z,6,97,3,False
 2458520,347,Glad Alliance finally gave up,2026-12-22T14:44:01Z,2026-12-22T15:25:34Z,25,461,11,False
 2458521,347,How much does the rank point cap increase this week?,2026-12-22T14:44:08Z,2026-12-22T14:51:18Z,2,69,0,False
@@ -16235,7 +16235,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458528,347,Give us more ways to farm tier 0,2026-12-22T15:03:36Z,2026-12-22T16:17:17Z,5,127,6,False
 2458530,347,Silly Wishlist #2,2026-12-22T15:06:21Z,2026-12-22T16:29:08Z,4,43,1,False
 2458533,347,Gold Farm removal when it isn't exploiting bugged enemies,2026-12-22T15:07:40Z,2026-12-22T15:13:12Z,2,66,0,False
-2458536,347,WHAT THE? Scholomance is a MISERABLE experience!,2026-12-22T15:09:01Z,2026-12-23T07:47:40Z,142,3044,133,False
+2458536,347,WHAT THE? Scholomance is a MISERABLE experience!,2026-12-22T15:09:01Z,2026-12-23T10:18:23Z,143,3131,133,False
 2458537,347,When are Hawks being nerfed?,2026-12-22T15:09:40Z,2026-12-22T15:49:38Z,15,270,6,False
 2458539,347,RMT and bans,2026-12-22T15:10:44Z,2026-12-23T02:39:36Z,18,356,8,False
 2458540,347,Why is there no horizontal progression in WoW Forever? Because of Blizzard,2026-12-22T15:10:45Z,2026-12-22T15:51:30Z,9,151,5,False
@@ -16243,16 +16243,16 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458544,347,World buffs are probably bad for the game,2026-12-22T15:15:42Z,2026-12-22T15:38:04Z,22,228,30,False
 2458545,347,Shadow Priest tier 1 isn't really worth getting,2026-12-22T15:16:37Z,2026-12-22T19:00:27Z,17,313,13,False
 2458546,347,Prestige Idea: Make an alt without needing an alt,2026-12-22T15:17:21Z,2026-12-22T15:29:07Z,7,75,2,False
-2458548,352,Hunter Pets and Hawks Bugged,2026-12-22T15:20:02Z,2026-12-23T02:56:42Z,8,109,11,False
+2458548,352,Hunter Pets and Hawks Bugged,2026-12-22T15:20:02Z,2026-12-23T02:56:42Z,8,110,11,False
 2458549,347,Guild-found,2026-12-22T15:21:32Z,2026-12-22T16:35:53Z,8,105,2,False
 2458550,347,WoW Forever Beta is more true then it is not,2026-12-22T15:22:52Z,2026-12-22T15:25:13Z,2,32,0,False
-2458554,347,Unsubbed..here we are,2026-12-22T15:31:21Z,2026-12-23T05:49:20Z,43,634,56,False
-2458555,347,Please add more ways to make gold in the game,2026-12-22T15:37:14Z,2026-12-23T03:16:34Z,31,504,23,False
+2458554,347,Unsubbed..here we are,2026-12-22T15:31:21Z,2026-12-23T05:49:20Z,43,640,56,False
+2458555,347,Please add more ways to make gold in the game,2026-12-22T15:37:14Z,2026-12-23T03:16:34Z,31,506,23,False
 2458556,347,Off with you broken tooth campers,2026-12-22T15:40:25Z,2026-12-22T16:50:15Z,25,336,26,False
 2458557,352,Cho'Rush in dire maul north can be sapped,2026-12-22T15:40:43Z,2026-12-22T23:23:43Z,3,103,0,False
 2458558,347,Enhance rework,2026-12-22T15:40:59Z,2026-12-22T17:11:55Z,11,146,7,False
 2458559,347,"Server Up, leave forums",2026-12-22T15:43:11Z,2026-12-22T15:47:41Z,2,58,3,False
-2458560,347,Fix Spell Haste,2026-12-22T15:44:35Z,2026-12-23T07:50:38Z,14,230,6,False
+2458560,347,Fix Spell Haste,2026-12-22T15:44:35Z,2026-12-23T07:50:38Z,14,244,6,False
 2458561,347,Funny herb story,2026-12-22T15:45:36Z,2026-12-22T17:03:52Z,4,88,3,False
 2458563,347,Skyborn Moonkin form,2026-12-22T15:46:48Z,2026-12-22T15:53:17Z,3,63,1,False
 2458564,347,What should I spend honor on?,2026-12-22T15:47:23Z,2026-12-22T15:47:23Z,1,31,1,False
@@ -16264,13 +16264,13 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458575,348,"H, Normal, Healer LF Raid Guild",2026-12-22T16:09:11Z,2026-12-22T20:43:50Z,2,21,0,False
 2458580,347,Bug report Stormwind,2026-12-22T16:11:03Z,2026-12-22T16:14:11Z,3,35,0,False
 2458584,347,"Holy hell people, if you join a raid be somewhat close to entrance",2026-12-22T16:15:33Z,2026-12-22T16:46:27Z,14,234,5,False
-2458585,347,Dad Tokens,2026-12-22T16:16:15Z,2026-12-23T06:05:07Z,35,613,40,False
+2458585,347,Dad Tokens,2026-12-22T16:16:15Z,2026-12-23T06:05:07Z,35,617,44,False
 2458586,347,Biome and enemy types items,2026-12-22T16:25:28Z,2026-12-22T16:25:29Z,1,15,0,False
 2458587,352,Profession Layering Bug,2026-12-22T16:26:25Z,2026-12-22T16:26:25Z,1,16,0,False
 2458588,352,Alianware keyboard,2026-12-22T16:28:56Z,2026-12-22T16:45:59Z,3,18,0,False
 2458589,347,Cosmetic only items,2026-12-22T16:30:02Z,2026-12-22T16:46:11Z,5,44,5,False
 2458590,347,Alliance solo pvp players are doomed this week,2026-12-22T16:31:47Z,2026-12-22T16:31:47Z,1,78,1,False
-2458591,347,Rank 11 Mount - No option for the Skyborne,2026-12-22T16:33:28Z,2026-12-23T08:40:13Z,5,137,1,False
+2458591,347,Rank 11 Mount - No option for the Skyborne,2026-12-22T16:33:28Z,2026-12-23T08:40:13Z,5,174,1,False
 2458592,347,Just sell me a dungeon guide already,2026-12-22T16:35:03Z,2026-12-22T18:53:52Z,19,266,28,False
 2458594,347,Field of honor: week 8,2026-12-22T16:35:57Z,2026-12-23T02:39:41Z,2,256,1,False
 2458596,347,Still Facing Premades 90% of the Time,2026-12-22T16:41:37Z,2026-12-22T16:41:37Z,1,52,3,False
@@ -16294,16 +16294,16 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458631,352,Matched with premades when soloing queing,2026-12-22T17:23:07Z,2026-12-22T17:23:07Z,1,32,0,False
 2458632,347,"Now I understand why it's called ""Forever""",2026-12-22T17:24:50Z,2026-12-22T17:24:50Z,1,55,0,False
 2458635,347,Buff Protection Warrior Threat,2026-12-22T17:33:03Z,2026-12-22T17:39:52Z,2,53,1,False
-2458636,347,Horde PvP Queue times,2026-12-22T17:34:11Z,2026-12-23T00:29:40Z,27,465,13,False
-2458637,347,Insane that you're letting Battlegrounds exist like this,2026-12-22T17:35:00Z,2026-12-23T05:14:53Z,136,1494,156,False
+2458636,347,Horde PvP Queue times,2026-12-22T17:34:11Z,2026-12-23T09:49:38Z,34,619,18,False
+2458637,347,Insane that you're letting Battlegrounds exist like this,2026-12-22T17:35:00Z,2026-12-23T05:14:53Z,136,1497,156,False
 2458638,347,Why do warlocks have Curse of Tongues,2026-12-22T17:35:15Z,2026-12-22T19:05:34Z,9,224,2,False
 2458641,352,How Much Can I Pay You For Less Populated Layers?,2026-12-22T17:38:50Z,2026-12-22T17:38:50Z,1,23,0,False
-2458642,347,Major nerf to oils and chili?,2026-12-22T17:43:15Z,2026-12-23T03:41:20Z,75,1742,105,False
+2458642,347,Major nerf to oils and chili?,2026-12-22T17:43:15Z,2026-12-23T03:41:20Z,75,1769,105,False
 2458643,347,Which week will Rank 14 be achievable,2026-12-22T17:48:17Z,2026-12-22T17:48:17Z,1,56,0,False
-2458644,347,WoW Forever needs a gameplay loop worth logging in for,2026-12-22T17:48:19Z,2026-12-23T02:36:45Z,31,422,37,False
+2458644,347,WoW Forever needs a gameplay loop worth logging in for,2026-12-22T17:48:19Z,2026-12-23T10:31:58Z,33,464,42,False
 2458645,347,"Utility Tax, not Hybrid Tax",2026-12-22T17:51:33Z,2026-12-22T18:57:18Z,10,155,7,False
 2458646,347,AB alliance still just as bad when it isn't call to arms,2026-12-22T17:55:21Z,2026-12-22T18:17:05Z,7,89,2,False
-2458647,347,You guys missed with the week 8 quest,2026-12-22T17:57:25Z,2026-12-23T06:13:22Z,46,981,29,False
+2458647,347,You guys missed with the week 8 quest,2026-12-22T17:57:25Z,2026-12-23T06:13:22Z,46,994,29,False
 2458648,347,Warrior stilll easily trivialized in pvp,2026-12-22T17:58:58Z,2026-12-22T22:36:14Z,88,568,81,False
 2458649,347,Rogue + econemy legacy talent = still bugged?,2026-12-22T17:59:22Z,2026-12-22T22:36:06Z,18,228,3,False
 2458650,347,Can Mages get a bag for our scrolls?,2026-12-22T18:00:15Z,2026-12-22T20:44:44Z,13,255,12,False
@@ -16313,11 +16313,11 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458656,352,Legacy point bug,2026-12-22T18:24:45Z,2026-12-22T18:27:51Z,2,23,1,False
 2458657,347,Gurubashi for weekly PVP really?,2026-12-22T18:26:52Z,2026-12-22T18:50:33Z,13,196,4,False
 2458659,347,BG Rewards,2026-12-22T18:31:12Z,2026-12-22T18:31:12Z,1,30,1,False
-2458662,347,Dire Maul Tribute has been nerfed - Cho is now CC immune,2026-12-22T18:35:16Z,2026-12-23T02:49:09Z,57,1783,69,False
+2458662,347,Dire Maul Tribute has been nerfed - Cho is now CC immune,2026-12-22T18:35:16Z,2026-12-23T02:49:09Z,57,1799,69,False
 2458663,347,Day 3 Of Asking For Starsurge,2026-12-22T18:35:44Z,2026-12-22T18:35:44Z,1,25,1,False
 2458664,352,Conjure food rank 6 making odd amounts,2026-12-22T18:39:08Z,2026-12-23T04:33:35Z,2,24,0,False
 2458665,347,PvP/E Hot Takes,2026-12-22T18:40:11Z,2026-12-22T22:10:24Z,8,95,2,False
-2458667,347,"Forever Is Too Much Classic, Not Enough Plus",2026-12-22T18:42:35Z,2026-12-23T08:17:37Z,167,2130,434,False
+2458667,347,"Forever Is Too Much Classic, Not Enough Plus",2026-12-22T18:42:35Z,2026-12-23T09:01:28Z,168,2249,451,False
 2458669,347,Back to Era,2026-12-22T18:46:00Z,2026-12-22T23:45:46Z,38,601,57,False
 2458671,347,Thoughts on a PVP* Endgame Zone?,2026-12-22T18:49:04Z,2026-12-22T18:49:04Z,1,19,0,False
 2458673,348,(A) PVE NA [Lion Pride] Guild LFM [WED-THURS 7PM–10PM CST],2026-12-22T18:55:41Z,2026-12-22T18:55:41Z,1,12,0,False
@@ -16329,7 +16329,7 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458679,347,Disconnects all the time,2026-12-22T18:58:25Z,2026-12-22T18:58:25Z,1,26,0,False
 2458680,347,Can't login yet again (Ddos?),2026-12-22T18:58:28Z,2026-12-23T01:03:59Z,9,145,11,False
 2458681,347,Down Again - Comp Time,2026-12-22T18:58:35Z,2026-12-22T18:58:36Z,1,29,1,False
-2458685,347,Take what works from retail!,2026-12-22T18:59:49Z,2026-12-23T08:38:14Z,80,821,154,False
+2458685,347,Take what works from retail!,2026-12-22T18:59:49Z,2026-12-23T08:38:14Z,80,855,154,False
 2458686,347,Game is balanced around crybaby children on Reddit,2026-12-22T19:00:18Z,2026-12-22T19:00:18Z,1,48,0,False
 2458687,347,Mage Changes Feel Good So Far,2026-12-22T19:00:58Z,2026-12-22T19:16:43Z,2,90,1,False
 2458688,347,Logging into game server,2026-12-22T19:01:05Z,2026-12-22T19:03:18Z,2,27,0,False
@@ -16342,14 +16342,14 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458699,347,Hardcore will be an immediate failure with your east coast server daily crashes,2026-12-22T19:11:13Z,2026-12-22T20:43:52Z,7,205,4,False
 2458700,347,Bad manners: Signing up for dungeons that are across the world,2026-12-22T19:13:02Z,2026-12-23T00:12:18Z,84,810,93,False
 2458701,347,Fire Buffs great for late game but,2026-12-22T19:13:53Z,2026-12-22T19:13:53Z,1,30,0,False
-2458702,347,"Seriously, what do you want us doing for gold?",2026-12-22T19:14:33Z,2026-12-23T00:52:35Z,94,1477,169,False
+2458702,347,"Seriously, what do you want us doing for gold?",2026-12-22T19:14:33Z,2026-12-23T10:33:48Z,95,1527,170,False
 2458703,347,Is this just Horde afk in WSG week?,2026-12-22T19:16:01Z,2026-12-22T19:34:21Z,6,155,3,False
 2458704,347,WoW Tokens are bad because they would cause an inflationary effect on prices,2026-12-22T19:17:28Z,2026-12-22T23:40:22Z,13,91,5,False
 2458707,347,Garbage PvP Weekly,2026-12-22T19:18:36Z,2026-12-22T20:40:56Z,9,250,1,False
 2458710,352,Portals in Alterac Valley,2026-12-22T19:22:06Z,2026-12-22T19:22:07Z,1,14,0,False
 2458711,347,"This might be a bug, or it might be intentional",2026-12-22T19:23:21Z,2026-12-22T19:27:49Z,2,36,0,False
 2458713,347,Blizzard guts every semi-decent gold farm. What to do next,2026-12-22T19:28:52Z,2026-12-22T20:59:14Z,26,437,27,False
-2458714,347,This game is too 2004. Primitive,2026-12-22T19:30:47Z,2026-12-23T08:03:25Z,16,364,39,False
+2458714,347,This game is too 2004. Primitive,2026-12-22T19:30:47Z,2026-12-23T08:03:25Z,16,389,41,False
 2458715,347,Holy Paladin talent change suggestion,2026-12-22T19:33:35Z,2026-12-22T19:33:35Z,1,23,0,False
 2458716,347,Raid loot tables and BIS overlap and personal loot,2026-12-22T19:34:20Z,2026-12-22T19:34:21Z,1,25,0,False
 2458717,347,Where's the ban on mages who abused Shapers?,2026-12-22T19:36:00Z,2026-12-22T21:46:42Z,56,516,30,False
@@ -16379,19 +16379,19 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458752,352,"Another way the ""same price as before"" AH feature backfired",2026-12-22T20:49:13Z,2026-12-22T20:49:13Z,1,14,0,False
 2458753,347,PvP isnt fun... I dont want to HAVE to make a premade everytime i want to play the game,2026-12-22T20:49:36Z,2026-12-22T22:19:06Z,12,284,4,False
 2458754,347,Reason for Honor/Mark Caps?,2026-12-22T20:50:35Z,2026-12-22T20:58:42Z,3,40,1,False
-2458757,347,Hunter Design: No Confidence in Kris Zierhut,2026-12-22T20:55:43Z,2026-12-23T03:14:17Z,23,334,36,False
-2458758,347,WSG premade problem,2026-12-22T20:55:53Z,2026-12-23T05:45:35Z,7,177,1,False
+2458757,347,Hunter Design: No Confidence in Kris Zierhut,2026-12-22T20:55:43Z,2026-12-23T03:14:17Z,23,335,36,False
+2458758,347,WSG premade problem,2026-12-22T20:55:53Z,2026-12-23T05:45:35Z,7,179,1,False
 2458760,347,WoW Forever Classic Release Date?,2026-12-22T20:56:47Z,2026-12-22T20:56:47Z,1,33,0,False
 2458761,347,Dead Man's Plea (0.5 Quest) Been Bugged since SoD,2026-12-22T20:56:50Z,2026-12-22T20:56:51Z,1,39,0,False
-2458762,347,Please. Fix. BG. Q's,2026-12-22T20:58:29Z,2026-12-23T06:30:30Z,60,557,28,False
-2458766,347,Is this game fixable?,2026-12-22T21:10:24Z,2026-12-23T06:28:50Z,55,590,135,False
+2458762,347,Please. Fix. BG. Q's,2026-12-22T20:58:29Z,2026-12-23T10:08:34Z,62,632,28,False
+2458766,347,Is this game fixable?,2026-12-22T21:10:24Z,2026-12-23T06:28:50Z,55,596,135,False
 2458767,347,Where's the new stuff? What's going on?,2026-12-22T21:12:21Z,2026-12-22T21:35:18Z,3,98,3,False
 2458770,347,Buff PVP gear,2026-12-22T21:21:40Z,2026-12-22T21:21:40Z,1,50,0,False
 2458772,347,Rank Points by resources and flag captures,2026-12-22T21:30:40Z,2026-12-22T21:30:40Z,1,26,0,False
 2458773,347,Horde RP-PvP - LF someone to drop a Tailoring Loom,2026-12-22T21:30:50Z,2026-12-22T21:30:50Z,1,23,0,False
 2458774,352,Aspect of the wild not working,2026-12-22T21:34:28Z,2026-12-22T21:34:29Z,1,13,0,False
 2458776,347,Class balancing,2026-12-22T21:36:23Z,2026-12-22T22:14:42Z,2,92,0,False
-2458777,347,Im a healer. Only group told me 2 items are SR. I said I dont do that nonsense,2026-12-22T21:42:01Z,2026-12-23T08:01:29Z,26,928,32,False
+2458777,347,Im a healer. Only group told me 2 items are SR. I said I dont do that nonsense,2026-12-22T21:42:01Z,2026-12-23T08:01:29Z,26,969,33,False
 2458778,347,Rank Points and AV,2026-12-22T21:46:51Z,2026-12-22T21:55:59Z,4,65,8,False
 2458781,347,What's with the crafting time?,2026-12-22T21:54:05Z,2026-12-22T21:54:05Z,1,20,0,False
 2458782,347,"Hunters should have focus, not mana",2026-12-22T21:55:42Z,2026-12-22T22:15:24Z,7,120,1,False
@@ -16402,13 +16402,13 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458789,348,Looking for guild Alliance normal,2026-12-22T22:10:01Z,2026-12-23T03:43:27Z,2,20,1,False
 2458791,347,BGs are balanced!,2026-12-22T22:10:41Z,2026-12-22T22:10:41Z,1,61,0,False
 2458792,347,Whoever decided to remove spell power scaling from chili and shadow oils,2026-12-22T22:10:59Z,2026-12-23T01:55:59Z,14,435,18,False
-2458793,347,Not A Big Fan Of No Mob Tag Sharing,2026-12-22T22:12:09Z,2026-12-23T03:55:33Z,24,322,21,False
+2458793,347,Not A Big Fan Of No Mob Tag Sharing,2026-12-22T22:12:09Z,2026-12-23T03:55:33Z,24,323,21,False
 2458794,347,Please turn AV into something more than a Rep Farm,2026-12-22T22:13:19Z,2026-12-22T23:00:39Z,5,87,3,False
 2458795,352,Greathelm of the Collossus does not work,2026-12-22T22:14:12Z,2026-12-22T22:14:12Z,1,13,0,False
 2458796,347,Grinding your life away while Blizzard waits to flip the WoW Token switch,2026-12-22T22:14:27Z,2026-12-22T22:45:29Z,5,164,8,False
-2458797,347,Lack of PVP content,2026-12-22T22:17:47Z,2026-12-23T04:57:09Z,26,228,17,False
+2458797,347,Lack of PVP content,2026-12-22T22:17:47Z,2026-12-23T08:59:29Z,27,285,17,False
 2458799,347,Remember when,2026-12-22T22:28:11Z,2026-12-22T22:48:16Z,5,63,2,False
-2458814,347,Why does Warrior still have 10 minute + long CDs?,2026-12-22T22:30:51Z,2026-12-23T08:53:52Z,30,573,27,False
+2458814,347,Why does Warrior still have 10 minute + long CDs?,2026-12-22T22:30:51Z,2026-12-23T08:58:51Z,31,670,34,False
 2458817,347,Diremaul Nerf isnt enough Still soloing with Rogue and how to Fix it forever,2026-12-22T22:30:56Z,2026-12-22T22:30:57Z,1,141,1,False
 2458838,352,Warrior - Execute consumes all rage,2026-12-22T22:31:40Z,2026-12-23T00:17:37Z,2,46,1,False
 2458840,347,New Loot Rules,2026-12-22T22:31:43Z,2026-12-23T00:50:32Z,11,204,8,False
@@ -16425,21 +16425,21 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458873,347,Staff visual wrong on mage?,2026-12-22T23:05:07Z,2026-12-22T23:05:07Z,1,13,0,False
 2458874,347,I mean it was kind of easy,2026-12-22T23:05:35Z,2026-12-22T23:05:35Z,1,27,0,False
 2458875,352,Another Druid using Every Bug in Wsg,2026-12-22T23:09:33Z,2026-12-23T00:34:00Z,3,53,1,False
-2458876,347,Tanks and world buffs in pvp,2026-12-22T23:10:22Z,2026-12-23T06:03:22Z,18,287,5,False
-2458878,347,Suprise item nerfing and consequences,2026-12-22T23:11:54Z,2026-12-23T03:31:33Z,54,669,40,False
-2458879,347,Nerfing gold farms is like trying to cut the head off of a hydra,2026-12-22T23:15:39Z,2026-12-23T02:50:48Z,14,360,5,False
+2458876,347,Tanks and world buffs in pvp,2026-12-22T23:10:22Z,2026-12-23T06:03:22Z,18,291,5,False
+2458878,347,Suprise item nerfing and consequences,2026-12-22T23:11:54Z,2026-12-23T03:31:33Z,54,670,40,False
+2458879,347,Nerfing gold farms is like trying to cut the head off of a hydra,2026-12-22T23:15:39Z,2026-12-23T02:50:48Z,14,362,5,False
 2458881,347,Remember to play the game as intended,2026-12-22T23:20:03Z,2026-12-22T23:40:37Z,7,100,3,False
 2458884,347,36hours on the AH,2026-12-22T23:26:49Z,2026-12-23T00:59:09Z,19,301,12,False
 2458885,347,Mage pvp needs help,2026-12-22T23:26:54Z,2026-12-22T23:28:52Z,2,18,0,False
 2458886,347,Frost mage,2026-12-22T23:30:02Z,2026-12-23T00:13:36Z,3,66,1,False
 2458887,347,Mage still worst class by far please more buffs and fixes,2026-12-22T23:30:05Z,2026-12-23T00:14:00Z,3,84,1,False
 2458889,347,Forums vs Reality,2026-12-22T23:34:40Z,2026-12-22T23:41:18Z,4,79,7,False
-2458890,347,Nerfed Hunter again,2026-12-22T23:35:09Z,2026-12-23T05:47:02Z,13,515,11,False
+2458890,347,Nerfed Hunter again,2026-12-22T23:35:09Z,2026-12-23T05:47:02Z,13,522,11,False
 2458891,347,Potion chugging in WSG,2026-12-22T23:37:12Z,2026-12-23T00:01:16Z,12,188,2,False
 2458892,347,WoWF vs Retail,2026-12-22T23:37:36Z,2026-12-23T02:00:23Z,16,242,20,False
 2458894,347,Why do you want players to be broke?,2026-12-22T23:45:31Z,2026-12-23T00:39:38Z,14,230,7,False
-2458895,347,Hunters Need Another Balance Pass — Especially in PvP,2026-12-22T23:56:13Z,2026-12-23T04:47:53Z,4,113,5,False
-2458896,347,What do you do when you hit 60?,2026-12-22T23:56:59Z,2026-12-23T04:44:33Z,33,368,30,False
+2458895,347,Hunters Need Another Balance Pass — Especially in PvP,2026-12-22T23:56:13Z,2026-12-23T04:47:53Z,4,115,5,False
+2458896,347,What do you do when you hit 60?,2026-12-22T23:56:59Z,2026-12-23T04:44:33Z,33,372,30,False
 2458898,347,Quit Retailifying Stuff,2026-12-23T00:02:25Z,2026-12-23T00:02:25Z,1,41,0,False
 2458899,347,Please add character services excluding boosts,2026-12-23T00:04:25Z,2026-12-23T00:23:26Z,4,60,3,False
 2458900,347,"Just bring forth loot locking bosses, not raid instances please",2026-12-23T00:08:32Z,2026-12-23T00:09:51Z,2,29,2,False
@@ -16458,11 +16458,11 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458915,347,Weekly rewards are a sick joke,2026-12-23T00:42:59Z,2026-12-23T00:45:12Z,3,85,1,False
 2458917,347,"Looking for Old Lothar Players Who Might Remember My Dad (Quile, Night Elf Priest)",2026-12-23T00:48:15Z,2026-12-23T00:48:15Z,1,17,1,False
 2458919,347,Recent thoughts on this game,2026-12-23T00:54:39Z,2026-12-23T00:57:39Z,2,36,0,False
-2458923,347,10g for the 3 Dungeon Weekly for 3 weeks in a Row,2026-12-23T01:07:30Z,2026-12-23T08:02:41Z,44,862,42,False
+2458923,347,10g for the 3 Dungeon Weekly for 3 weeks in a Row,2026-12-23T01:07:30Z,2026-12-23T10:05:59Z,46,969,51,False
 2458925,347,Charred Vale in Stonetalon... what even is this,2026-12-23T01:09:12Z,2026-12-23T01:39:04Z,2,72,0,False
 2458926,347,Gold & Different Content at 60,2026-12-23T01:13:46Z,2026-12-23T01:13:47Z,1,41,0,False
 2458928,347,How to fix PVP - Because Blizzard has zero idea,2026-12-23T01:22:15Z,2026-12-23T01:22:15Z,1,58,3,False
-2458929,347,Healers in Battlegrounds,2026-12-23T01:23:39Z,2026-12-23T04:11:07Z,7,235,4,False
+2458929,347,Healers in Battlegrounds,2026-12-23T01:23:39Z,2026-12-23T04:11:07Z,7,238,4,False
 2458931,347,Campfire fun fact,2026-12-23T01:25:57Z,2026-12-23T01:25:57Z,1,43,1,False
 2458935,347,"BD needs 2 drops, Hyjal needs 3 drops",2026-12-23T01:32:46Z,2026-12-23T01:32:46Z,1,40,1,False
 2458937,347,What % of Forever devs do you think have a Lvl 60 and have even participated in end game content?,2026-12-23T01:36:07Z,2026-12-23T02:00:29Z,5,117,0,False
@@ -16478,151 +16478,167 @@ topic_id,category_id,title,created_utc,last_posted_utc,posts,views,likes,blue_in
 2458952,347,Feels really good in AB when you wipe the druid healers defending a base,2026-12-23T02:04:22Z,2026-12-23T03:04:33Z,34,199,4,False
 2458953,347,So we just gonna ignore the shadow priest situation in Pvp?,2026-12-23T02:04:33Z,2026-12-23T02:45:26Z,16,237,11,False
 2458954,348,<Shatter> Raid / Casual | Horde | PvE,2026-12-23T02:05:04Z,2026-12-23T02:05:05Z,1,11,0,False
-2458955,347,Hunter Pets take ENTIRELY too long to level,2026-12-23T02:11:55Z,2026-12-23T08:56:47Z,18,307,28,False
+2458955,347,Hunter Pets take ENTIRELY too long to level,2026-12-23T02:11:55Z,2026-12-23T09:58:07Z,21,415,29,False
 2458960,347,Dungeon experience nerf is a failed experiment. It's time to revert it,2026-12-23T02:25:09Z,2026-12-23T02:28:03Z,4,33,2,False
 2458961,347,[A] [PvP] WTB Bagh Nakh,2026-12-23T02:25:36Z,2026-12-23T02:25:37Z,1,10,0,False
-2458964,347,Dungeon XP – Can We Meet Somewhere in the Middle?,2026-12-23T02:28:50Z,2026-12-23T02:56:04Z,17,102,21,False
-2458973,347,Rogue is way overtuned,2026-12-23T02:45:27Z,2026-12-23T06:15:46Z,31,549,47,False
+2458964,347,Dungeon XP – Can We Meet Somewhere in the Middle?,2026-12-23T02:28:50Z,2026-12-23T02:56:04Z,17,103,21,False
+2458973,347,Rogue is way overtuned,2026-12-23T02:45:27Z,2026-12-23T06:15:46Z,31,564,47,False
 2458975,347,Obtaining PVP blues & Ranking needs to be made harder!,2026-12-23T02:49:04Z,2026-12-23T03:33:25Z,7,162,3,False
-2458976,347,SD vs HD and Transmog Issue,2026-12-23T02:49:14Z,2026-12-23T08:20:57Z,33,205,15,False
-2458977,347,Suggestion: a Leatherworking-crafted equipment bag,2026-12-23T02:49:16Z,2026-12-23T02:49:17Z,1,22,1,False
+2458976,347,SD vs HD and Transmog Issue,2026-12-23T02:49:14Z,2026-12-23T08:20:57Z,33,212,15,False
+2458977,347,Suggestion: a Leatherworking-crafted equipment bag,2026-12-23T02:49:16Z,2026-12-23T02:49:17Z,1,23,1,False
 2458979,347,Fix battlegrounds starting without full teams,2026-12-23T02:51:12Z,2026-12-23T02:51:12Z,1,35,0,False
 2458981,352,Bug: Mulgore's Palemane Rock Map Location does not resemble the real place,2026-12-23T02:53:08Z,2026-12-23T02:53:08Z,1,5,0,False
 2458982,348,RP-PVE - Alliance Hunter LF Hyjal Raiding Group Week of 12/22 - 12/28,2026-12-23T02:54:13Z,2026-12-23T02:54:13Z,1,5,0,False
 2458983,347,Thoughts and feedback,2026-12-23T02:55:56Z,2026-12-23T03:03:19Z,4,25,2,False
 2458985,347,Raid Group Organizing,2026-12-23T02:58:42Z,2026-12-23T02:58:43Z,1,17,0,False
-2458987,347,Questing makes me hate other players,2026-12-23T03:03:53Z,2026-12-23T03:17:42Z,12,150,6,False
+2458987,347,Questing makes me hate other players,2026-12-23T03:03:53Z,2026-12-23T03:17:42Z,12,152,6,False
 2458989,355,AFK Honor Farming has no consequences aka Demon Oni,2026-12-23T03:05:04Z,2026-12-23T03:05:04Z,1,6,0,False
-2458990,347,Layers have got to go,2026-12-23T03:06:15Z,2026-12-23T08:50:42Z,20,395,29,False
+2458990,347,Layers have got to go,2026-12-23T03:06:15Z,2026-12-23T08:50:42Z,20,447,37,False
 2458991,347,Mage buffs didn't address the problem,2026-12-23T03:08:02Z,2026-12-23T03:44:53Z,7,144,4,False
-2458994,347,Both BRD and Daul maul still a Rogue Farm - how to fix it properly,2026-12-23T03:12:20Z,2026-12-23T03:47:57Z,4,149,2,False
-2458997,347,"Just got disconnected, East coast having issues AGAIN?!",2026-12-23T03:13:42Z,2026-12-23T03:56:34Z,37,715,57,False
+2458994,347,Both BRD and Daul maul still a Rogue Farm - how to fix it properly,2026-12-23T03:12:20Z,2026-12-23T03:47:57Z,4,154,2,False
+2458997,347,"Just got disconnected, East coast having issues AGAIN?!",2026-12-23T03:13:42Z,2026-12-23T03:56:34Z,37,716,57,False
 2458998,347,Legacy talent respec waaaaay too expensive,2026-12-23T03:14:03Z,2026-12-23T03:14:03Z,1,45,3,False
 2458999,347,Joke of a company FIX YOUR EAST COAST SERVER,2026-12-23T03:14:17Z,2026-12-23T03:22:30Z,9,344,28,False
 2459002,347,RIP Clint Eastwood,2026-12-23T03:15:55Z,2026-12-23T03:15:55Z,1,91,4,False
-2459003,347,Getting disconnected mid pull on freaking raid reset night,2026-12-23T03:16:13Z,2026-12-23T03:24:10Z,4,126,5,False
+2459003,347,Getting disconnected mid pull on freaking raid reset night,2026-12-23T03:16:13Z,2026-12-23T03:24:10Z,4,127,5,False
 2459004,347,Daily East Coast crash,2026-12-23T03:16:14Z,2026-12-23T03:21:19Z,10,250,9,False
 2459007,347,Change the reckoning and add divine storm for ret,2026-12-23T03:17:15Z,2026-12-23T03:39:46Z,4,50,3,False
 2459009,347,DDoS again?!,2026-12-23T03:19:18Z,2026-12-23T03:19:18Z,1,70,0,False
 2459010,347,Fix or address the east coast DC issues. This is getting absurd,2026-12-23T03:19:21Z,2026-12-23T03:24:56Z,9,110,7,False
-2459014,347,"Server down, Money back?",2026-12-23T03:21:42Z,2026-12-23T03:28:07Z,3,71,0,False
+2459014,347,"Server down, Money back?",2026-12-23T03:21:42Z,2026-12-23T03:28:07Z,3,72,0,False
 2459016,347,Shield block should give %magic resist,2026-12-23T03:22:19Z,2026-12-23T03:22:19Z,1,22,0,False
-2459018,347,Bear Druid AOE,2026-12-23T03:26:33Z,2026-12-23T05:27:07Z,3,116,1,False
+2459018,347,Bear Druid AOE,2026-12-23T03:26:33Z,2026-12-23T05:27:07Z,3,118,1,False
 2459019,347,Request for Compensation Due to Ongoing Server Disruptions,2026-12-23T03:28:41Z,2026-12-23T03:28:41Z,1,38,2,False
 2459020,347,It's tauren mill,2026-12-23T03:28:50Z,2026-12-23T05:22:53Z,12,214,8,False
-2459022,347,Horizontal Progress: Why Ilvl Increases are a Problem,2026-12-23T03:36:35Z,2026-12-23T04:08:27Z,5,79,1,False
+2459022,347,Horizontal Progress: Why Ilvl Increases are a Problem,2026-12-23T03:36:35Z,2026-12-23T04:08:27Z,5,80,1,False
 2459025,347,Forced world refresh despawned my campfire setup,2026-12-23T03:41:19Z,2026-12-23T03:41:19Z,1,26,0,False
 2459026,348,Lvl 60 Forsaken Warlock looking for RP-PVP Guild! (RPPVP Ruleset),2026-12-23T03:42:53Z,2026-12-23T03:42:53Z,1,6,0,False
-2459027,347,Maybe Blizz should give AI the reins?,2026-12-23T03:43:29Z,2026-12-23T05:51:53Z,20,229,17,False
-2459028,347,34 Runs into UBRS - no chest dropped,2026-12-23T03:43:32Z,2026-12-23T07:44:00Z,19,299,9,False
-2459029,352,Cannot complete The Dunemaul Compound,2026-12-23T03:44:48Z,2026-12-23T03:44:49Z,1,6,0,False
-2459030,348,{FOREVER} {GAY} {LFG} {Normie PvE),2026-12-23T03:46:06Z,2026-12-23T04:29:32Z,2,27,1,False
-2459031,347,Never a clear day in WoW Forever,2026-12-23T03:46:54Z,2026-12-23T03:51:06Z,2,60,0,False
+2459027,347,Maybe Blizz should give AI the reins?,2026-12-23T03:43:29Z,2026-12-23T05:51:53Z,20,232,17,False
+2459028,347,34 Runs into UBRS - no chest dropped,2026-12-23T03:43:32Z,2026-12-23T07:44:00Z,19,306,9,False
+2459029,352,Cannot complete The Dunemaul Compound,2026-12-23T03:44:48Z,2026-12-23T03:44:49Z,1,7,0,False
+2459030,348,{FOREVER} {GAY} {LFG} {Normie PvE),2026-12-23T03:46:06Z,2026-12-23T04:29:32Z,2,28,1,False
+2459031,347,Never a clear day in WoW Forever,2026-12-23T03:46:54Z,2026-12-23T03:51:06Z,2,61,0,False
 2459033,347,How to beat horde premades (yes they are doing wsg too),2026-12-23T03:54:03Z,2026-12-23T03:59:06Z,3,55,2,False
 2459034,347,Ret Paladin Needs a Full Rework,2026-12-23T03:54:09Z,2026-12-23T04:06:03Z,3,79,1,False
 2459035,348,[H] [PVE] <Tent and Torch> Dungeons | Raiding Tues/Thurs 8pm-11pm CST,2026-12-23T03:54:52Z,2026-12-23T03:54:52Z,1,7,0,False
-2459036,347,WoW Forever Is a Directionless Disaster,2026-12-23T03:57:25Z,2026-12-23T08:19:24Z,31,506,38,False
-2459037,347,"Raids - if Lone Wolf is going to be a worthless talent, plz stop cheatdeleting the pets",2026-12-23T03:58:38Z,2026-12-23T04:05:59Z,3,70,1,False
+2459036,347,WoW Forever Is a Directionless Disaster,2026-12-23T03:57:25Z,2026-12-23T10:42:07Z,34,632,47,False
+2459037,347,"Raids - if Lone Wolf is going to be a worthless talent, plz stop cheatdeleting the pets",2026-12-23T03:58:38Z,2026-12-23T04:05:59Z,3,71,1,False
 2459038,348,[H][NA PVE] Pre-BIS Holy Priest with Raid Exp - LF Semi-core Raiding Guild,2026-12-23T03:59:41Z,2026-12-23T03:59:41Z,1,8,0,False
 2459040,347,A personal wishlist for improvements to the game,2026-12-23T04:00:02Z,2026-12-23T04:00:02Z,1,18,0,False
-2459041,352,The Quick and The Dead not working in Sonya Darkhallow's room,2026-12-23T04:00:55Z,2026-12-23T04:00:56Z,1,11,0,False
-2459043,347,How to Fix Hunter - Suggestions Not Complaints,2026-12-23T04:01:35Z,2026-12-23T04:08:55Z,2,28,0,False
-2459044,347,How to Fix Mage - Suggestions Not Complaints,2026-12-23T04:02:18Z,2026-12-23T04:02:19Z,1,24,0,False
+2459041,352,The Quick and The Dead not working in Sonya Darkhallow's room,2026-12-23T04:00:55Z,2026-12-23T04:00:56Z,1,12,0,False
+2459043,347,How to Fix Hunter - Suggestions Not Complaints,2026-12-23T04:01:35Z,2026-12-23T04:08:55Z,2,29,0,False
+2459044,347,How to Fix Mage - Suggestions Not Complaints,2026-12-23T04:02:18Z,2026-12-23T04:02:19Z,1,25,0,False
 2459046,348,[H][NA][PvP] Is there a daycare for new-player spouses? Asking for my wife,2026-12-23T04:03:08Z,2026-12-23T04:03:08Z,1,8,0,False
-2459047,347,Give arms mobility or give arms damage,2026-12-23T04:03:24Z,2026-12-23T04:56:44Z,2,53,1,False
-2459049,347,Double gear dropped in raids Jeez,2026-12-23T04:07:03Z,2026-12-23T04:07:03Z,1,53,1,False
-2459050,347,What about lower level players?,2026-12-23T04:08:17Z,2026-12-23T07:43:37Z,11,254,12,False
+2459047,347,Give arms mobility or give arms damage,2026-12-23T04:03:24Z,2026-12-23T04:56:44Z,2,55,1,False
+2459049,347,Double gear dropped in raids Jeez,2026-12-23T04:07:03Z,2026-12-23T04:07:03Z,1,54,1,False
+2459050,347,What about lower level players?,2026-12-23T04:08:17Z,2026-12-23T07:43:37Z,11,261,12,False
 2459051,347,Why do BGs have queues at Capital City but not Dungeons?,2026-12-23T04:08:18Z,2026-12-23T04:08:19Z,1,31,0,False
 2459052,347,Holly leaving,2026-12-23T04:10:41Z,2026-12-23T04:10:41Z,1,110,3,False
-2459053,347,I feel hated,2026-12-23T04:15:26Z,2026-12-23T08:52:08Z,56,809,53,False
+2459053,347,I feel hated,2026-12-23T04:15:26Z,2026-12-23T10:49:12Z,62,985,66,False
 2459056,347,Still need those stam and mob damage reverted,2026-12-23T04:20:31Z,2026-12-23T04:20:31Z,1,33,0,False
-2459059,352,Sanath is age-est or this writ needs some adjustment,2026-12-23T04:28:25Z,2026-12-23T04:28:25Z,1,11,0,False
-2459060,347,Ret Paladin killed the designers’ parents,2026-12-23T04:32:38Z,2026-12-23T05:57:26Z,11,257,4,False
-2459061,347,Pvp is just terrible,2026-12-23T04:32:47Z,2026-12-23T05:20:03Z,6,146,7,False
+2459059,352,Sanath is age-est or this writ needs some adjustment,2026-12-23T04:28:25Z,2026-12-23T04:28:25Z,1,13,0,False
+2459060,347,Ret Paladin killed the designers’ parents,2026-12-23T04:32:38Z,2026-12-23T05:57:26Z,11,261,4,False
+2459061,347,Pvp is just terrible,2026-12-23T04:32:47Z,2026-12-23T05:20:03Z,6,148,7,False
 2459062,347,If you hate someone on wow,2026-12-23T04:39:10Z,2026-12-23T05:10:37Z,9,158,2,False
-2459065,347,Field of Honor: Week 8 ; This needs to be changed,2026-12-23T04:41:31Z,2026-12-23T05:37:21Z,11,208,3,False
-2459066,352,Beastmaster's Gauntlets/treads bugged? where is crit and damage increase?,2026-12-23T04:43:11Z,2026-12-23T04:43:11Z,1,9,0,False
-2459068,352,Missing vendor items at Pix Xizzix,2026-12-23T04:45:24Z,2026-12-23T07:49:02Z,2,22,0,False
-2459069,347,"""pve is the focus not pvp.""",2026-12-23T04:46:02Z,2026-12-23T06:31:05Z,8,206,2,False
+2459065,347,Field of Honor: Week 8 ; This needs to be changed,2026-12-23T04:41:31Z,2026-12-23T05:37:21Z,11,230,3,False
+2459066,352,Beastmaster's Gauntlets/treads bugged? where is crit and damage increase?,2026-12-23T04:43:11Z,2026-12-23T04:43:11Z,1,10,0,False
+2459068,352,Missing vendor items at Pix Xizzix,2026-12-23T04:45:24Z,2026-12-23T07:49:02Z,2,25,0,False
+2459069,347,"""pve is the focus not pvp.""",2026-12-23T04:46:02Z,2026-12-23T06:31:05Z,8,210,2,False
 2459070,347,Clint Eastwood,2026-12-23T04:47:30Z,2026-12-23T04:49:50Z,2,65,5,False
-2459074,347,I got a rock from the weekly. Three weeks in a row,2026-12-23T04:52:18Z,2026-12-23T05:54:54Z,3,141,4,False
-2459076,352,"Forget the Vodoo , stay away for the Sithild Swarm",2026-12-23T05:00:11Z,2026-12-23T06:39:32Z,2,20,0,False
-2459078,347,Another round of disconnects,2026-12-23T05:00:45Z,2026-12-23T05:00:46Z,1,11,0,False
-2459079,347,Blizzard don't want people having a good time,2026-12-23T05:01:37Z,2026-12-23T05:39:14Z,6,104,5,False
+2459074,347,I got a rock from the weekly. Three weeks in a row,2026-12-23T04:52:18Z,2026-12-23T05:54:54Z,3,146,4,False
+2459076,352,"Forget the Vodoo , stay away for the Sithild Swarm",2026-12-23T05:00:11Z,2026-12-23T06:39:32Z,2,23,0,False
+2459078,347,Another round of disconnects,2026-12-23T05:00:45Z,2026-12-23T05:00:46Z,1,12,0,False
+2459079,347,Blizzard don't want people having a good time,2026-12-23T05:01:37Z,2026-12-23T05:39:14Z,6,107,5,False
 2459080,347,PVP Why Not Do This Instead of Nerfing and Buffing all the time,2026-12-23T05:05:53Z,2026-12-23T05:05:53Z,1,39,0,False
-2459081,347,Craving for QOL,2026-12-23T05:06:50Z,2026-12-23T05:35:53Z,2,58,0,False
-2459082,347,Please change raid lock outs,2026-12-23T05:08:36Z,2026-12-23T07:51:53Z,12,121,6,False
+2459081,347,Craving for QOL,2026-12-23T05:06:50Z,2026-12-23T09:28:21Z,5,126,0,False
+2459082,347,Please change raid lock outs,2026-12-23T05:08:36Z,2026-12-23T07:51:53Z,12,125,6,False
 2459084,348,60 Warlock Forever PvE LF Guild,2026-12-23T05:09:49Z,2026-12-23T05:09:49Z,1,10,0,False
-2459085,352,A forsaken by any other name,2026-12-23T05:11:38Z,2026-12-23T05:11:38Z,1,11,0,False
-2459086,347,Fix poisons,2026-12-23T05:13:26Z,2026-12-23T05:59:06Z,2,49,2,False
-2459087,347,Forever is already falling apart at the seams,2026-12-23T05:14:09Z,2026-12-23T07:54:35Z,28,661,25,False
-2459088,347,Enchanting materials theft,2026-12-23T05:14:34Z,2026-12-23T05:19:48Z,5,81,1,False
+2459085,352,A forsaken by any other name,2026-12-23T05:11:38Z,2026-12-23T05:11:38Z,1,12,0,False
+2459086,347,Fix poisons,2026-12-23T05:13:26Z,2026-12-23T05:59:06Z,2,50,2,False
+2459087,347,Forever is already falling apart at the seams,2026-12-23T05:14:09Z,2026-12-23T07:54:35Z,28,700,26,False
+2459088,347,Enchanting materials theft,2026-12-23T05:14:34Z,2026-12-23T05:19:48Z,5,84,1,False
 2459089,352,Male night elf shoulders?,2026-12-23T05:16:20Z,2026-12-23T05:16:20Z,1,6,0,False
-2459090,347,Why can't tanks wait?,2026-12-23T05:18:11Z,2026-12-23T06:35:39Z,34,319,28,False
-2459092,347,I know that both dps shaman specs are doing decent in pve raids,2026-12-23T05:19:46Z,2026-12-23T05:19:47Z,1,31,0,False
-2459094,347,Changes no one is asking for,2026-12-23T05:22:00Z,2026-12-23T05:22:00Z,1,42,0,False
-2459095,347,Player Health Too Low,2026-12-23T05:22:04Z,2026-12-23T05:24:52Z,2,46,0,False
-2459099,347,Chat restricted and ignored,2026-12-23T05:23:54Z,2026-12-23T07:14:03Z,39,318,19,False
+2459090,347,Why can't tanks wait?,2026-12-23T05:18:11Z,2026-12-23T06:35:39Z,34,328,28,False
+2459092,347,I know that both dps shaman specs are doing decent in pve raids,2026-12-23T05:19:46Z,2026-12-23T05:19:47Z,1,33,0,False
+2459094,347,Changes no one is asking for,2026-12-23T05:22:00Z,2026-12-23T05:22:00Z,1,43,0,False
+2459095,347,Player Health Too Low,2026-12-23T05:22:04Z,2026-12-23T05:24:52Z,2,49,0,False
+2459099,347,Chat restricted and ignored,2026-12-23T05:23:54Z,2026-12-23T09:51:03Z,43,422,29,False
 2459102,348,[NA][Alliance][PvE] Prot Pally + Holy Priest LF raiding guild,2026-12-23T05:27:52Z,2026-12-23T05:27:52Z,1,5,0,False
-2459105,347,Remove hit and expertise,2026-12-23T05:28:16Z,2026-12-23T05:28:16Z,1,36,0,False
-2459107,347,People need to stop trying to force others to play the way they want them to,2026-12-23T05:29:40Z,2026-12-23T05:50:06Z,3,86,1,False
-2459109,347,Nerf Mage please,2026-12-23T05:35:08Z,2026-12-23T05:35:08Z,1,47,0,False
-2459111,347,"Hey Blizzard, don't touch dungeon solo farming",2026-12-23T05:43:39Z,2026-12-23T07:40:57Z,8,213,11,False
+2459105,347,Remove hit and expertise,2026-12-23T05:28:16Z,2026-12-23T05:28:16Z,1,39,0,False
+2459107,347,People need to stop trying to force others to play the way they want them to,2026-12-23T05:29:40Z,2026-12-23T05:50:06Z,3,89,1,False
+2459109,347,Nerf Mage please,2026-12-23T05:35:08Z,2026-12-23T05:35:08Z,1,51,0,False
+2459111,347,"Hey Blizzard, don't touch dungeon solo farming",2026-12-23T05:43:39Z,2026-12-23T07:40:57Z,8,223,11,False
 2459113,348,NA PVP Horde Druid LF Late Night Raid Team,2026-12-23T05:50:48Z,2026-12-23T05:50:48Z,1,6,0,False
-2459114,347,So i Know a lot of you think you can play,2026-12-23T05:51:48Z,2026-12-23T07:49:02Z,5,114,1,False
-2459116,347,How did this unpolished turd of a game receive so much hype and glazing in beta?,2026-12-23T05:55:28Z,2026-12-23T06:35:31Z,7,166,10,False
-2459117,347,Shadow priest,2026-12-23T05:56:59Z,2026-12-23T07:44:37Z,9,157,6,False
-2459119,347,WOW Forever is destined to fail,2026-12-23T05:59:42Z,2026-12-23T05:59:42Z,1,56,0,False
-2459120,352,Wailing caverns Lady anacondra,2026-12-23T05:59:55Z,2026-12-23T05:59:55Z,1,10,0,False
-2459121,347,"Horizontal Prog (or whatever you want to call Forever's EG progression) is Not the Problem, Bad Itemization is",2026-12-23T06:04:22Z,2026-12-23T06:04:23Z,1,22,0,False
-2459122,347,How can I whisper people I just played with?,2026-12-23T06:05:45Z,2026-12-23T06:05:46Z,1,28,0,False
-2459123,348,Lost in the Layers,2026-12-23T06:07:30Z,2026-12-23T06:07:30Z,1,6,0,False
-2459124,352,Mooncloth Disappearing,2026-12-23T06:08:56Z,2026-12-23T08:24:29Z,3,36,1,False
-2459125,347,What is up with pvp?,2026-12-23T06:09:09Z,2026-12-23T06:09:09Z,1,62,1,False
-2459126,347,Mage Buffs. Thanks but NO THANKS,2026-12-23T06:09:20Z,2026-12-23T06:37:49Z,7,208,2,False
-2459129,347,Shaman Healing is STILL BAD,2026-12-23T06:20:38Z,2026-12-23T07:48:43Z,4,87,3,False
+2459114,347,So i Know a lot of you think you can play,2026-12-23T05:51:48Z,2026-12-23T07:49:02Z,5,122,1,False
+2459116,347,How did this unpolished turd of a game receive so much hype and glazing in beta?,2026-12-23T05:55:28Z,2026-12-23T06:35:31Z,7,172,10,False
+2459117,347,Shadow priest,2026-12-23T05:56:59Z,2026-12-23T07:44:37Z,9,173,6,False
+2459119,347,WOW Forever is destined to fail,2026-12-23T05:59:42Z,2026-12-23T05:59:42Z,1,59,0,False
+2459120,352,Wailing caverns Lady anacondra,2026-12-23T05:59:55Z,2026-12-23T05:59:55Z,1,11,0,False
+2459121,347,"Horizontal Prog (or whatever you want to call Forever's EG progression) is Not the Problem, Bad Itemization is",2026-12-23T06:04:22Z,2026-12-23T06:04:23Z,1,24,0,False
+2459122,347,How can I whisper people I just played with?,2026-12-23T06:05:45Z,2026-12-23T06:05:46Z,1,31,0,False
+2459123,348,Lost in the Layers,2026-12-23T06:07:30Z,2026-12-23T06:07:30Z,1,8,0,False
+2459124,352,Mooncloth Disappearing,2026-12-23T06:08:56Z,2026-12-23T08:24:29Z,3,51,1,False
+2459125,347,What is up with pvp?,2026-12-23T06:09:09Z,2026-12-23T09:38:20Z,3,148,4,False
+2459126,347,Mage Buffs. Thanks but NO THANKS,2026-12-23T06:09:20Z,2026-12-23T06:37:49Z,7,220,2,False
+2459129,347,Shaman Healing is STILL BAD,2026-12-23T06:20:38Z,2026-12-23T10:49:45Z,5,112,3,False
 2459130,347,New day new bug,2026-12-23T06:23:09Z,2026-12-23T06:23:09Z,1,34,0,False
-2459133,347,28 Raid Kills 1 DPS caster drop,2026-12-23T06:35:12Z,2026-12-23T06:35:12Z,1,59,2,False
+2459133,347,28 Raid Kills 1 DPS caster drop,2026-12-23T06:35:12Z,2026-12-23T06:35:12Z,1,64,2,False
 2459134,347,The Inquisition Take the Designers’ Parents,2026-12-23T06:35:30Z,2026-12-23T06:35:30Z,1,18,0,False
-2459135,347,Why is there no exp to gold conversion?,2026-12-23T06:41:42Z,2026-12-23T07:18:09Z,5,106,4,False
-2459136,347,Warlocks are Absolutely Terrible,2026-12-23T06:43:26Z,2026-12-23T07:02:48Z,7,105,3,False
-2459139,347,Itemization (End game but also in general),2026-12-23T06:47:42Z,2026-12-23T06:54:25Z,2,28,1,False
-2459140,347,LOL GG farming gold,2026-12-23T06:51:00Z,2026-12-23T07:24:39Z,11,299,6,False
-2459142,352,Layering & Escort Quests,2026-12-23T06:53:49Z,2026-12-23T06:53:49Z,1,11,1,False
-2459144,347,An alternative to LFG,2026-12-23T06:55:49Z,2026-12-23T06:55:50Z,1,18,0,False
-2459145,347,Arcanite Bar and Legionite Bar cooldowns,2026-12-23T06:57:14Z,2026-12-23T08:16:13Z,4,117,0,False
-2459146,347,We lost another one,2026-12-23T07:00:04Z,2026-12-23T08:51:15Z,38,466,36,False
+2459135,347,Why is there no exp to gold conversion?,2026-12-23T06:41:42Z,2026-12-23T07:18:09Z,5,117,6,False
+2459136,347,Warlocks are Absolutely Terrible,2026-12-23T06:43:26Z,2026-12-23T07:02:48Z,7,114,4,False
+2459139,347,Itemization (End game but also in general),2026-12-23T06:47:42Z,2026-12-23T06:54:25Z,2,30,1,False
+2459140,347,LOL GG farming gold,2026-12-23T06:51:00Z,2026-12-23T07:24:39Z,11,331,6,False
+2459142,352,Layering & Escort Quests,2026-12-23T06:53:49Z,2026-12-23T06:53:49Z,1,13,2,False
+2459144,347,An alternative to LFG,2026-12-23T06:55:49Z,2026-12-23T06:55:50Z,1,21,0,False
+2459145,347,Arcanite Bar and Legionite Bar cooldowns,2026-12-23T06:57:14Z,2026-12-23T08:16:13Z,4,146,0,False
+2459146,347,We lost another one,2026-12-23T07:00:04Z,2026-12-23T10:41:54Z,61,827,100,False
 2459147,352,Test of Righteousness,2026-12-23T07:00:31Z,2026-12-23T07:00:31Z,1,10,0,False
-2459150,347,Swiftfeather Arrows,2026-12-23T07:04:14Z,2026-12-23T08:24:08Z,8,100,5,False
-2459151,347,Raid is nerfed too much,2026-12-23T07:07:20Z,2026-12-23T07:26:44Z,15,118,6,False
-2459152,347,Forever Warlock - Most Boring Version Ever?,2026-12-23T07:08:28Z,2026-12-23T07:08:28Z,1,44,1,False
-2459155,347,Buff paladin,2026-12-23T07:13:12Z,2026-12-23T08:13:30Z,8,129,0,False
-2459156,347,Krol'dok Stronghold - Alliance Graveyard,2026-12-23T07:14:46Z,2026-12-23T07:14:46Z,1,40,0,False
-2459157,347,Dungeon quest greens,2026-12-23T07:14:49Z,2026-12-23T07:14:50Z,1,12,0,False
-2459159,347,Trading soulbound quest items,2026-12-23T07:17:01Z,2026-12-23T07:17:01Z,1,11,0,False
-2459160,347,Oh look another update!,2026-12-23T07:17:15Z,2026-12-23T07:17:15Z,1,82,3,False
-2459161,347,Monthly sub to test an alpha build?,2026-12-23T07:17:52Z,2026-12-23T07:17:52Z,1,33,0,False
-2459162,348,[NA][Alliance][Normal/PvE] E P I C | 21+ Social Guild | Optional Future Raids,2026-12-23T07:21:55Z,2026-12-23T07:21:55Z,1,5,0,False
+2459150,347,Swiftfeather Arrows,2026-12-23T07:04:14Z,2026-12-23T10:31:21Z,12,178,9,False
+2459151,347,Raid is nerfed too much,2026-12-23T07:07:20Z,2026-12-23T07:26:44Z,15,136,6,False
+2459152,347,Forever Warlock - Most Boring Version Ever?,2026-12-23T07:08:28Z,2026-12-23T07:08:28Z,1,51,2,False
+2459155,347,Buff paladin,2026-12-23T07:13:12Z,2026-12-23T10:30:44Z,12,231,0,False
+2459156,347,Krol'dok Stronghold - Alliance Graveyard,2026-12-23T07:14:46Z,2026-12-23T07:14:46Z,1,48,0,False
+2459157,347,Dungeon quest greens,2026-12-23T07:14:49Z,2026-12-23T07:14:50Z,1,15,0,False
+2459159,347,Trading soulbound quest items,2026-12-23T07:17:01Z,2026-12-23T07:17:01Z,1,13,0,False
+2459160,347,Oh look another update!,2026-12-23T07:17:15Z,2026-12-23T07:17:15Z,1,95,3,False
+2459161,347,Monthly sub to test an alpha build?,2026-12-23T07:17:52Z,2026-12-23T07:17:52Z,1,36,0,False
+2459162,348,[NA][Alliance][Normal/PvE] E P I C | 21+ Social Guild | Optional Future Raids,2026-12-23T07:21:55Z,2026-12-23T07:21:55Z,1,7,0,False
 2459163,347,"Unsubbed, Deleted my 60 4 level 35s, Requested closure of battle.net account",2026-12-23T07:24:29Z,2026-12-23T08:53:43Z,31,605,56,False
-2459164,347,Hunter mana issue needs to be fixed ASAP,2026-12-23T07:31:29Z,2026-12-23T08:26:33Z,7,80,9,False
-2459169,347,Shaman is in a bad place for pvp,2026-12-23T07:50:27Z,2026-12-23T07:50:28Z,1,30,0,False
-2459172,347,I Like The Herbalism Changes - Now PLEASE Do Demonsage!,2026-12-23T07:54:36Z,2026-12-23T07:54:36Z,1,26,0,False
-2459173,348,[US][pvp][horde] Two dolla horde needs people,2026-12-23T07:54:49Z,2026-12-23T07:54:49Z,1,5,0,False
-2459174,347,Hot take but Wow dads and moms pmo and most of them are just bad players that cant accept that,2026-12-23T07:58:00Z,2026-12-23T07:58:00Z,1,34,0,False
-2459175,347,For those wondering why you lose every single BG right now,2026-12-23T07:58:52Z,2026-12-23T07:58:52Z,1,48,0,False
-2459176,347,What patch did i download?,2026-12-23T08:01:10Z,2026-12-23T08:01:10Z,1,25,0,False
-2459177,347,Nerf rogues,2026-12-23T08:03:09Z,2026-12-23T08:22:56Z,2,62,1,False
-2459178,347,Hybrids tier vendor,2026-12-23T08:04:38Z,2026-12-23T08:04:38Z,1,23,0,False
-2459179,352,Corrupted Cat Figurines vanished from bank after using one at the Lonely Lantern,2026-12-23T08:06:23Z,2026-12-23T08:06:23Z,1,10,0,False
-2459181,347,Weapon skill requirements should be removed,2026-12-23T08:23:11Z,2026-12-23T08:45:43Z,4,47,0,False
-2459182,347,Fields of Honor Week 8: Shameful Game Design,2026-12-23T08:23:49Z,2026-12-23T08:37:45Z,5,81,0,False
-2459185,352,Legacy point not added,2026-12-23T08:30:01Z,2026-12-23T08:34:46Z,4,13,0,False
-2459186,347,Heculars revenge (fix),2026-12-23T08:30:17Z,2026-12-23T08:53:13Z,4,41,0,False
-2459188,347,Podcast Episode Request: Professions and Economy,2026-12-23T08:33:52Z,2026-12-23T08:33:52Z,1,12,0,False
-2459189,347,Confession: An Ode to Pettiness,2026-12-23T08:35:32Z,2026-12-23T08:35:32Z,1,15,0,False
-2459191,347,Road to Retail - Trivial Dungeon content,2026-12-23T08:40:41Z,2026-12-23T08:52:43Z,2,43,0,False
-2459192,347,Destruction warlocks / warlocks in general,2026-12-23T08:43:46Z,2026-12-23T08:43:46Z,1,25,1,False
-2459194,347,Another WoW Forever player unsubbed!,2026-12-23T08:47:39Z,2026-12-23T08:47:40Z,1,22,0,False
-2459195,347,Summon Shills,2026-12-23T08:48:54Z,2026-12-23T08:48:55Z,1,12,0,False
-2459196,352,Restoring Fiery Flux Supplies bug not showing repeatable quest,2026-12-23T08:50:15Z,2026-12-23T08:50:16Z,1,2,0,False
-2459197,347,PvP Weekly.. Really?!?!,2026-12-23T08:54:35Z,2026-12-23T08:54:35Z,1,18,0,False
+2459164,347,Hunter mana issue needs to be fixed ASAP,2026-12-23T07:31:29Z,2026-12-23T10:45:44Z,12,135,12,False
+2459169,347,Shaman is in a bad place for pvp,2026-12-23T07:50:27Z,2026-12-23T07:50:28Z,1,37,0,False
+2459172,347,I Like The Herbalism Changes - Now PLEASE Do Demonsage!,2026-12-23T07:54:36Z,2026-12-23T07:54:36Z,1,42,0,False
+2459173,348,[US][pvp][horde] Two dolla horde needs people,2026-12-23T07:54:49Z,2026-12-23T07:54:49Z,1,6,0,False
+2459174,347,Hot take but Wow dads and moms pmo and most of them are just bad players that cant accept that,2026-12-23T07:58:00Z,2026-12-23T07:58:00Z,1,53,0,False
+2459175,347,For those wondering why you lose every single BG right now,2026-12-23T07:58:52Z,2026-12-23T07:58:52Z,1,64,0,False
+2459176,347,What patch did i download?,2026-12-23T08:01:10Z,2026-12-23T08:01:10Z,1,35,0,False
+2459177,347,Nerf rogues,2026-12-23T08:03:09Z,2026-12-23T08:22:56Z,2,103,2,False
+2459178,347,Hybrids tier vendor,2026-12-23T08:04:38Z,2026-12-23T08:04:38Z,1,29,0,False
+2459179,352,Corrupted Cat Figurines vanished from bank after using one at the Lonely Lantern,2026-12-23T08:06:23Z,2026-12-23T08:06:23Z,1,16,0,False
+2459181,347,Weapon skill requirements should be removed,2026-12-23T08:23:11Z,2026-12-23T09:09:29Z,5,91,3,False
+2459182,347,Fields of Honor Week 8: Shameful Game Design,2026-12-23T08:23:49Z,2026-12-23T08:37:45Z,5,130,0,False
+2459185,352,Legacy point not added,2026-12-23T08:30:01Z,2026-12-23T08:34:46Z,4,26,0,False
+2459186,347,Heculars revenge (fix),2026-12-23T08:30:17Z,2026-12-23T08:53:13Z,4,72,0,False
+2459188,347,Podcast Episode Request: Professions and Economy,2026-12-23T08:33:52Z,2026-12-23T08:33:52Z,1,19,0,False
+2459189,347,Confession: An Ode to Pettiness,2026-12-23T08:35:32Z,2026-12-23T09:03:30Z,2,51,0,False
+2459191,347,Road to Retail - Trivial Dungeon content,2026-12-23T08:40:41Z,2026-12-23T10:26:05Z,21,271,22,False
+2459192,347,Destruction warlocks / warlocks in general,2026-12-23T08:43:46Z,2026-12-23T08:43:46Z,1,53,1,False
+2459194,347,Another WoW Forever player unsubbed!,2026-12-23T08:47:39Z,2026-12-23T08:47:40Z,1,70,0,False
+2459195,347,Summon Shills,2026-12-23T08:48:54Z,2026-12-23T08:48:55Z,1,34,0,False
+2459196,352,Restoring Fiery Flux Supplies bug not showing repeatable quest,2026-12-23T08:50:15Z,2026-12-23T08:50:16Z,1,4,0,False
+2459197,347,PvP Weekly.. Really?!?!,2026-12-23T08:54:35Z,2026-12-23T08:58:31Z,3,122,3,False
+2459198,347,22 year old game but cant fix ques,2026-12-23T09:00:32Z,2026-12-23T09:06:57Z,3,70,5,False
+2459199,347,I heard a suggestion today. Hyjal + Firelands dailes,2026-12-23T09:02:33Z,2026-12-23T10:48:41Z,3,62,0,False
+2459201,347,I have to spend a minute and a half killing an spriest,2026-12-23T09:09:20Z,2026-12-23T09:09:20Z,1,42,0,False
+2459203,347,Fix spawn issues and layering before Hardcore launch,2026-12-23T09:14:22Z,2026-12-23T09:14:22Z,1,23,1,False
+2459205,347,"WoW Forever ""Waiting""",2026-12-23T09:18:47Z,2026-12-23T09:33:12Z,6,108,0,False
+2459207,347,Worst combat Mage abilities,2026-12-23T09:22:06Z,2026-12-23T09:58:00Z,3,60,0,False
+2459208,347,Auction house addons should be banned,2026-12-23T09:25:00Z,2026-12-23T09:25:00Z,1,81,0,False
+2459210,347,"No rewards for Fast Wins / Losses, Rewards for Close Games/Engagement",2026-12-23T09:31:06Z,2026-12-23T09:31:07Z,1,40,0,False
+2459212,347,UBRS is a MAJOR Pain Point for Rogues,2026-12-23T09:43:25Z,2026-12-23T10:46:14Z,10,189,1,False
+2459213,352,[PvP] Warlock – Potential stealth detection issue with Paranoia and Perception,2026-12-23T09:50:46Z,2026-12-23T09:50:46Z,1,14,1,False
+2459216,347,Layering Deleted Hunter Pet,2026-12-23T10:09:51Z,2026-12-23T10:33:19Z,3,49,0,False
+2459219,347,Please increase spawn rates on unique quest mobs,2026-12-23T10:24:03Z,2026-12-23T10:24:03Z,1,14,0,False
+2459222,347,Hot take: streamers are no longer enjoying forever but stay from greed for viewership,2026-12-23T10:32:11Z,2026-12-23T10:44:29Z,4,69,3,False
+2459224,347,Deadmines EXP,2026-12-23T10:35:41Z,2026-12-23T10:50:42Z,4,33,2,False
+2459226,347,Fix the weather in Riverglades please!,2026-12-23T10:47:47Z,2026-12-23T10:51:35Z,2,6,0,False
+2459227,347,Please bring back the unique specs from SoD,2026-12-23T10:51:19Z,2026-12-23T10:51:19Z,1,2,0,False
