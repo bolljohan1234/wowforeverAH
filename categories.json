@@ -56834,6 +56834,15 @@ null,
 null,
 0
 ],
+"6147": [
+"Armor",
+"Leather",
+12,
+7,
+"Waist",
+"Binds when equipped",
+0
+],
 "6148": [
 "Armor",
 "Cloth",
@@ -60017,6 +60026,15 @@ null,
 29,
 0,
 "Non-equippable",
+null,
+0
+],
+"7095": [
+"Armor",
+"Cloth",
+9,
+4,
+"Feet",
 null,
 0
 ],
