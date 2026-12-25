@@ -26126,6 +26126,15 @@ null,
 null,
 0
 ],
+"17190": [
+"Armor",
+"Shield",
+47,
+42,
+"Off Hand",
+null,
+0
+],
 "17192": [
 "Armor",
 "Shield",
@@ -33800,6 +33809,15 @@ null,
 15,
 0,
 "Non-equippable",
+null,
+0
+],
+"2451": [
+"Armor",
+"Shield",
+50,
+45,
+"Off Hand",
 null,
 0
 ],
@@ -63122,6 +63140,15 @@ null,
 54,
 49,
 "Shoulder",
+null,
+0
+],
+"8088": [
+"Armor",
+"Plate",
+50,
+45,
+"Waist",
 null,
 0
 ],
