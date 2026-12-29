@@ -45323,6 +45323,15 @@ null,
 null,
 0
 ],
+"2898": [
+"Armor",
+"Mail",
+7,
+2,
+"Chest",
+null,
+0
+],
 "2901": [
 "Weapon",
 "Miscellaneous",
@@ -65685,6 +65694,15 @@ null,
 "Miscellaneous",
 "Pet",
 30,
+0,
+"Non-equippable",
+null,
+0
+],
+"8508": [
+"Miscellaneous",
+"Junk",
+1,
 0,
 "Non-equippable",
 null,
