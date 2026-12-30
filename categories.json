@@ -42695,6 +42695,15 @@ null,
 "Binds when equipped",
 0
 ],
+"275606": [
+"Armor",
+"Cloth",
+58,
+53,
+"Feet",
+"Binds when equipped",
+0
+],
 "275607": [
 "Armor",
 "Cloth",
@@ -42737,6 +42746,15 @@ null,
 58,
 53,
 "Hands",
+"Binds when equipped",
+0
+],
+"275618": [
+"Armor",
+"Mail",
+58,
+53,
+"Feet",
 "Binds when equipped",
 0
 ],
