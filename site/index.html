@@ -15,7 +15,7 @@
     <h1 id="title">AH Tracker</h1>
     <p class="sub">WoW Forever · Horde Auction House · EU · PvP ruleset · <a href="fund.html" title="The CIO’s results slide, filled from your trades, ready to download and share">Fund report</a></p>
     <div class="hrow">
-      <label class="hsearch"><span class="lbl">Find an item</span><input id="g-search" type="search" list="itemlist" placeholder="Search any item and press Enter" autocomplete="off"></label>
+      <label class="hsearch"><span class="lbl">Find an item</span><input id="g-search" type="search" placeholder="Search any item and press Enter" autocomplete="off"></label>
       <div class="sellcalc" data-draw="sellcalc" data-source="ledger_pl snaps" aria-label="Sell calculator"></div>
       <div class="cdbox" data-draw="cooldowns" data-source="cooldowns_saved" aria-label="Cooldowns"></div>
     </div>
@@ -118,7 +118,7 @@
     <h2 id="h-explorer">Price explorer</h2>
     <div class="picker row">
       <label class="srch"><span class="lbl">My holdings</span><select id="holdpick" data-draw="hold_pick" data-source="ledger_pl" aria-label="Pick one of your items"></select></label>
-      <label class="srch"><span class="lbl">Any other item</span><input id="pick" list="itemlist" placeholder="Search by name" autocomplete="off"></label>
+      <label class="srch"><span class="lbl">Any other item</span><input id="pick" placeholder="Search by name" autocomplete="off"></label>
     </div>
     <div class="istats" data-draw="istats"></div>
     <details class="fold" id="h-ex-price" open><summary>Price</summary>
@@ -326,7 +326,6 @@
     <h4>Characters</h4>
     <div class="scroll"><table class="tbl" data-tv="chars" data-source="holdings_chars" data-row-key="char"><thead><tr><th data-field="char">Character</th><th data-field="cls">Class</th><th data-field="money">Gold</th><th data-field="units">Items</th><th data-field="worth">Items worth</th><th data-field="total">Gold + items</th></tr></thead><tbody data-draw="hold_chars"></tbody></table></div>
     </details>
-    <datalist id="itemlist" data-draw="itemlist"></datalist>
     <details class="fold" id="h-log" open><summary>Purchase log</summary>
     <div class="tbar"><input class="tfilter" data-tv="log" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_log"></span></div>
     <div class="scroll">

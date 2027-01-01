@@ -7,6 +7,9 @@
   dash.onData(() => { DC.clear(); });
   const D = (id) => { let v = DC.get(id); if (v === undefined) { v = dash.data(id); DC.set(id, v); } return v; };
   const rowsOf = (id) => { const d = D(id); return d.status === "ok" ? d.data : []; };
+  // Every search box matches the same way: all typed words must be in the name, in any order; capitals, apostrophes and punctuation don't matter
+  const plain = (s) => String(s == null ? "" : s).toLowerCase().replace(/['’`]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const matcher = (q) => { const w = plain(q).split(" ").filter(Boolean); return (name) => { const n = plain(name); return w.every((x) => n.includes(x)); }; };
   // Category filter (item class and type as the auction house shows them), applied to the portfolio and to every big table
   WOW.cat = { cls: "", sub: "" };
   let CATC = null;
@@ -135,7 +138,7 @@
   document.querySelectorAll("table[data-tv] tbody[data-draw]").forEach((tb) => { GROBS.observe(tb, { childList: true }); grpClick(tb, tb.closest("table").dataset.tv || tb.dataset.draw); });
 
   // ---------- category filter bar ----------
-  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "s_split", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "itemlist", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
+  const CAT_REDRAW = ["s_value", "s_profit", "s_iftoday", "s_split", "pos_note", "ledger_rows", "sales_rows", "purch_rows", "mylist_rows", "ch_pie", "ch_pl", "ch_pfseries", "pfchips", "pos_chips", "hold_pick", "catsel", "ch_movers", "ch_supply", "ch_sell", "ch_opp"];
   function catChanged() { CAT_REDRAW.forEach((n) => dash.draw(n)); TVKEYS.forEach((k) => redrawTable(k)); }
   dash.draw("catsel", (el) => {
     // the variants list is read here, inside a drawing, so it loads once with the page; when it arrives the tables add their variant buttons
@@ -334,7 +337,7 @@
   function tv(key, rows, cols, text) {
     const s = TV[key] || {};
     let out = WOW.cat.cls ? rows.filter((r) => { const id = r.out != null ? r.out : r.id != null ? r.id : r.item_id; return id == null || catOk(id); }) : rows;   // recipes are filtered by the item they make
-    if (s.q) out = out.filter((r) => String(text(r) == null ? "" : text(r)).toLowerCase().includes(s.q));
+    if (s.q) { const hit = matcher(s.q); out = out.filter((r) => hit(text(r))); }
     if (s.col != null && cols[s.col]) {
       const f = cols[s.col], d = s.dir;
       out = out.slice().sort((a, b) => {
@@ -359,7 +362,7 @@
     redrawTable(key);
   }));
   document.querySelectorAll("input.tfilter").forEach((inp) => inp.addEventListener("input", () => {
-    const key = inp.dataset.tv; (TV[key] || (TV[key] = {})).q = inp.value.trim().toLowerCase(); redrawTable(key);
+    const key = inp.dataset.tv; (TV[key] || (TV[key] = {})).q = plain(inp.value); redrawTable(key);
   }));
   TVKEYS.forEach((k) => dash.draw("tv_" + k, (el) => {
     const s = TV[k] || {};
@@ -730,7 +733,7 @@
     const bar = el$("div", "pfbar"), allB = el$("button", "btn sm", "Select all items"), noneB = el$("button", "btn sm", "Clear"); allB.type = noneB.type = "button"; bar.append(allB, noneB);
     const list = el$("div", "pflist");
     const rowEl = (key, label, icon, count, sub) => { const lb = el$("label", "pfrow" + (sub ? " pfsub" : "")), cb = el$("input"); cb.type = "checkbox"; cb.checked = WOW.pf.has(key); cb.dataset.k = key;
-      lb.append(cb); if (icon) lb.append(icon); lb.append(el$("span", "pfname", label)); if (count != null) lb.append(el$("span", "pfcount", "(" + U.num(count) + ")")); lb.dataset.name = label.toLowerCase(); return lb; };
+      lb.append(cb); if (icon) lb.append(icon); lb.append(el$("span", "pfname", label)); if (count != null) lb.append(el$("span", "pfcount", "(" + U.num(count) + ")")); lb.dataset.name = label; return lb; };
     const hdr = (t) => { const d = el$("div", "pfhead", t); d.dataset.name = "total"; return d; };
     list.append(rowEl("total", "Total", null, null));
     if (clsN.size && catMap().size) {
@@ -750,7 +753,7 @@
     list.append(hdr(inv.length ? "Other items" : "Items"));
     list.append(...rest.map(([id, n]) => rowEl("i" + id, n, iconImg(id), held.get(id) || 0)));
     const invAll = () => inv.length && inv.every(([id]) => WOW.pf.has("i" + id));
-    const applyFind = () => { const q = find.value.trim().toLowerCase(); list.querySelectorAll(".pfrow").forEach((r) => { r.hidden = !!q && r.dataset.name.indexOf(q) < 0 && r.dataset.name !== "total"; }); };
+    const applyFind = () => { const hit = matcher(find.value); list.querySelectorAll(".pfrow").forEach((r) => { r.hidden = r.dataset.name !== "Total" && !hit(r.dataset.name); }); };
     const refresh = () => { list.querySelectorAll("input[data-k]").forEach((c) => { c.checked = c.dataset.k === "inv" ? invAll() : WOW.pf.has(c.dataset.k); }); setTg(); dash.draw("ch_pfseries"); };
     find.addEventListener("input", () => { WOW.pfFind = find.value; applyFind(); });
     list.addEventListener("change", (e) => {
@@ -923,25 +926,52 @@
       return row;
     }));
   });
-  dash.draw("itemlist", (dl) => {
-    if (!ready(dl, ["names"])) return;
-    // the list of ~7,000 names is only rebuilt when the names or the category filter changed, not on every data arrival
-    const names = rowsOf("names"), key = names.length + "|" + WOW.cat.cls + "|" + WOW.cat.sub + "|" + (catMap().size);
-    if (dl._key === key) return;
-    dl._key = key;
-    dl.replaceChildren(...names.filter((r) => catOk(r.id)).map((r) => { const o = el$("option"); o.value = r.name; return o; }));
-  });
-
   // ---------- messages under the game-file sections ----------
   const drawOf = { gold: "gd_msg", hold: "hd_msg" };
   function say(k, ok, text) { WOW.msg[k] = { ok: ok, text: text }; dash.draw(drawOf[k]); }
   WOW.say = say;
   Object.keys(drawOf).forEach((k) => dash.draw(drawOf[k], (el) => { const m = WOW.msg[k]; el.textContent = m ? m.text : ""; el.dataset.tone = m ? (m.ok ? "up" : "down") : ""; }));
-  function resolveItem(txt) {
-    const t = txt.trim().toLowerCase();
-    if (!t || D("names").status !== "ok") return null;
-    const names = D("names").data;
-    return names.find((r) => r.name.toLowerCase() === t) || ((p) => (p.length === 1 ? p[0] : null))(names.filter((r) => r.name.toLowerCase().includes(t)));
+  // ---------- item search (header and Explorer) ----------
+  // Best match first: the exact name, names that start with the text, then the rest; within each, items in the chosen category
+  // come first (others are still found), then those with the most listings now.
+  function findItems(txt) {
+    const t = plain(txt);
+    if (!t || D("names").status !== "ok") return [];
+    const hit = matcher(t), n = new Map(rowsS("latest").map((r) => [r.id, r.n || 0]));
+    return D("names").data.filter((r) => hit(r.name)).map((r) => { const p = plain(r.name); return { r: r, k: p === t ? 0 : p.startsWith(t) ? 1 : 2, c: catOk(r.id) ? 0 : 1, n: n.get(r.id) || 0 }; })
+      .sort((a, b) => (a.k === 0 ? 0 : 1) - (b.k === 0 ? 0 : 1) || a.c - b.c || a.k - b.k || b.n - a.n || a.r.name.localeCompare(b.r.name)).map((x) => x.r);
+  }
+  const MAXHITS = 30;
+  // suggestions under a search box: arrow keys or the mouse to choose, Enter opens the highlighted one (the best match at first)
+  function itemSearch(inp, open) {
+    const box = el$("div", "sugg"); box.id = inp.id + "-list"; box.hidden = true; box.setAttribute("role", "listbox");
+    inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-controls", box.id); inp.setAttribute("aria-expanded", "false");
+    inp.parentNode.append(box);
+    let hits = [], at = 0;
+    const show = (on) => { box.hidden = !on; inp.setAttribute("aria-expanded", String(on)); if (!on) inp.removeAttribute("aria-activedescendant"); };
+    const mark = () => { [...box.children].forEach((o, i) => { if (!hits.length) return; o.setAttribute("aria-selected", String(i === at)); if (i === at) { inp.setAttribute("aria-activedescendant", o.id); if (o.scrollIntoView) o.scrollIntoView({ block: "nearest" }); } }); };
+    const choose = (r) => { show(false); inp.blur(); open(r); };
+    const look = () => {
+      hits = findItems(inp.value).slice(0, MAXHITS); at = 0;
+      if (!plain(inp.value)) return show(false);
+      box.replaceChildren(...(hits.length ? hits.map((r, i) => {
+        const o = el$("div", "sg"), ic = iconImg(r.id), q = qualityOf(r.id); o.id = box.id + i; o.setAttribute("role", "option"); o.dataset.i = i;
+        if (ic) o.append(ic);
+        o.append(el$("span", q == null ? "" : "nm q" + q, r.name)); if (catMap().size) o.title = catText(r.id);
+        return o;
+      }) : [el$("div", "sgnone", D("names").status === "loading" ? "Loading…" : "No item found")]));
+      show(true); mark();
+    };
+    inp.addEventListener("input", look);
+    inp.addEventListener("focus", () => { if (inp.value) look(); });
+    inp.addEventListener("blur", () => show(false));
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); if (box.hidden) look(); if (hits[at]) choose(hits[at]); }
+      else if (e.key === "Escape") show(false);
+      else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && hits.length) { e.preventDefault(); if (box.hidden) return look(); at = (at + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; mark(); }
+    });
+    box.addEventListener("mousedown", (e) => e.preventDefault());   // keeps the box open until the click lands
+    box.addEventListener("click", (e) => { e.preventDefault(); const o = e.target.closest(".sg"); if (o) choose(hits[+o.dataset.i]); });
   }
   const val = (sel) => { const e = document.querySelector(sel); return e ? e.value : ""; };
   const coins = (g, s, c) => (+val(g) || 0) * 10000 + (+val(s) || 0) * 100 + (+val(c) || 0);
@@ -1000,8 +1030,7 @@
     });
   }
   const pick = document.querySelector("#pick");
-  function pickNow() { if (!pick) return; const it = resolveItem(pick.value); if (it) { select(it.id, false); pick.blur(); } }
-  if (pick) { pick.addEventListener("change", pickNow); pick.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pickNow(); } }); }
+  if (pick) itemSearch(pick, (r) => { pick.value = r.name; select(r.id, false); });
   // Explorer: one dropdown with what you hold now (most valuable first) instead of a chip per item
   dash.draw("hold_pick", (sel) => {
     if (!ready(sel, ["ledger_pl"])) return;
@@ -1130,9 +1159,9 @@
   const SCOLS = [(r) => r.name, (r) => r.min, (r) => r.vendor, (r) => r.vs_vendor, (r) => r.under_units, (r) => r.under_profit, (r) => r.n, (r) => r.chg24, (r) => r.dev7, (r) => r.sold_day, (r) => r.uses];
   WOW.tag = "";
   function scanRows() {
-    const term = WOW.q.trim().toLowerCase();
+    const term = plain(WOW.q);
     let rows = rowsOf("scanner");
-    if (term) rows = rows.filter((r) => r.name.toLowerCase().includes(term));
+    if (term) { const hit = matcher(term); rows = rows.filter((r) => hit(r.name)); }
     if (WOW.tag === "writ") rows = rows.filter((r) => r.writ);
     else if (WOW.tag) rows = rows.filter((r) => r.uses.split(", ").includes(WOW.tag) || r.makes.split(", ").includes(WOW.tag));
     const p = WOW.preset, cmp = (f, dir) => (a, b) => dir * (f(a) - f(b));
@@ -1989,11 +2018,7 @@
 
   // ---------- global item search ----------
   const gs = document.querySelector("#g-search");
-  if (gs) {
-    const go = () => { const it = resolveItem(gs.value); if (it) { select(it.id, true); gs.value = ""; gs.blur(); } };
-    gs.addEventListener("change", go);
-    gs.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
-  }
+  if (gs) itemSearch(gs, (r) => { gs.value = ""; select(r.id, true); });
 
   // ---------- small stat grid helper ----------
   const statCell = (label, node, tone) => { const d = el$("div"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); if (tone) v.dataset.tone = tone; d.append(el$("span", "lbl", label), v); return d; };

@@ -2,14 +2,14 @@
 """Build the dashboard's data files from a clone of the wowforeverAH repo.
 usage: build_dashboard_data.py <repo_clone> <out_dir>
 Writes: snaps.json, history.json (one row per item, arrays aligned to snaps), names.json, runs.json and the other datasets below
-Snapshots whose prices equal the previous one are skipped. Old snapshots are thinned out and rarely traded
-items are left out so that the page stays small (budget below)."""
+Snapshots whose prices equal the previous one are skipped. Every item that was ever listed is kept;
+old snapshots are thinned out, and thinned more when history.json passes the budget below."""
 import csv, glob, gzip, hashlib, json, os, sys
 from datetime import datetime, timezone
 
 repo, out = sys.argv[1], sys.argv[2]
 here = os.path.dirname(os.path.abspath(__file__))
-BUDGET = 9_000_000          # bytes for history.json
+BUDGET = 25_000_000         # bytes for history.json (about 5 MB compressed on the way to the browser)
 H = 3600
 names = json.load(open(os.path.join(repo, "items.json"), encoding="utf-8"))
 
@@ -33,8 +33,8 @@ for f in sorted(glob.glob(os.path.join(repo, "data/*/*/*/*.csv.gz"))):
     snaps.append((t, {int(r["item_id"]): r for r in rows}))
 snaps.sort(key=lambda s: s[0])
 
-# ---- thin out old snapshots: all in last 48 h, 1 per 6 h up to 14 days, 1 per day beyond ----
-def thin(snaps):
+# ---- thin out old snapshots: all in last 48 h, 1 per 6 h up to 14 days, 1 per `far` days beyond ----
+def thin(snaps, mid=14, far=1):
     if not snaps:
         return snaps
     newest = snaps[-1][0]
@@ -43,7 +43,7 @@ def thin(snaps):
         age = newest - t
         if age <= 48 * H:
             keep.append((t, rows)); continue
-        bucket = ("6h", t // (6 * H)) if age <= 14 * 24 * H else ("d", t // (24 * H))
+        bucket = ("6h", t // (6 * H)) if age <= mid * 24 * H else ("d", t // (far * 24 * H))
         if bucket in seen:
             continue
         seen.add(bucket); keep.append((t, rows))
@@ -51,12 +51,10 @@ def thin(snaps):
 # ---- price by hour of day, from ALL snapshots of the last 28 days (the thinned list above would favour the hours
 # where the 6-hourly buckets start); per item and UTC hour: mean lowest buyout and number of snapshots ----
 all_snaps = snaps
-snaps = thin(snaps)
-T = [s[0] for s in snaps]
 
-# ---- per-item columns, dropping rarely listed items until the file fits the budget ----
-ids = sorted({i for _, rows in snaps for i in rows if str(i) in names})
-def build(threshold):
+# ---- per-item columns for every item that was ever listed. Items are never dropped to save space (that once hid 4,800 of
+# them from the site); when the file passes the budget, old snapshots are thinned more instead ----
+def build(snaps, ids):
     out_rows = []
     for i in ids:
         cols = {k: [] for k in "mdqnox"}
@@ -74,15 +72,17 @@ def build(threshold):
             cols["o"].append(to_int(r.get("sold_est")))
             cols["x"].append(to_int(r.get("expired_est")))
             maxn = max(maxn, to_int(r["num_listings"]) or 0)
-        if maxn >= threshold:
+        if maxn > 0:
             out_rows.append({"id": i, **cols})
     return out_rows
-for threshold in (3, 5, 10, 20, 40, 80, 160):
-    hist = build(threshold)
+for mid, far in ((14, 1), (7, 1), (7, 2), (7, 4), (7, 7), (7, 14)):
+    snaps = thin(all_snaps, mid, far)
+    hist = build(snaps, sorted({i for _, rows in snaps for i in rows if str(i) in names}))
     blob = json.dumps({"rows": hist}, separators=(",", ":"))
     if len(blob) <= BUDGET:
         break
-meta_note = f"Items with at least {threshold} listings at some point; old snapshots thinned (all <48 h, 6-hourly <14 d, then daily)"
+T = [s[0] for s in snaps]
+meta_note = f"Every item ever listed; old snapshots thinned (all <48 h, 6-hourly <{mid} d, then every {far} d)"
 hist_doc = {"rows": hist, "meta": [
     {"label": "Source", "value": "Blizzard Game Data API, ruleset 1 (PvP), EU, Horde Auction House"},
     {"label": "Collector", "value": "collect.py in github.com/bolljohan1234/wowforeverAH (GitHub Actions)"},
@@ -222,7 +222,7 @@ else:
 json.dump({"rows": runs, "meta": [{"label": "Source", "value": "runs.csv in the repository" if os.path.exists(rp) else "Snapshot file names (runs.csv does not exist yet)"}]},
           open(os.path.join(out, "runs.json"), "w"), separators=(",", ":"))
 
-print(f"{len(T)} distinct snapshots, {len(hist)} items (threshold {threshold}), history {len(blob)/1e6:.2f} MB, {len(runs)} runs")
+print(f"{len(T)} distinct snapshots, {len(hist)} items (6-hourly to {mid} d, then every {far} d), history {len(blob)/1e6:.2f} MB, {len(runs)} runs")
 
 # profession data (optional): professions.json from the collector -> profs.json rows {id, uses, makes}
 pp = os.path.join(repo, "professions.json")

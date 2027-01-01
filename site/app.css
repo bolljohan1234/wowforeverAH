@@ -256,6 +256,13 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .pftoggle { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wow .pfpanel { position: absolute; left: 0; top: calc(100% + 4px); z-index: 30; width: min(360px, 86vw); background: #102036; border: 1px solid #20406e; border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: 8px; }
 .wow .pfpanel[hidden] { display: none; }
+.wow .hsearch, .wow .srch { position: relative; }
+.wow .sugg { position: absolute; left: 0; top: calc(100% + 4px); z-index: 40; width: 100%; min-width: 280px; max-height: 340px; overflow-y: auto; background: #102036; border: 1px solid #20406e; border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: 4px; font-size: var(--fs-text); }
+.wow .sugg[hidden] { display: none; }
+.wow .sg { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 5px; cursor: pointer; }
+.wow .sg:hover { background: rgba(47,127,230,.16); }
+.wow .sg[aria-selected="true"] { background: rgba(47,127,230,.32); }
+.wow .sgnone { padding: 6px 8px; color: var(--color-fg-muted); }
 .wow .pffind { width: 100%; box-sizing: border-box; }
 .wow .pfbar { display: flex; gap: 6px; margin: 6px 0; }
 .wow .pflist { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; }
