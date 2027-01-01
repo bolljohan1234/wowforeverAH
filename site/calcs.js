@@ -87,8 +87,10 @@
     fn: (g, fund) => {
       const db = g[0]; if (!db || !db.events) return [];
       const m = new Map(), fm = fund.find((r) => r.kind === "meta"), FC = fm ? fm.char : null;   // the fund character is kept apart
+      // gathering and looting right after a cast is recorded as "made" too: only a batch that used materials is crafting, the rest counts as collected
+      const crafts = new Set(Object.values(db.events).filter((e) => e.kind === "craft_use").map((e) => e.char + "|" + e.craft));
       for (const e of Object.values(db.events)) {
-        if (e.char === FC) continue;
+        if (e.char === FC || (e.kind === "craft_made" && !crafts.has(e.char + "|" + e.craft))) continue;
         const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", craft_made: "made", disenchant: "disenchanted", de_made: "dmade", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
         if (!k || e.id == null) continue;
         const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, made: 0, disenchanted: 0, dmade: 0, used: 0, traded: 0, guildbank: 0 };
