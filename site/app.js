@@ -350,6 +350,7 @@
     }
     const lim = LIMIT[key];
     const total = out.length;
+    s.rows = out; TV[key] = s;   // everything that matches, for totals rows (the table may draw fewer)
     if (lim && !s.all && !s.q && total > lim) out = out.slice(0, lim);
     if (out.length > MAXROWS) out = out.slice(0, MAXROWS);   // never draw more rows than this; the line above the table says so
     if (s.total !== total || s.shown !== out.length) { s.total = total; s.shown = out.length; TV[key] = s; setTimeout(() => dash.draw("tv_" + key), 0); }
@@ -379,6 +380,7 @@
       b.onclick = () => { s.all = !s.all; TV[k] = s; redrawTable(k); };
       kids.push(b);
     }
+    else if (s.total > s.shown) kids.push(document.createTextNode(" Showing " + U.num(s.shown) + " of " + U.num(s.total) + " (at most " + MAXROWS + " rows are drawn: filter to narrow it down). The total counts all of them."));
     el.replaceChildren(...kids);
   }));
 
@@ -589,7 +591,7 @@
       cn(r.value), r.share == null ? "—" : U.pct(r.share), cn(r.afterT), cn(r.vendor), cn(r.vendor_value), r.sold > 0 || r.paid > 0 || r.dep > 0 ? (() => { const c = U.coin(r.real, { signed: true, tone: true }); if (r.dep > 0) { const w = el$("span", "", ""); w.append(c); w.title = "Includes " + U.coinText(r.dep) + " in deposits lost on listings that expired or were cancelled"; return w; } return c; })() : "—", r.qty > 0 ? U.coin(r.unreal, { signed: true, tone: true }) : "—", r.ur_pct == null ? "—" : pctNode(r.ur_pct),
       devCell(r.id, r.dev7), r.chg24 == null ? "—" : pctNode(r.chg24), r.advice && r.qty > 0 ? (() => { const s = tn(r.short, r.tone === "flat" ? "" : r.tone); s.title = r.advice; s.className = "why"; return s; })() : "—",
       r.collected ? U.num(r.collected) : "—", cn(r.list_at), cn(r.each), r.each ? U.coin(r.real_total) : "—", r.days == null ? "—" : U.num(r.days, 1), r.note], r.id))));
-    if (rows.length) tb.append(totRow(GSUM.pos(rows)));
+    if (rows.length) tb.append(totRow(GSUM.pos(TV.pos.rows)));
   });
   dash.draw("ledger_note", (el) => {
     const d = D("ledger_pl");
@@ -609,7 +611,7 @@
     depCell(sumOf(rows, (r) => r.dep_lost), sumOf(rows, (r) => r.dep_unk), true), depCell(sumOf(rows, (r) => r.dep_risk), sumOf(rows, (r) => r.dep_risk_unk), false, sumOf(rows, (r) => r.dep_risk_n))];
   dash.draw("mylist_rows", (tb) => {
     if (!ready(tb, ["my_listings", "latest", "deposits_saved"])) return;
-    const low = new Map(rowsOf("latest").map((r) => [r.id, r.m]));
+    const low = new Map(rowsOf("latest").map((r) => [r.id, r.min]));
     const rows = tv("mylist", rowsS("my_listings"), [(r) => r.item, (r) => r.posted, (r) => r.avg_post, (r) => r.sold, (r) => r.avg_sold, (r) => r.back, (r) => r.avg_back, (r) => r.rate, (r) => r.dep_lost, (r) => r.dep_risk], (r) => r.item);
     const pctTone = (v) => { const s = el$("span", "", v == null ? "—" : U.pct(v)); if (v != null) s.dataset.tone = v >= 0.5 ? "up" : "down"; return s; };
     tb.replaceChildren(...rows.map((r) => {
@@ -617,7 +619,7 @@
       if (r.avg_post != null && now) lp.title = "Lowest on the AH now: " + U.coinText(now);
       return reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.posted), lp, U.num(r.sold), r.avg_sold == null ? "—" : U.coin(r.avg_sold), r.back ? U.num(r.back) : "—", r.avg_back == null ? "—" : U.coin(r.avg_back), pctTone(r.rate), depCell(r.dep_lost, r.dep_unk, true), depCell(r.dep_risk, r.dep_risk_unk, false, r.dep_risk_n)], r.id));
     }));
-    if (rows.length) tb.append(totRow(GSUM.mylist(rows)));
+    if (rows.length) tb.append(totRow(GSUM.mylist(TV.mylist.rows)));
     else tb.replaceChildren(tr("none", [el$("span", "muted", "Nothing posted yet."), "", "", "", "", "", "", "", "", ""]));
   });
   dash.draw("purch_rows", (tb) => {
@@ -630,7 +632,7 @@
     const went = (r) => { const f = fl.get(r.id) || {}, parts = [["sold", sold.get(r.id)], ["vendored", f.vendored], ["crafted", f.crafted], ["disenchanted", f.disenchanted], ["used", f.used], ["traded", f.traded], ["guild bank", f.guildbank]].filter((p) => p[1] > 0); return parts.map((p) => U.num(p[1]) + " " + p[0]).join(" · "); };
     const rows = tv("purch", rowsS("ledger_pl").filter((r) => r.bought > 0).map((r) => Object.assign({}, r, { last: last.get(r.id) || "", went: went(r) })), [(r) => r.item, (r) => r.bought, (r) => r.avg, (r) => r.paid, (r) => r.last, (r) => r.qty, (r) => r.went], (r) => r.item);
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [nameCell(r.item, r.id), U.num(r.bought), U.coin(r.avg), U.coin(r.paid), r.last || "—", U.num(r.qty), r.went ? el$("span", "sm", r.went) : el$("span", "muted", "—")], r.id))));
-    if (rows.length) tb.append(totRow(GSUM.purch(rows)));
+    if (rows.length) tb.append(totRow(GSUM.purch(TV.purch.rows)));
   });
   WOW.pieMode = "money";
   document.querySelectorAll("[data-piemode]").forEach((b) => b.addEventListener("click", () => {
@@ -1517,7 +1519,8 @@
     const m = fundMeta(), S = rowsOf("fund_sum")[0];
     if (!m || !S || !S.paid) return U.empty(el, m ? "No money paid in yet." : "No fund in the game file yet.");
     const toT = (date, time) => new Date(date + "T" + (time || "12:00") + ":00").getTime();
-    const ev = rowsOf("ledger_fund").map((l) => ({ t: toT(l.date, l.time), how: l.how, id: l.item_id, q: l.qty, u: l.unit })).sort((a, b) => a.t - b.t);
+    const ev = rowsOf("ledger_fund").map((l) => ({ t: toT(l.date, l.time), how: l.how, id: l.item_id, q: l.qty, u: l.unit }))
+      .concat(rowsOf("deposits_fund").filter((d) => d.kind === "lost" && d.dep > 0).map((d) => ({ t: toT(d.date, d.time), how: "deposit", q: 1, u: d.dep }))).sort((a, b) => a.t - b.t);
     // every investor counts from the fund's start, whenever the gold arrived (user 2026-12-08)
     const inv = rowsOf("fund_saved").filter((r) => r.kind === "inv").map((r) => ({ t: toT(m.start || r.date, "00:00"), v: r.paid })).sort((a, b) => a.t - b.t);
     const snaps = rowsOf("snaps"), byId = new Map(rowsOf("hist").map((r) => [r.id, r]));
@@ -1531,7 +1534,8 @@
       const p = cash;
       for (const e of ev) {
         if (e.t > t) break;
-        if (e.how === "bought" || e.how === "buyback") { cash -= e.q * e.u; H.set(e.id, (H.get(e.id) || 0) + e.q); }
+        if (e.how === "deposit") cash -= e.u;
+        else if (e.how === "bought" || e.how === "buyback") { cash -= e.q * e.u; H.set(e.id, (H.get(e.id) || 0) + e.q); }
         else if (e.how === "collected") H.set(e.id, (H.get(e.id) || 0) + e.q);
         else { cash += e.q * e.u; H.set(e.id, (H.get(e.id) || 0) - e.q); }
       }
@@ -1557,7 +1561,7 @@
     series.forEach((s) => {
       svg.append("path").attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2.2).attr("d", d3.line((p, i) => x(i), (p) => y(p[s.key]))(pts));
       pts.forEach((p, i) => svg.append("circle").attr("cx", x(i)).attr("cy", y(p[s.key])).attr("r", 4).attr("fill", s.color)
-        .append("title").text(p.label + " · " + ymdLocal(p.t) + (p.label === "Now" ? " " + hmLocal(p.t) : "") + "\nFund value: " + U.coin(p.val, { trim: false }) + "\nPaid in: " + U.coin(p.paid, { trim: false }) + "\nMultiple: " + (p.paid ? (p.val / p.paid).toFixed(2) + "x" : "—")));
+        .append("title").text(p.label + " · " + ymdLocal(p.t) + (p.label === "Now" ? " " + hmLocal(p.t) : "") + "\nFund value: " + U.coinText(p.val) + "\nPaid in: " + U.coinText(p.paid) + "\nMultiple: " + (p.paid ? (p.val / p.paid).toFixed(2) + "x" : "—")));
     });
     const leg = el$("div", "legend");
     series.forEach((s) => { const it = el$("span", "lg"); it.title = s.key === "paid" ? "Everything the investors have paid in (Legacy.lua)" : "Gold + items at that time's lowest price, after the 5% cut; Now = today's fund value"; const sw = el$("i"); sw.style.cssText = "display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:" + s.color; it.append(sw, s.label); it.style.marginRight = "14px"; leg.append(it); });

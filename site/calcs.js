@@ -83,11 +83,12 @@
   dash.calc("item_flows", {
     title: "Where items went",
     description: "Units per item that left your characters other than by an AH sale: vendored (minus buybacks), used in crafting, disenchanted, used up, traded, put in the guild bank; plus units made by crafting or disenchanting. From the addon's events (v0.5.0 on).",
-    inputs: ["gamedb"],
-    fn: (g) => {
+    inputs: ["gamedb", "fund_saved"],
+    fn: (g, fund) => {
       const db = g[0]; if (!db || !db.events) return [];
-      const m = new Map();
+      const m = new Map(), fm = fund.find((r) => r.kind === "meta"), FC = fm ? fm.char : null;   // the fund character is kept apart
       for (const e of Object.values(db.events)) {
+        if (e.char === FC) continue;
         const k = { vendor: "vendored", buyback: "vendored", craft_use: "crafted", craft_made: "made", disenchant: "disenchanted", de_made: "dmade", used: "used", traded: "traded", guildbank: "guildbank" }[e.kind];
         if (!k || e.id == null) continue;
         const id = Number(e.id), r = m.get(id) || { id: id, vendored: 0, crafted: 0, made: 0, disenchanted: 0, dmade: 0, used: 0, traded: 0, guildbank: 0 };
@@ -237,31 +238,42 @@
 
   dash.calc("pf_items", {
     title: "Position value over time, per item",
-    description: "For every item you hold or have held (logged, collected, or in the game file): how many units you owned at each snapshot times its lowest buyout then. Units that are in the game but not in your log are assumed to have been held the whole time. Value is empty when the item had no listings.",
-    inputs: ["ledger_all", "hist", "snaps", "ledger_pl"],
-    fn: (ledger, history, snaps, pl) => {
+    description: "For every item you hold or have held (logged, collected, or in the game file): how many units you owned at each snapshot times its lowest buyout then. Units used in crafting, disenchanted, used up or traded leave on their day, crafted ones arrive on theirs; any difference left against the game is assumed for the whole time, so the last point is what you hold now. A price over 10 times the item's usual price around that time is one overpriced listing and is replaced by the usual one. Value is empty when the item had no listings.",
+    inputs: ["ledger_all", "hist", "snaps", "ledger_pl", "gamedb", "fund_saved"],
+    fn: (ledger, history, snaps, pl, g, fund) => {
       const day = (t) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
       const byId = new Map(history.map((r) => [r.id, r]));
       const items = new Map();
       for (const l of ledger) { if (!items.has(l.id)) items.set(l.id, { id: l.id, item: l.item, ev: [], extra: 0 }); items.get(l.id).ev.push(l); }
-      for (const p of pl) {
-        if (!(p.qty > 0)) continue;
-        if (!items.has(p.id)) items.set(p.id, { id: p.id, item: p.item, ev: [], extra: 0 });
-        const it = items.get(p.id);
-        let fin = 0; for (const e of it.ev) fin += OUT(e) ? -e.qty : e.qty;
-        it.extra = Math.max(0, p.qty - Math.max(0, fin));   // units that are in the game but not in the log
+      for (const p of pl) if (p.qty > 0 && !items.has(p.id)) items.set(p.id, { id: p.id, item: p.item, ev: [], extra: 0 });
+      // units made and used up outside trades
+      const FLOW = { craft_made: 1, de_made: 1, craft_use: -1, disenchant: -1, used: -1, traded: -1, guildbank: -1 }, fm = fund.find((r) => r.kind === "meta"), FC = fm ? fm.char : null;
+      for (const e of Object.values((g[0] && g[0].events) || {})) {
+        const s = e && FLOW[e.kind], it = s && e.char !== FC ? items.get(Number(e.id)) : null;
+        if (it) it.ev.push({ date: day(Number(e.t) * 1000), d: s * (Number(e.qty) || 0) });
       }
-      const days = snaps.map((s) => day(s.t));
+      const heldNow = new Map(pl.map((p) => [p.id, p.qty])), delta = (e) => (e.d != null ? e.d : OUT(e) ? -e.qty : e.qty);
+      for (const it of items.values()) {
+        it.ev.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+        it.extra = (heldNow.get(it.id) || 0) - it.ev.reduce((a, e) => a + delta(e), 0);   // what the records don't explain
+      }
+      const days = snaps.map((s) => day(s.t)), last = snaps.length - 1;
+      const priceOf = (m, k) => {
+        if (m[k] == null || k === last) return m[k];
+        const near = m.slice(Math.max(0, k - 4), k + 5).filter((v) => v != null).sort((a, b) => a - b), mid = near[near.length >> 1];
+        return near.length >= 5 && m[k] > mid * 10 ? mid : m[k];
+      };
       const out = [];
       for (const it of items.values()) {
         const h = byId.get(it.id);
         if (!h) continue;
+        let i = 0, sum = it.extra;
         for (let k = 0; k < snaps.length; k++) {
-          let q = 0;
-          for (const e of it.ev) if (e.date <= days[k]) q += OUT(e) ? -e.qty : e.qty;
-          q = Math.max(0, q) + it.extra;
+          while (i < it.ev.length && it.ev[i].date <= days[k]) sum += delta(it.ev[i++]);
+          const q = k === last ? heldNow.get(it.id) || 0 : sum;
           if (q <= 0) continue;
-          out.push({ t: snaps[k].t, id: it.id, item: it.item, qty: q, value: h.m[k] == null ? null : h.m[k] * q });
+          const price = priceOf(h.m, k);
+          out.push({ t: snaps[k].t, id: it.id, item: it.item, qty: q, value: price == null ? null : price * q });
         }
       }
       return out;
