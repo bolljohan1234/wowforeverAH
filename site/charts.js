@@ -146,7 +146,7 @@
       if (s.id != null) { sp.dataset.tip = s.id; const src = ICON.of ? ICON.of(s.id) : null; if (src) { const im = el$("img", "ico"); im.src = src; im.alt = ""; im.width = 16; im.height = 16; sp.append(im); } }
       sp.append(s.label); legend.append(sp); });
     (ref || []).filter((r) => r.legend !== false).forEach((r) => { const sp = el$("span"); const sw = el$("i", "sw ref"); if (r.color) sw.style.borderColor = r.color; sp.append(sw, r.label); legend.append(sp); });
-    [...new Map(marks.map((k) => [k.legend, k])).values()].filter((k) => k.legend).forEach((k) => { const sp = el$("span"); const sw = el$("i", "sw mark"); sw.style.background = k.color; sp.append(sw, k.legend); legend.append(sp); });
+    [...new Map(marks.map((k) => [k.legend, k])).values()].filter((k) => k.legend).forEach((k) => { const sp = el$("span"); const sw = el$("i", "sw mark" + (k.shape === "square" ? " sq" : "")); sw.style.background = k.color; sp.append(sw, k.legend); legend.append(sp); });
 
     const svg = d3.create("svg").attr("class", "wow-chart").attr("width", W).attr("height", Hh).attr("viewBox", [0, 0, W, Hh]).attr("role", "img").attr("aria-label", o.aria || "Line chart");
     timeAxis(svg.append("g").attr("transform", "translate(0," + (Hh - m.b) + ")"), x, t0, t1);
@@ -162,8 +162,8 @@
       if (s.pts.length > 1) svg.append("path").datum(s.pts).attr("fill", "none").attr("stroke-width", 2).style("stroke", s.color).attr("d", d3.line().x((p) => x(p.t)).y((p) => y(p.v)));
       svg.selectAll(null).data(s.pts.length > 60 ? [] : s.pts).join("circle").attr("cx", (p) => x(p.t)).attr("cy", (p) => y(p.v)).attr("r", 3.2).style("fill", s.color);
     });
-    const dia = d3.symbol().type(d3.symbolDiamond).size(78);
-    marks.forEach((k) => svg.append("path").attr("d", dia).attr("transform", "translate(" + x(k.at) + "," + y(k.v) + ")").style("fill", k.color).style("stroke", "rgba(10,12,18,.9)").style("stroke-width", 1.5));
+    const dia = d3.symbol().type(d3.symbolDiamond).size(78), squ = d3.symbol().type(d3.symbolSquare).size(78);   // squares: the joint fund
+    marks.forEach((k) => svg.append("path").attr("d", k.shape === "square" ? squ : dia).attr("transform", "translate(" + x(k.at) + "," + y(k.v) + ")").style("fill", k.color).style("stroke", k.shape === "square" ? "#f4f7fc" : "rgba(10,12,18,.9)").style("stroke-width", 1.5));
     const times = [...new Set(all.map((p) => p.t).concat(marks.map((k) => k.at)))].sort((a, b) => a - b);
     el.replaceChildren(legend, svg.node());
     const tip = tooltip(el, svg, (t) => [line$(o.dayhead ? fmtDay(new Date(t)) : daily ? fmtDay(new Date(t)) + " · average of the day" : when(t))].concat(series.map((s) => {
@@ -179,7 +179,7 @@
       }
       return row;
     }).filter(Boolean).concat((ref || []).map((r) => { const row = line$((r.tip || r.label) + ": "); row.append((o.tipfmt || o.yfmt)(r.v)); row.style.opacity = ".9"; return row; }),
-      marks.filter((m) => m.at === t).map((m) => { const row = line$(""); const sw = el$("i", "sw mark"); sw.style.background = m.color; row.append(sw, ...m.lines); return row; }))));
+      marks.filter((m) => m.at === t).map((m) => { const row = line$(""); const sw = el$("i", "sw mark" + (m.shape === "square" ? " sq" : "")); sw.style.background = m.color; row.append(sw, ...m.lines); return row; }))));
     const hl = svg.append("g").style("pointer-events", "none");
     svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", Hh - m.t - m.b).attr("fill", "transparent")
       .on("mousemove", (ev) => {

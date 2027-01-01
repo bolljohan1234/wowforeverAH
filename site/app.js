@@ -512,20 +512,40 @@
       U.num(sumOf(rows, (r) => r.collected)), "", "", gold(sumOf(rows, (r) => r.real_total)), "", ""];
   };
   const PLACES = ["bags", "bank", "mail", "AH", "equipped"];
-  const holders = () => {
+  // the game's own class colours (shaman a little lighter, so it reads on navy); no class = warband bank
+  const CLSCOL = { 1: "#c69b6d", 2: "#f48cba", 3: "#aad372", 4: "#fff468", 5: "#ffffff", 6: "#e0485c", 7: "#3d94ff", 8: "#3fc7eb", 9: "#9c9df5", 10: "#00ff98", 11: "#ff7c0a", 12: "#b85be0", 13: "#3fae9b" };
+  const shortName = (c) => String(c).replace(/-[^-]+$/, "");
+  const whoNode = (char, cls) => { const n = el$("span", "who", shortName(char)); n.style.color = CLSCOL[cls] || "#abbcd3"; return n; };
+  const holders = (src) => {
     const m = new Map();
-    for (const c of rowsOf("holdings_tradeable")) for (const [k, v] of Object.entries(c.items || {})) {
+    for (const c of rowsOf(src || "holdings_tradeable")) for (const [k, v] of Object.entries(c.items || {})) {
       const id = Number(k), n = v.reduce((a, b) => a + b, 0); if (!n) continue;
       if (!m.has(id)) m.set(id, []);
-      m.get(id).push({ who: c.char.replace(/-[^-]+$/, ""), n: n, where: v.map((q, i) => (q ? q + " " + PLACES[i] : "")).filter(Boolean).join(", ") });
+      m.get(id).push({ who: shortName(c.char), cls: c.cls, n: n, where: v.filter(Boolean).length === 1 ? PLACES[v.findIndex(Boolean)] : v.map((q, i) => (q ? U.num(q) + " " + PLACES[i] : "")).filter(Boolean).join(" · ") });
     }
     m.forEach((a) => a.sort((x, y) => y.n - x.n));
     return m;
   };
-  // who holds an item, one line per character: [{who, n, where}] (empty when you hold none or the game file isn't read yet)
-  const ownersOf = (id) => (D("holdings_tradeable").status === "ok" ? holders().get(id) || [] : []);
+  // who holds an item, one line per character: [{who, cls, n, where}] (empty when nobody does or the game file isn't read yet).
+  // Your own characters and the joint fund's character are always two separate lists
+  const ownersOf = (id) => holders().get(id) || [];
+  const fundOwnersOf = (id) => holders("fund_hold").get(id) || [];
+  const fundName = () => (rowsOf("fund_saved").find((r) => r.kind === "meta") || {}).name || "Fund";
+  const unitsOf = (list) => list.reduce((a, x) => a + x.n, 0);
   const ownerLine = (x) => x.who + ": " + U.num(x.n) + " (" + x.where + ")";
-  const itemTitle = (id) => [catMap().size ? catText(id) : ""].concat(ownersOf(id).map(ownerLine)).filter(Boolean).join("\n");
+  // plain text, only for dropdown options (the browser can't show anything else there)
+  const itemTitle = (id) => [catMap().size ? catText(id) : ""].concat(ownersOf(id).map(ownerLine), fundOwnersOf(id).map((x) => fundName() + " – " + ownerLine(x))).filter(Boolean).join("\n");
+  // one line per character: name in class colour, units, where they are
+  const ownerList = (list) => {
+    const t = el$("div", "owners");
+    for (const x of list) t.append(whoNode(x.who, x.cls), el$("b", "", U.num(x.n)), el$("span", "where", x.where));
+    return t;
+  };
+  // the tooltip's blocks: yours first, the fund's under its own striped heading
+  const ownerBlocks = (id) => [["Yours", ownersOf(id), ""], [fundName(), fundOwnersOf(id), " fund"]].filter((g) => g[1].length).map(([name, list, cls]) => {
+    const d = el$("div", "tsec" + cls), h = el$("div", "thead");
+    h.append(el$("span", "", name), el$("b", "", U.num(unitsOf(list)))); d.append(h, ownerList(list)); return d;
+  });
   const sourceOf = (r) => {
     const f = (D("item_flows").status === "ok" ? rowsOf("item_flows") : []).find((x) => x.id === r.id) || {};
     const b = r.bought || 0, made = f.made || 0, dm = f.dmade || 0, coll = Math.max(0, (r.collected || 0) - made - dm);
@@ -560,11 +580,9 @@
     const rows = tv("pos", base, [(r) => r.item, (r) => r.qty, (r) => r.avg, (r) => r.price, (r) => r.med, (r) => r.be, (r) => r.paid, (r) => r.sold, (r) => (r.sold > 0 ? r.avg_sale : null), (r) => r.revenue, (r) => r.value, (r) => r.share, (r) => r.afterT, (r) => r.vendor, (r) => r.vendor_value,
       (r) => (r.sold > 0 || r.paid > 0 || r.dep > 0 ? r.real : null), (r) => (r.qty > 0 ? r.unreal : null), (r) => r.ur_pct, (r) => r.dev7, (r) => r.chg24, (r) => r.advice, (r) => r.collected, (r) => r.list_at, (r) => r.each, (r) => r.real_total, (r) => r.days, (r) => r.note], (r) => r.item);
     const cn = (v, o) => (v == null ? "—" : U.coin(v, o));
-    const HM = D("holdings_tradeable").status === "ok" ? holders() : new Map();
     const qtyCell = (r) => {
       if (!(r.qty > 0)) return el$("span", "muted", r.sold > 0 ? "0 (sold)" : "0 (used)");
-      const s = el$("span", "qtyh", U.num(r.qty)), h = HM.get(r.id);
-      if (h && h.length) s.title = h.map(ownerLine).join("\n");
+      const s = el$("span", "qtyh", U.num(r.qty)); s.dataset.tip = r.id;
       return s;
     };
     tb.replaceChildren(...rows.map((r) => reg(r, tr(r.item, [(() => { const c = nameCell(r.item, r.id); c.append(" ", srcBadge(r)); return c; })(), qtyCell(r), cn(r.avg), r.price == null ? "no listings" : U.coin(r.price), cn(r.med), beCell(r.be, r.price), U.coin(r.paid || 0), r.sold > 0 ? U.num(r.sold) : "—", r.sold > 0 ? cn(r.avg_sale) : "—", r.revenue ? U.coin(r.revenue) : "—",
@@ -779,6 +797,15 @@
     }
     return out;
   }
+  // the same for the joint fund's trades (squares instead of diamonds), only in the Explorer
+  function fundMarks(id) {
+    const nm = fundName();
+    return rowsOf("ledger_fund").filter((l) => Number(l.item_id) === id && l.unit > 0 && ["bought", "sold", "vendored"].includes(l.how)).map((l) => {
+      const buy = l.how === "bought";
+      return { id: id, t: new Date(l.date + "T" + (l.time || "12:00") + ":00").getTime(), v: l.unit, color: buy ? "#f07a76" : "#5fcf93", shape: "square", legend: nm + (buy ? " purchases" : " sales"),
+        lines: [nm + (buy ? " bought " : l.how === "vendored" ? " vendored " : " sold ") + U.num(l.qty) + " × ", U.coin(l.unit, { trim: false }), (buy ? "" : " (received)") + " · " + l.date + (l.time ? " " + l.time : "")] };
+    });
+  }
   function pfBuckets(times) {
     const tN = times[times.length - 1], H = 3600e3, D1 = 24 * H;
     let from = -Infinity, unit = "day";
@@ -933,7 +960,7 @@
       box.replaceChildren(...(hits.length ? hits.map((r, i) => {
         const o = el$("div", "sg"), ic = iconImg(r.id), q = qualityOf(r.id); o.id = box.id + i; o.setAttribute("role", "option"); o.dataset.i = i;
         if (ic) o.append(ic);
-        o.append(el$("span", q == null ? "" : "nm q" + q, r.name)); o.title = itemTitle(r.id);
+        o.append(el$("span", q == null ? "" : "nm q" + q, r.name)); o.dataset.tip = r.id; o.dataset.tipside = "1";
         return o;
       }) : [el$("div", "sgnone", D("names").status === "loading" ? "Loading…" : "No item found")]));
       show(true); mark();
@@ -964,7 +991,7 @@
   dash.draw("hold_chars", (tb) => {
     if (!ready(tb, ["holdings_chars"])) return;
     const rows = tv("chars", rowsOf("holdings_chars"), [(r) => r.char, (r) => CLASS[r.cls] || "", (r) => r.money, (r) => r.units, (r) => r.worth, (r) => r.money + r.worth], (r) => r.char);
-    tb.replaceChildren(...rows.map((r) => tr(r.char, [r.char.replace(/-.*/, ""), CLASS[r.cls] || "—", U.coin(r.money, { trim: true }), U.num(r.units), U.coin(r.worth, { trim: true }), U.coin(r.money + r.worth, { trim: true })])));
+    tb.replaceChildren(...rows.map((r) => tr(r.char, [whoNode(r.char, r.cls), CLASS[r.cls] || "—", U.coin(r.money, { trim: true }), U.num(r.units), U.coin(r.worth, { trim: true }), U.coin(r.money + r.worth, { trim: true })])));
     if (rows.length) tb.append(totRow(["Total", "", U.coin(sumOf(rows, (r) => r.money), { trim: true }), U.num(sumOf(rows, (r) => r.units)), U.coin(sumOf(rows, (r) => r.worth), { trim: true }), U.coin(sumOf(rows, (r) => r.money + r.worth), { trim: true })]));
   });
 
@@ -988,9 +1015,11 @@
     document.querySelectorAll('tr[data-item="' + id + '"]').forEach((r) => r.classList.add("sel"));
     document.querySelectorAll("[data-draw=pos_chips] button[data-id]").forEach((b) => { if (+b.dataset.id === id) b.setAttribute("aria-pressed", "true"); else b.removeAttribute("aria-pressed"); });
   }
+  // the dropdown shows the item under yours, else under the fund's ("f" + id)
+  const pickHeld = (sel, id) => { const has = new Set([...sel.options].map((o) => o.value)); sel.value = [String(id), "f" + id].find((v) => has.has(v)) || ""; };
   function select(id, jump) {
     WOW.id = id; redrawItem(); markSelected(id);
-    const hp = document.getElementById("holdpick"); if (hp) hp.value = [...hp.options].some((o) => o.value === String(id)) ? String(id) : "";
+    const hp = document.getElementById("holdpick"); if (hp) pickHeld(hp, id);
     if (jump) { openTab("explorer"); const t = document.querySelector("#h-explorer"); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start" }); }
   }
   const root = document.querySelector(".wow");
@@ -1011,13 +1040,15 @@
   dash.draw("hold_pick", (sel) => {
     if (!ready(sel, ["ledger_pl"])) return;
     const rows = rowsS("ledger_pl").filter((r) => r.qty > 0).sort((a, b) => (b.value || 0) - (a.value || 0) || a.item.localeCompare(b.item));
-    const first = el$("option", "", rows.length ? "Pick one of your " + rows.length + " items" : "Nothing held yet"); first.value = "";
-    sel.replaceChildren(first, ...rows.map((r) => {
-      const o = el$("option", "", r.item + "  ×" + U.num(r.qty) + (r.value ? "  ·  " + U.coinText(r.value) : ""));
-      o.value = r.id; o.title = itemTitle(r.id); return o;
-    }));
-    sel.value = rows.some((r) => r.id === WOW.id) ? String(WOW.id) : "";
-    sel.onchange = () => { if (sel.value) select(+sel.value, false); };
+    const fund = rowsOf("fund_pos").filter((r) => r.qty > 0), nmOf = new Map(rowsOf("names").map((r) => [r.id, r.name]));
+    const first = el$("option", "", rows.length || fund.length ? "Pick an item" : "Nothing held yet"); first.value = "";
+    const group = (label, list, pre) => { const g = el$("optgroup"); g.label = label + " (" + list.length + ")"; g.append(...list.map((r) => {
+      const v = pre ? r.worth : r.value, o = el$("option", "", (r.item || nmOf.get(r.id) || "Item " + r.id) + "  ×" + U.num(r.qty) + (v ? "  ·  " + U.coinText(v) : ""));
+      o.value = pre + r.id; o.title = itemTitle(r.id); return o;
+    })); return g; };
+    sel.replaceChildren(first, ...(rows.length ? [group("Yours", rows, "")] : []), ...(fund.length ? [group(fundName(), fund, "f")] : []));
+    pickHeld(sel, WOW.id);
+    sel.onchange = () => { const v = sel.value; if (!v) return; select(+v.replace("f", ""), false); sel.value = v; };
   });
   // header: sell calculator. Pick a held item, type a quantity: what it brings at today's lowest after the 5% cut, and against what it cost
   WOW.sc = WOW.sc || { id: "", qty: "" };
@@ -1074,8 +1105,7 @@
       const now = Date.now();
       list.replaceChildren(...rows.map((r) => {
         const row = el$("div", "cdrow"), left = r.ready - now, ok = !(left > 0);
-        const who = r.char.replace(/-[^-]+$/, "");
-        row.append(el$("span", "cdname", r.name), el$("span", "sm muted", " · " + who + " · "), (() => { const b = el$("b", "cdleft", ok ? "Ready" : cdLeft(left)); if (ok) b.dataset.tone = "up"; return b; })());
+        row.append(el$("span", "cdname", r.name), el$("span", "sm muted", " · "), whoNode(r.char, r.cls), el$("span", "sm muted", " · "), (() => { const b = el$("b", "cdleft", ok ? "Ready" : cdLeft(left)); if (ok) b.dataset.tone = "up"; return b; })());
         row.title = (ok ? "Ready" : "Ready at " + U.when(r.ready)) + (r.dur ? " · cooldown " + cdLeft(r.dur * 1000) : "") + " · read in game " + (r.at ? U.when(r.at) : "–");
         return row;
       }));
@@ -1088,7 +1118,7 @@
     if (!ready(el, ["ledger_pl"])) return;
     const rows = rowsS("ledger_pl");
     if (!rows.length) { el.replaceChildren(el$("span", "muted", "No positions yet.")); return; }
-    const chip = (r) => { const b = el$("button", "chip"); b.type = "button"; const ic = iconImg(r.id); if (ic) b.append(ic, " "); b.append(document.createTextNode(r.item)); b.dataset.id = r.id; if (catMap().size) b.title = catText(r.id); if (r.id === WOW.id) b.setAttribute("aria-pressed", "true"); return b; };
+    const chip = (r) => { const b = el$("button", "chip"); b.type = "button"; const ic = iconImg(r.id); if (ic) b.append(ic, " "); b.append(document.createTextNode(r.item)); b.dataset.id = r.id; b.dataset.tip = r.id; if (r.id === WOW.id) b.setAttribute("aria-pressed", "true"); return b; };
     if (!WOW.group || !catMap().size) { el.replaceChildren(...rows.map(chip)); el.onclick = (e) => { const b = e.target.closest("button[data-id]"); if (b) select(+b.dataset.id, false); }; return; }
     const by = new Map();   // class -> type -> positions
     for (const r of rows) { const c = catMap().get(r.id), cls = c ? c.cls : NOCAT, sub = c ? c.sub || "Other" : ""; if (!by.has(cls)) by.set(cls, new Map()); const m = by.get(cls); if (!m.has(sub)) m.set(sub, []); m.get(sub).push(r); }
@@ -1199,21 +1229,28 @@
     const id = selId();
     if (id == null) return;
     const L = rowsOf("latest").find((r) => r.id === id), T = rowsOf("trends").find((r) => r.id === id), SC = rowsOf("scanner").find((r) => r.id === id);
-    // how many you own (tradeable units in bags, bank, mail, AH and the warband bank), first in the card, also when it is 0
-    const ownedCell = () => {
-      const d = el$("div", "mine"), v = el$("b");
-      if (D("holdings_tradeable").status !== "ok" || !rowsOf("gamedb").length) { v.textContent = "—"; v.title = "Waiting for your game file"; }
-      else {
-        const h = holders().get(id) || [], n = h.reduce((a, x) => a + x.n, 0);
-        v.textContent = U.num(n);
-        v.title = n ? h.map(ownerLine).join("\n") : "None in bags, bank, mail, on the AH or in the warband bank (soulbound and guild bank not counted)";
-      }
-      d.append(el$("span", "lbl", "Owned"), v); return d;
+    // what you hold and what the joint fund holds, in two boxes next to each other: units per character, then cost and profit.
+    // Yours is always shown, also at 0; the fund's only when it holds or has traded the item
+    const ownBox = (name, cls, list, P) => {
+      const d = el$("div", "own" + cls), h = el$("div", "ownhead"), n = unitsOf(list), g = el$("div", "mini");
+      const wait = D("holdings_tradeable").status !== "ok" || !rowsOf("gamedb").length;
+      const b = el$("b", "", wait ? "—" : U.num(n)); b.title = wait ? "Waiting for your game file" : n ? "" : "None in bags, bank, mail, on the AH or in the warband bank (soulbound and guild bank not counted)";
+      h.append(el$("span", "", name), b); d.append(h);
+      if (n) d.append(ownerList(list));
+      const add = (label, node) => { const c = el$("div"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); c.append(el$("span", "lbl", label), v); g.append(c); };
+      if (P && P.held) { add("Avg buy price", P.avg == null ? "—" : U.coin(P.avg)); add("Break-even", beCell(breakEven(P.avg), L ? L.min : null)); add("Paid total", U.coin(P.cost || 0)); add("After 5% cut (total)", P.after == null ? "—" : U.coin(P.after)); }
+      if (P) add("Realized", U.coin(P.real || 0, { signed: true, tone: true }));
+      if (P && P.held) add("Unrealized", U.coin(P.unreal || 0, { signed: true, tone: true }));
+      if (g.children.length) d.append(g);
+      return d;
     };
+    const HP = rowsOf("ledger_pl").find((r) => r.id === id), FP = rowsOf("fund_pos").find((r) => r.id === id), FO = fundOwnersOf(id);
+    const owns = el$("div", "owns");
+    owns.append(ownBox("Yours", "", ownersOf(id), HP && (HP.qty > 0 || HP.sold > 0) ? { held: HP.qty > 0, avg: HP.avg, cost: HP.cost, after: HP.after, real: HP.real, unreal: HP.unreal } : null));
+    if (FP || FO.length) owns.append(ownBox(fundName(), " fund", FO, FP ? { held: FP.qty > 0, avg: FP.avg, cost: FP.heldCost, after: FP.low == null ? null : FP.worth, real: FP.realized, unreal: FP.unrealized } : null));
     if (!L) {
-      const g0 = el$("div", "mini"); g0.append(ownedCell());
       const h0 = el$("h3"); const nm0 = (rowsOf("names").find((r) => r.id === id) || {}).name; h0.append(nameCell(nm0 || "Item " + id, id));
-      el.replaceChildren(h0, g0, el$("span", "muted", "No current listings, or not tracked here.")); return;
+      el.replaceChildren(h0, owns, el$("span", "muted", "No current listings, or not tracked here.")); return;
     }
     const cell = (label, node, src, field) => {
       const d = el$("div"), v = el$("b"); v.append(node);
@@ -1221,16 +1258,10 @@
       d.append(el$("span", "lbl", label), v); return d;
     };
     const grid = el$("div", "mini");
-    grid.append(ownedCell(), cell("Lowest now", U.coin(L.min), "latest", "min"), cell("Median now", U.coin(L.med), "latest", "med"),
+    grid.append(cell("Lowest now", U.coin(L.min), "latest", "min"), cell("Median now", U.coin(L.med), "latest", "med"),
       cell("Listings", U.num(L.n), "latest", "n"), cell("Units for sale", U.num(L.qty), "latest", "qty"),
       cell("Vendor value", SC && SC.vendor != null ? U.coin(SC.vendor) : document.createTextNode("—"), "scanner", "vendor"));
     if (SC && SC.vs_vendor != null) grid.append(cell("Lowest now vs vendor", pctNode(SC.vs_vendor), "scanner", "vs_vendor"));
-    const HP = rowsOf("ledger_pl").find((r) => r.id === id);
-    if (HP && HP.qty > 0) {
-      const mine = (label, node) => { const d = el$("div", "mine"), v = el$("b"); v.append(node instanceof Node ? node : document.createTextNode(node)); d.append(el$("span", "lbl", label), v); return d; };
-      grid.append(mine("Your avg buy price", HP.avg == null ? "—" : U.coin(HP.avg)), mine("Break-even", beCell(breakEven(HP.avg), L.min)), mine("Paid total", U.coin(HP.cost)),
-        mine("After 5% cut (total)", HP.after == null ? "—" : U.coin(HP.after)), mine("Realized", U.coin(HP.real || 0, { signed: true, tone: true })), mine("Unrealized", U.coin(HP.unreal || 0, { signed: true, tone: true })));
-    }
     if (T) {
       const pc = (v) => (v == null ? "—" : pctNode(v));
       grid.append(cell("Change since previous snapshot", pc(T.chg_prev), "trends", "chg_prev"), cell("Change over 24 h", pc(T.chg24), "trends", "chg24"),
@@ -1239,7 +1270,7 @@
         cell("Days of supply", T.days_supply == null ? "—" : U.num(T.days_supply, 1), "trends", "days_supply"));
     }
     const h3 = el$("h3"); h3.append(nameCell(L.name, L.id));
-    el.replaceChildren(h3, grid);
+    el.replaceChildren(h3, owns, grid);
   });
 
   function itemSeries(id) {
@@ -1257,7 +1288,7 @@
     if (NT && NT.avg7) refs.push({ label: "Normal price", tip: "Normal price: median of the hourly lowest prices over 7 days", v: NT.avg7, color: "#9fb8d8", tag: "Normal " + U.coinText(NT.avg7) });
     if (lp && lp.avg != null) refs.push({ label: "Your avg buy price", v: lp.avg, color: "#e6c35c", tag: "You paid " + U.coinText(lp.avg) });
     U.lineChart(el, [{ label: "Lowest price", color: U.pal[0], pts: pts(S, "m") }, { label: "Median price", color: U.pal[1], pts: pts(S, "d") }],
-      refs, { marks: tradeMarks(WOW.id, ""), yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
+      refs, { marks: tradeMarks(WOW.id, "").concat(fundMarks(WOW.id)), yfmt: U.short, tipfmt: (v) => U.coin(v, { trim: false }), aria: "Price history: lowest buyout and median" });
   });
   dash.draw("chart_supply", (el) => {
     if (!ready(el, ["hist", "snaps"])) return;
@@ -1286,7 +1317,7 @@
       const rw = !n && !sc && e.target.closest && e.target.closest("tr[data-recipe]");
       const key = sc ? "s" + sc.dataset.sales : n ? "i" + n.dataset.tip : rw ? "r" + rw.dataset.recipe : null;
       if (key === (WOW.tip && WOW.tip.key)) return;
-      if (key) { const r = (sc || n || rw).getBoundingClientRect(); WOW.tip = { key: key, sales: sc ? +sc.dataset.sales : null, id: n ? +n.dataset.tip : null, recipe: rw ? +rw.dataset.recipe : null, x: r.left, top: r.top, bottom: r.bottom }; } else WOW.tip = null;
+      if (key) { const r = (sc || n || rw).getBoundingClientRect(); WOW.tip = { key: key, sales: sc ? +sc.dataset.sales : null, id: n ? +n.dataset.tip : null, recipe: rw ? +rw.dataset.recipe : null, x: r.left, top: r.top, bottom: r.bottom, right: r.right, side: !!(n && !sc && n.dataset.tipside) }; } else WOW.tip = null;
       dash.draw("itip");
     });
   }
@@ -1295,27 +1326,35 @@
     el.style.display = "block";
     const w = el.offsetWidth, h = el.offsetHeight, rr = root.getBoundingClientRect();
     el.style.left = Math.max(8, Math.min(t.x - rr.left, rr.width - w - 8)) + "px";
+    if (t.side && t.right + w + 16 < rr.right) { el.style.left = t.right - rr.left + 10 + "px"; el.style.top = Math.max(8, Math.min(t.top, window.innerHeight - h - 8)) - rr.top + "px"; return; }   // next to a search suggestion, so the list stays readable
     el.style.top = (t.bottom + h + 12 > window.innerHeight ? t.top - rr.top - h - 6 : t.bottom - rr.top + 6) + "px";
   }
   dash.draw("itip", (el) => {
     const t = WOW.tip;
     if (!t) { el.style.display = "none"; el.replaceChildren(); return; }
-    const row = (label, node) => { const d = el$("div", "trow"); d.append(el$("span", "tlbl", label + " "), node instanceof Node ? node : document.createTextNode(node)); return d; };
+    // the head: icon, name in its rarity colour, category under it
+    const head = (id, name, sub) => {
+      const d = el$("div", "ttitle"), ic = id == null ? null : iconImg(id), x = el$("div"), q = id == null ? null : qualityOf(id);
+      if (ic) d.append(ic);
+      x.append(el$("b", q == null ? "" : "nm q" + q, name)); if (sub) x.append(el$("div", "tsub", sub));
+      d.append(x); return d;
+    };
+    const sec = (...kids) => { const d = el$("div", "tsec"); d.append(...kids); return d; };
+    const row = (label, node) => { const d = el$("div", "trow"); d.append(el$("span", "tlbl", label), node instanceof Node ? node : el$("span", "", node)); return d; };
     if (t.sales != null) {
       const nm0 = (D("names").status === "ok" && (D("names").data.find((r) => r.id === t.sales) || {}).name) || "Item " + t.sales;
-      const tt0 = el$("b", "ttitle"); tt0.append(document.createTextNode(nm0 + ": prices sold at"));
-      const kids0 = [tt0];
+      const kids0 = [head(t.sales, nm0, "Prices sold at")];
       const SM = rowsOf("salesum").find((r) => r.id === t.sales);
       if (!SM || !SM.su) kids0.push(el$("div", "tlbl", "No sales recorded for this item yet."));
       else {
-        kids0.push(row("Average sold:", U.coin(Math.round(SM.sv / SM.su))), row("Range:", U.coin(SM.lo)), row("Highest:", U.coin(SM.hi)), row("Units seen sold:", U.num(SM.su)));
+        kids0.push(sec(row("Average sold", U.coin(Math.round(SM.sv / SM.su))), row("Lowest", U.coin(SM.lo)), row("Highest", U.coin(SM.hi)), row("Units seen sold", U.num(SM.su))));
         const tbl0 = el$("table", "rtab");
         for (const [t0, u, av] of SM.last) {
           const tr_ = el$("tr"), c1 = el$("td", "", U.when(Date.parse(t0)) + ": " + u + " ×"), c2 = el$("td", "num");
           c2.append(U.coin(av));
           tr_.append(c1, c2); tbl0.append(tr_);
         }
-        kids0.push(tbl0);
+        kids0.push(sec(tbl0));
         kids0.push(el$("div", "tlbl", "From auctions that disappeared while not about to expire. Cancellations look the same."));
       }
       el.replaceChildren(...kids0);
@@ -1325,8 +1364,7 @@
       if (D("recipe_margins").status !== "ok") { el.style.display = "none"; return; }
       const R = rowsOf("recipe_margins").find((x) => x.id === t.recipe);
       if (!R) { el.style.display = "none"; return; }
-      const tt = el$("b", "ttitle"); tt.append(document.createTextNode(R.name + " (" + R.p + ")"));
-      const kids = [tt, ...ownersOf(R.out).map((x) => row(x.who + ":", U.num(x.n) + " (" + x.where + ")")), row("Needs skill:", R.lvl == null ? "learned from a trainer, or level unknown" : R.p + " " + R.lvl)];
+      const kids = [head(R.out, R.name, R.lvl == null ? R.p + " · learned from a trainer, or level unknown" : R.p + " " + R.lvl), ...ownerBlocks(R.out)];
       const tbl = el$("table", "rtab");
       for (const g of R.reag) {
         const tr_ = el$("tr");
@@ -1334,10 +1372,9 @@
         c2.append(g.price == null ? document.createTextNode("no listings") : U.coin(g.price * g.q));
         tr_.append(c1, c2); tbl.append(tr_);
       }
-      kids.push(tbl);
-      kids.push(row("Reagent cost:", R.cost == null ? "incomplete" : U.coin(R.cost)));
-      kids.push(row("Sells for:", R.price == null ? "no listings" : U.coin(R.price * R.qty)));
-      if (R.profit != null) kids.push(row("Profit after 5% cut:", U.coin(R.profit, { signed: true, tone: true })));
+      kids.push(sec(tbl));
+      kids.push(sec(row("Reagent cost", R.cost == null ? "incomplete" : U.coin(R.cost)), row("Sells for", R.price == null ? "no listings" : U.coin(R.price * R.qty)),
+        ...(R.profit != null ? [row("Profit after 5% cut", U.coin(R.profit, { signed: true, tone: true }))] : [])));
       el.replaceChildren(...kids);
       return placeTip(el, t);
     }
@@ -1346,21 +1383,18 @@
     const BI = WOW.bisInfo ? WOW.bisInfo(t.id) : null;
     const nm = (S && S.name) || (D("names").status === "ok" && (D("names").data.find((r) => r.id === t.id) || {}).name) || (BI && BI.name) || "Item " + t.id;
     const profsLoaded = D("profs").status === "ok" && D("profs").data.length > 0;
-    const tt = el$("b", "ttitle"); const tic = iconImg(t.id); if (tic) tt.append(tic, " "); tt.append(document.createTextNode(nm));
-    const kids = [tt];
-    if (catMap().has(t.id) || !(BI && BI.icls)) { if (catMap().size) kids.push(row("Category:", catText(t.id))); }
-    else kids.push(row("Category:", BI.icls + (BI.isub ? " – " + BI.isub : "")));
-    for (const x of ownersOf(t.id)) kids.push(row(x.who + ":", U.num(x.n) + " (" + x.where + ")"));
-    if (I && I.uses) kids.push(row("Used in:", I.uses));
-    if (I && I.makes) kids.push(row("Made by:", I.makes));
-    if (!(I && (I.uses || I.makes))) kids.push(row("Professions:", profsLoaded ? "none use or make this item" : "profession data not loaded yet"));
-    if (I && I.writ_id != null) {
-      const q = row("Writ:", "This item has a Craftsman's Writ. " + (I.writ_min == null ? "No writ listed on the AH right now." : "The writ item sells for "));
-      if (I.writ_min != null) q.append(U.coin(I.writ_min));
-      kids.push(q);
-    }
-    if (S && S.vendor != null) kids.push(row("Vendor pays:", U.coin(S.vendor)));
-    if (S) kids.push(row("Lowest now:", U.coin(S.min)));
+    const cat = catMap().has(t.id) || !(BI && BI.icls) ? (catMap().size ? catText(t.id) : "") : BI.icls + (BI.isub ? " – " + BI.isub : "");
+    const kids = [head(t.id, nm, cat), ...ownerBlocks(t.id)];
+    const money = [];
+    if (S) money.push(row("Lowest now", U.coin(S.min)));
+    if (S && S.vendor != null) money.push(row("Vendor pays", U.coin(S.vendor)));
+    if (I && I.writ_id != null) money.push(row("Craftsman's Writ", I.writ_min == null ? "not listed" : U.coin(I.writ_min)));
+    if (money.length) kids.push(sec(...money));
+    const pills = (label, list) => { const d = el$("div", "tprof"), w = el$("span", "tpills"); w.append(...list.split(", ").map((x) => el$("span", "", x))); d.append(el$("span", "tlbl", label), w); return d; };
+    const prof = [];
+    if (I && I.uses) prof.push(pills("Used in", I.uses));
+    if (I && I.makes) prof.push(pills("Made by", I.makes));
+    if (prof.length) kids.push(sec(...prof)); else if (!profsLoaded) kids.push(sec(el$("div", "tlbl", "Profession data not loaded yet")));
     el.replaceChildren(...kids);
     placeTip(el, t);
   });

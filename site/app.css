@@ -165,7 +165,6 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .note-card p { margin: 0; white-space: pre-wrap; }
 .wow .istats { margin-bottom: var(--cds-gap-sm); min-height: 90px; background: #0b1727; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 12px 14px; }
 .wow .istats h3 { margin-top: 0; }
-.wow .istats .mine { border-left: 2px solid var(--gold); padding-left: 8px; }
 .wow .mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm) var(--cds-gap-md); }
 .wow .mini > div { display: flex; flex-direction: column; min-width: 0; }
 .wow .mini b { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; font-weight: var(--cds-font-weight-medium); }
@@ -243,9 +242,29 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 
 /* ===== tooltips ===== */
 .wow .tip { position: absolute; pointer-events: none; background: #102036; border: 1px solid #20406e; box-shadow: var(--cds-shadow-popover); color: #c2cfdf; border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--fs-text); white-space: nowrap; display: none; z-index: 2; }
-.wow .itip { position: absolute; z-index: 20; display: none; max-width: 420px; pointer-events: none; background: #102036; border: 1px solid #20406e; box-shadow: var(--cds-shadow-popover); color: #c2cfdf; border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--fs-text); }
-.wow .itip .ttitle { display: flex; align-items: center; gap: 7px; color: var(--gold-text); margin-bottom: 4px; }
+.wow .itip { position: absolute; z-index: 50; display: none; min-width: 230px; max-width: 380px; box-sizing: border-box; pointer-events: none; background: #0e1c31; border: 1px solid #2b5490; border-top: 3px solid var(--ifk-blue); box-shadow: var(--cds-shadow-popover); color: #dbe4f0; border-radius: var(--cds-radius); padding: 10px 12px; font-size: var(--fs-text); line-height: 1.45; }
+.wow .itip .ttitle { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body); line-height: 1.25; color: var(--gold-text); }
+.wow .itip .ttitle .ico { width: 32px; height: 32px; border-radius: 5px; }
+.wow .itip .tsub { font-size: var(--fs-small); color: #8299b6; margin-top: 2px; }
 .wow .itip .tlbl { color: #8299b6; }
+.wow .itip .tsec { border-top: 1px solid #1f3a61; margin-top: 8px; padding-top: 7px; }
+.wow .itip .trow { display: flex; justify-content: space-between; gap: 18px; font-variant-numeric: tabular-nums; }
+.wow .itip .tprof { display: grid; grid-template-columns: 56px 1fr; gap: 6px; align-items: baseline; }
+.wow .itip .tprof + .tprof { margin-top: 5px; }
+.wow .itip .tpills { display: flex; flex-wrap: wrap; gap: 4px; }
+.wow .itip .tpills span { background: rgba(47,127,230,.18); border-radius: 4px; padding: 0 6px; font-size: var(--fs-small); }
+/* yours and the joint fund's, always apart: the fund has the blue-white stripe */
+.wow .itip .thead, .wow .ownhead { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .07em; color: #abbcd3; margin-bottom: 3px; }
+.wow .itip .thead b, .wow .ownhead b { font-size: var(--fs-body); color: #fff; letter-spacing: 0; }
+.wow .itip .fund .thead span, .wow .own.fund .ownhead span { color: #fff; padding-left: 15px; background: repeating-linear-gradient(90deg, var(--ifk-blue) 0 3px, var(--ifk-white) 3px 6px) left center / 9px 11px no-repeat; }
+.wow .owners { display: grid; grid-template-columns: auto auto 1fr; gap: 1px 12px; align-items: baseline; font-size: var(--fs-text); }
+.wow .owners b { text-align: right; font-variant-numeric: tabular-nums; }
+.wow .owners .where { color: #8da1bc; font-size: var(--fs-small); }
+.wow .who { font-weight: 600; }
+.wow .owns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.wow .own { border: 1px solid var(--color-border-line); border-left: 3px solid var(--gold); border-radius: var(--cds-radius); background: #0e1c31; padding: 10px 12px; min-width: 0; }
+.wow .own.fund { border-left-color: var(--ifk-white); }
+.wow .own .mini { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-top: 8px; padding-top: 8px; border-top: 1px solid #1f3a61; }
 .wow .rtab { border-collapse: collapse; margin: 4px 0; width: 100%; }
 .wow .rtab td { padding: 1px 0; font-size: var(--fs-small); }
 .wow .rtab td.num { text-align: right; padding-left: 14px; white-space: nowrap; }
@@ -342,6 +361,7 @@ body.cm-open { overflow: hidden; }
 .wow .chart-modal .cm-body .expand-btn { display: none; }
 @keyframes cmFade { from { opacity: 0; } to { opacity: 1; } }
 
+.wow .chartbox .sw.mark.sq { transform: none; border: 1px solid #f4f7fc; }
 .wow .chartbox .sw.mark { transform: rotate(45deg) scale(.8); border-radius: 1px; }
 
 .wow .qtyh { cursor: help; border-bottom: 1px dotted rgba(185, 194, 207, .45); }
