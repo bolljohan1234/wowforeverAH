@@ -328,12 +328,12 @@
 
   dash.calc("movers", {
     title: "Movers",
-    description: "Change in lowest buyout since the previous snapshot, items with at least 5 listings.",
+    description: "Change in lowest buyout since the previous snapshot, largest first; the page keeps items with enough listings.",
     inputs: ["trends"],
     fn: (trends) => {
-      const rows = trends.filter((t) => t.chg_prev != null && t.n >= 5 && t.prev != null).sort((a, b) => b.chg_prev - a.chg_prev);
+      const rows = trends.filter((t) => t.chg_prev != null && t.chg_prev !== 0 && t.prev != null).sort((a, b) => b.chg_prev - a.chg_prev);
       const mk = (t, dir) => ({ id: t.id, name: t.name, prev: t.prev, now: t.now, pct: t.chg_prev, n: t.n, dir: dir });
-      return [...rows.filter((t) => t.chg_prev > 0).slice(0, 8).map((t) => mk(t, "up")), ...rows.filter((t) => t.chg_prev < 0).slice(-8).reverse().map((t) => mk(t, "down"))];
+      return [...rows.filter((t) => t.chg_prev > 0).map((t) => mk(t, "up")), ...rows.filter((t) => t.chg_prev < 0).reverse().map((t) => mk(t, "down"))];
     },
   });
 
@@ -343,8 +343,8 @@
     inputs: ["trends"],
     fn: (trends) => {
       const rows = trends.filter((t) => t.supply24 != null && t.n >= 10).sort((a, b) => b.supply24 - a.supply24);
-      const mk = (t, dir) => ({ id: t.id, name: t.name, qty: t.qty, pct: t.supply24, chg24: t.chg24, now: t.now, dir: dir });
-      return [...rows.filter((t) => t.supply24 > 0).slice(0, 8).map((t) => mk(t, "up")), ...rows.filter((t) => t.supply24 < 0).slice(-8).reverse().map((t) => mk(t, "down"))];
+      const mk = (t, dir) => ({ id: t.id, name: t.name, n: t.n, qty: t.qty, pct: t.supply24, chg24: t.chg24, now: t.now, dir: dir });
+      return [...rows.filter((t) => t.supply24 > 0).map((t) => mk(t, "up")), ...rows.filter((t) => t.supply24 < 0).reverse().map((t) => mk(t, "down"))];
     },
   });
 
@@ -353,17 +353,17 @@
     description: "Items ranked by estimated gold turnover per day (units sold per day times lowest buyout).",
     inputs: ["trends"],
     fn: (trends) =>
-      trends.filter((t) => t.sold_day != null && t.sold_day > 0 && t.n >= 3).sort((a, b) => b.turnover - a.turnover).slice(0, 15)
-        .map((t) => ({ id: t.id, name: t.name, sold_day: t.sold_day, exp_share: t.exp_share, days_supply: t.days_supply, now: t.now, turnover: t.turnover })),
+      trends.filter((t) => t.sold_day != null && t.sold_day > 0).sort((a, b) => b.turnover - a.turnover)
+        .map((t) => ({ id: t.id, name: t.name, n: t.n, sold_day: t.sold_day, exp_share: t.exp_share, days_supply: t.days_supply, now: t.now, turnover: t.turnover })),
   });
 
   dash.calc("buywatch", {
     title: "Buy watch",
-    description: "Items at least 8% below their normal price with at least 10 listings, cheapest relative to normal first.",
+    description: "Items at least 8% below their normal price with at least 10 listings and a normal price of 10s or more, cheapest relative to normal first.",
     inputs: ["trends"],
     fn: (trends) =>
-      trends.filter((t) => t.dev7 != null && t.dev7 <= -0.08 && t.n >= 10).sort((a, b) => a.dev7 - b.dev7).slice(0, 15)
-        .map((t) => ({ id: t.id, name: t.name, now: t.now, avg7: t.avg7, dev7: t.dev7, chg24: t.chg24, supply24: t.supply24, sold_day: t.sold_day })),
+      trends.filter((t) => t.dev7 != null && t.dev7 <= -0.08 && t.n >= 10 && t.avg7 >= 1000).sort((a, b) => a.dev7 - b.dev7)
+        .map((t) => ({ id: t.id, name: t.name, n: t.n, now: t.now, avg7: t.avg7, dev7: t.dev7, chg24: t.chg24, supply24: t.supply24, sold_day: t.sold_day })),
   });
 
   dash.calc("opportunity", {
@@ -415,7 +415,7 @@
     description: "For every recipe: reagent cost at the lowest buyout, against what the product sells for at its lowest buyout after a 5% auction cut.",
     inputs: ["recipes", "latest", "trends", "names"],
     fn: (recipes, latest, trends, names) => {
-      const P = new Map(latest.map((r) => [r.id, r.min]));
+      const P = new Map(latest.map((r) => [r.id, r.min])), LN = new Map(latest.map((r) => [r.id, r.n]));
       const nm = new Map(names.map((r) => [r.id, r.name]));
       const S = new Map(trends.map((t) => [t.id, t.sold_day]));
       return recipes.map((r) => {
@@ -431,7 +431,7 @@
         const profit = ok && price != null ? Math.round(price * qty * 0.95 - cost) : null;
         return {
           id: Number(r.id), name: r.name || nm.get(out) || "Item " + out, p: r.p, cat: r.cat || r.tier || "Other", out: out, qty: qty,
-          lvl: r.lvl == null || r.lvl === "" ? null : Number(r.lvl), reag: detail, cost: ok ? cost : null, missing: missing.slice(0, 3).join(", ") + (missing.length > 3 ? "…" : ""), price: price,
+          lvl: r.lvl == null || r.lvl === "" ? null : Number(r.lvl), reag: detail, cost: ok ? cost : null, missing: missing.slice(0, 3).join(", ") + (missing.length > 3 ? "…" : ""), price: price, n: LN.get(out) || 0,
           profit: profit, margin: profit != null && cost > 0 ? profit / cost : null, sold_day: S.has(out) ? S.get(out) : null,
         };
       });
@@ -449,16 +449,14 @@
   dash.calc("expired_view", {
     title: "Listings that expired unsold",
     description: "Per item, over the stored sale-price window: units that disappeared from the about-to-expire bucket (probably expired unsold) with their average price, set against what units probably sold for and today's lowest price.",
-    inputs: ["expiredprices", "salesprices", "latest"],
-    fn: (ex, sa, latest) => {
+    inputs: ["salesum", "latest"],
+    fn: (sums, latest) => {
       const L = new Map(latest.map((r) => [r.id, r]));
-      const agg = (rows) => { const m = new Map(); for (const r of rows) { const id = Number(r.id), a = m.get(id) || { u: 0, v: 0 }; a.u += Number(r.u); a.v += Number(r.u) * Number(r.av); m.set(id, a); } return m; };
-      const E = agg(ex), S = agg(sa);
       const out = [];
-      for (const [id, a] of E) {
-        const l = L.get(id); if (!l || a.u < 3) continue;
-        const s = S.get(id), eAvg = Math.round(a.v / a.u), sAvg = s && s.u ? Math.round(s.v / s.u) : null, su = s ? s.u : 0;
-        out.push({ id: id, name: l.name, exp_units: a.u, exp_avg: eAvg, sold_units: su, sold_avg: sAvg, exp_share: a.u / (a.u + su),
+      for (const a of sums) {
+        const l = L.get(a.id); if (!l || a.eu < 3) continue;
+        const eAvg = Math.round(a.ev / a.eu), sAvg = a.su ? Math.round(a.sv / a.su) : null;
+        out.push({ id: a.id, name: l.name, exp_units: a.eu, exp_avg: eAvg, sold_units: a.su, sold_avg: sAvg, exp_share: a.eu / (a.eu + a.su),
           over_sold: sAvg ? (eAvg - sAvg) / sAvg : null, over_now: l.min > 0 ? (eAvg - l.min) / l.min : null, now: l.min });
       }
       return out.sort((x, y) => y.exp_units - x.exp_units);

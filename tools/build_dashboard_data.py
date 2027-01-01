@@ -316,8 +316,23 @@ for fp in sorted(glob.glob(os.path.join(repo, "sales", "*", "*", "*.csv.gz"))):
                 sale_rows.append({"k": k, "id": int(i), "t": t, "u": int(u), "lo": int(lo), "av": int(av), "hi": int(hi)})
     except Exception as e:
         print("sales file skipped", fp, e)
-json.dump({"rows": [{k: v for k, v in r.items() if k != "k"} for r in sale_rows if r["k"] == "s"]}, open(os.path.join(out, "salesprices.json"), "w"), separators=(",", ":"))
-json.dump({"rows": [{k: v for k, v in r.items() if k != "k"} for r in sale_rows if r["k"] == "e"]}, open(os.path.join(out, "expiredprices.json"), "w"), separators=(",", ":"))
+# the page only gets a summary per item: units and value sold and expired, the sold price range and the 8 newest sales
+# (the full rows were ~110 MB of JSON, two thirds of everything the page downloaded)
+summ = {}
+for r in sale_rows:
+    a = summ.setdefault(r["id"], {"id": r["id"], "su": 0, "sv": 0, "lo": None, "hi": None, "eu": 0, "ev": 0, "last": []})
+    if r["k"] == "s":
+        a["su"] += r["u"]
+        a["sv"] += r["u"] * r["av"]
+        a["lo"] = r["lo"] if a["lo"] is None else min(a["lo"], r["lo"])
+        a["hi"] = r["hi"] if a["hi"] is None else max(a["hi"], r["hi"])
+        a["last"].append([r["t"], r["u"], r["av"]])
+    elif r["k"] == "e":
+        a["eu"] += r["u"]
+        a["ev"] += r["u"] * r["av"]
+for a in summ.values():
+    a["last"] = sorted(a["last"], key=lambda x: x[0], reverse=True)[:8]
+json.dump({"rows": list(summ.values())}, open(os.path.join(out, "salesum.json"), "w"), separators=(",", ":"))
 print("sale price rows:", len(sale_rows))
 
 # ladder history (optional): per item, the cheapest and second cheapest price level at each saved ladder time, last 7 days

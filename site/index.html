@@ -12,29 +12,35 @@
 <div id="dash-root">
 <div class="wow">
   <header>
+    <div class="htop"><div>
     <h1 id="title">AH Tracker</h1>
     <p class="sub">WoW Forever · Horde Auction House · EU · PvP ruleset · <a href="fund.html" title="The CIO’s results slide, filled from your trades, ready to download and share">Fund report</a></p>
+    </div><div class="hstat">
+      <div class="strip" data-source="runs_summary snaps ladder" data-draw="status_strip"></div>
+      <div class="gamefile" id="gamefile"></div>
+      <div class="gamefile" id="addonsync"></div>
+    </div></div>
     <div class="hrow">
       <label class="hsearch"><span class="lbl">Find an item</span><input id="g-search" type="search" placeholder="Search any item and press Enter" autocomplete="off"></label>
       <div class="sellcalc" data-draw="sellcalc" data-source="ledger_pl snaps" aria-label="Sell calculator"></div>
       <div class="cdbox" data-draw="cooldowns" data-source="cooldowns_saved" aria-label="Cooldowns"></div>
     </div>
   </header>
-  <div class="gamefile" id="gamefile"></div>
-  <div class="gamefile" id="addonsync"></div>
-  <div class="strip" data-source="runs_summary snaps ladder" data-draw="status_strip"></div>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-tab="portfolio" aria-selected="true">Portfolio</button>
     <button type="button" role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
-    <button type="button" role="tab" data-tab="bis" aria-selected="false" title="Best-in-slot gear per class and spec">BiS</button>
+    <button type="button" role="tab" data-tab="guides" aria-selected="false" title="Best in slot, Food buffs and Campsite stations">Guides</button>
     <button type="button" role="tab" data-tab="fund" aria-selected="false" title="The joint fund run on Satus Enskildabank">Blackrock Capital</button>
     <button type="button" role="tab" data-tab="info" aria-selected="false">Info</button>
     <button type="button" role="tab" data-tab="upcoming" aria-selected="false" title="Opportunities, Market and Crafting: still being built">Upcoming features</button>
   </nav>
-  <div class="tbar upbar chips off" role="group" aria-label="Upcoming features"><button type="button" class="chip" data-up="opps" aria-pressed="false">Opportunities</button><button type="button" class="chip" data-up="market" aria-pressed="false">Market</button><button type="button" class="chip" data-up="margins" aria-pressed="false">Crafting</button></div>
+  <div class="tbar upbar chips off" data-grp="guides" role="group" aria-label="Guides"><button type="button" class="chip" data-up="bis" aria-pressed="false">Best in slot</button><button type="button" class="chip" data-up="food" aria-pressed="false">Food buffs</button><button type="button" class="chip" data-up="camp" aria-pressed="false">Campsite stations</button></div>
+  <div class="tbar upbar chips off" data-grp="upcoming" role="group" aria-label="Upcoming features"><button type="button" class="chip" data-up="opps" aria-pressed="false">Opportunities</button><button type="button" class="chip" data-up="market" aria-pressed="false">Market</button><button type="button" class="chip" data-up="margins" aria-pressed="false">Crafting</button></div>
+  <div class="filterrow">
   <div class="tbar catbar" data-draw="catsel" data-source="cats variants"></div>
   <div class="tbar timebar chips" role="group" aria-label="Time range for every chart"><span class="lbl">Charts</span><button type="button" class="chip" data-pfrange="24h" aria-pressed="false">24 h</button><button type="button" class="chip" data-pfrange="week" aria-pressed="false">Week</button><button type="button" class="chip" data-pfrange="all" aria-pressed="true">All time</button></div>
+  </div>
 
   <!-- ============ BIS ============ -->
   <section id="bis" class="tabpanel" data-panel="bis" aria-labelledby="h-bis" hidden>
@@ -55,6 +61,51 @@
       <tbody data-draw="bis_all"></tbody></table></div>
   </section>
 
+  <section id="food" class="tabpanel" data-panel="food" aria-labelledby="h-food" hidden>
+    <h2 id="h-food">Food buffs</h2>
+    <div class="tbar"><input class="tfilter" data-tv="food" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Buff</span><select id="foodstat" aria-label="Which buff to show"><option value="">All buffs</option></select></label><label class="srcsel"><span class="lbl">Show</span><select id="foodfish" aria-label="Fish or all food"><option value="">All food</option><option value="fish">Made from fish</option></select></label><span class="sm" data-draw="tv_food"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="food" data-source="food_view" data-row-key="k">
+      <thead><tr><th data-field="name">Food</th><th data-field="buff" title="Well Fed buff while eating; sorts by size within each stat">Buff</th><th data-field="cook" title="Cooking skill needed">Cooking</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The food's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="fish" title="Fish in the recipe">Fish</th><th data-field="where" title="Where to catch it (Horde spots first); sources on hover">Where</th><th data-field="fishing" title="Fishing skill to never lose a catch; skill to cast on hover">Fishing</th></tr></thead>
+      <tbody data-draw="food_rows"></tbody></table></div>
+    <p class="note" data-draw="food_note"></p>
+    <details class="fold more" id="h-fish"><summary>Fish</summary>
+    <div class="tbar"><input class="tfilter" data-tv="fish" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fish"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="fish" data-source="fish_view" data-row-key="id">
+      <thead><tr><th data-field="name">Fish</th><th data-field="used">Used in</th><th data-field="water">Water</th><th data-field="where" title="Horde spots first; sources on hover">Where</th><th data-field="cast" title="Fishing skill needed to cast there">To cast</th><th data-field="nomiss" title="Fishing skill at which no fish gets away">No misses</th><th data-field="season" title="Seasonal or day/night catches">When</th><th data-field="min">Lowest now</th></tr></thead>
+      <tbody data-draw="fish_rows"></tbody></table></div>
+    </details>
+  </section>
+
+  <section id="camp" class="tabpanel" data-panel="camp" aria-labelledby="h-camp" hidden>
+    <h2 id="h-camp">Campsite stations</h2>
+    <div class="tbar"><input class="tfilter" data-tv="camp" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Profession</span><select id="campprof" aria-label="Which profession to show"><option value="">All professions</option></select></label><span class="sm" data-draw="tv_camp"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="camp" data-source="camp_view" data-row-key="k">
+      <thead><tr><th data-field="prof">Profession</th><th data-field="tier" title="Tier 2 and 3 are placed over the tier 1 station and keep its buff">Tier</th><th data-field="name">Station</th><th data-field="skill" title="Profession skill needed">Skill</th><th data-field="from" title="Tier 1: the Camping 101 quest. Tier 2-3: the blueprint drops from this NPC">From</th><th data-field="where">Where</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The station's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="effect">Effect</th></tr></thead>
+      <tbody data-draw="camp_rows"></tbody></table></div>
+    <p class="note" data-draw="camp_note"></p>
+    <details class="fold more" id="h-campbasics"><summary>Camping basics</summary>
+      <div class="howto">
+        <section><h3>Unlock</h3><ul>
+          <li>Quest <b>The Great Outdoors</b> at about level 5: <code>/sit</code> at the quest giver's campfire.</li>
+          <li>Train Cooking, buy Simple Wood and Flint and Tinder from the Cooking trainer, craft a Basic Campfire.</li>
+          <li>Each profession gives a <b>Camping 101</b> quest; turn it in at its trainer for the tier 1 station.</li>
+        </ul></section>
+        <section><h3>Rules</h3><ul>
+          <li>Every tier 1 station needs a campfire nearby.</li>
+          <li>Basic Campfire: 3 features, Journeyman 5, Expert 10.</li>
+          <li>Tier 2-3 go over the tier 1 station and keep its buff.</li>
+          <li>Station cooldown 1 h, campfire 5 min.</li>
+          <li>Stations can be traded; placing one needs the profession skill. Anyone gets the buffs.</li>
+        </ul></section>
+        <section><h3>Legacy perks</h3><ul>
+          <li><b>Reagent Economy</b>: tier 1 stations cost no reagents.</li>
+          <li><b>Field Guide</b> (3 ranks): 8% shorter cooldown for adding camp features.</li>
+          <li><b>Permanence</b> (2 ranks): camp rested benefits last 50% longer.</li>
+        </ul></section>
+      </div>
+    </details>
+  </section>
+
   <!-- ============ PORTFOLIO ============ -->
   <section id="portfolio" class="tabpanel" data-panel="portfolio" aria-labelledby="h-portfolio">
     <h2 id="h-portfolio">My investments</h2>
@@ -69,7 +120,7 @@
     <div class="tbar"><input class="tfilter" data-tv="pos" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Show</span><select id="pfscope" aria-label="Which items to show"><option value="total">All items</option><option value="invested">Bought</option><option value="collected">Crafted &amp; collected</option></select></label><span class="sm" data-draw="tv_pos"></span><button type="button" class="btn sm morebtn" data-morecols="pos" aria-pressed="false"><span class="off">More columns</span><span class="on">Fewer columns</span></button></div>
     <div class="scroll">
       <table class="tbl hidex view-worth" data-tv="pos" data-source="ledger_pl portfolio" data-row-key="item">
-        <thead><tr><th data-field="item">Item</th><th data-field="qty" title="Units you hold">Qty held</th><th data-field="avg" title="What you paid per unit on average (collected units excluded)">Your avg buy price</th><th data-field="price" title="The cheapest listing per unit right now">Lowest now</th><th data-field="med" title="The middle listed price per unit right now">Median now</th><th data-field="be" title="Lowest price per unit that gets back your avg buy price after the 5% cut. Green: the lowest now is at or above it">Break-even</th><th data-field="paid" title="Everything you paid for this item">Paid total</th><th data-field="sold" title="Units you have sold (AH and vendor)">Sold</th><th data-field="revenue" title="What those sales brought in, after the 5% auction cut">Received</th><th data-field="value" title="Your units at the lowest price now, before the 5% cut">Worth</th><th title="This item's part of your Net Worth">Share</th><th title="All your units sold at the lowest price now, after the 5% auction cut">After 5% cut (total)</th><th data-field="vendor" title="What an NPC vendor pays per unit">Vendor value (each)</th><th data-field="vendor_value" title="What an NPC vendor would pay for all the units you hold">Vendor value (total)</th><th data-field="real" title="Received − cost of the units no longer held (sold, vendored or used up; collected = free) − deposits lost. Final: today's price doesn't change it">Realized</th><th data-field="unreal" title="Units held at today's lowest price after the 5% cut − their cost">Unrealized</th><th title="Unrealized as a share of what the units held cost">Unrealized %</th><th title="Lowest price now against its normal price: the median of the hourly lowest prices over 7 days. Hover a value for what it rests on; greyed with ? when weak">vs normal</th><th title="Change in the lowest price over about 24 hours">24 h</th><th title="A rule-of-thumb read: hold, sell or add more">Hold or sell?</th><th data-field="collected" title="Units you got for free (gathered, looted, crafted)">Collected</th><th title="One copper under the cheapest listing, so you are first in line">List at</th><th title="What you receive per unit after the 5% cut (or the vendor price if a vendor pays more)">After cut each</th><th title="What you would receive for all your units at the List at price">Realistic total</th><th title="Your units divided by how many the whole market sells per day">Days to sell</th><th>Sale note</th></tr></thead>
+        <thead><tr><th data-field="item">Item</th><th data-field="qty" title="Units you hold">Qty held</th><th data-field="avg" title="What you paid per unit on average (collected units excluded)">Your avg buy price</th><th data-field="price" title="The cheapest listing per unit right now">Lowest now</th><th data-field="med" title="The middle listed price per unit right now">Median now</th><th data-field="be" title="Lowest price per unit that gets back your avg buy price after the 5% cut. Green: the lowest now is at or above it">Break-even</th><th data-field="paid" title="Everything you paid for this item">Paid total</th><th data-field="sold" title="Units you have sold (AH and vendor)">Sold</th><th data-field="avg_sale" title="What you received per unit on average, after the 5% cut">Avg sale price</th><th data-field="revenue" title="What those sales brought in, after the 5% auction cut">Received</th><th data-field="value" title="Your units at the lowest price now, before the 5% cut">Worth</th><th title="This item's part of your Net Worth">Share</th><th title="All your units sold at the lowest price now, after the 5% auction cut">After 5% cut (total)</th><th data-field="vendor" title="What an NPC vendor pays per unit">Vendor value (each)</th><th data-field="vendor_value" title="What an NPC vendor would pay for all the units you hold">Vendor value (total)</th><th data-field="real" title="Received − cost of the units no longer held (sold, vendored or used up; collected = free) − deposits lost. Final: today's price doesn't change it">Realized</th><th data-field="unreal" title="Units held at today's lowest price after the 5% cut − their cost">Unrealized</th><th title="Unrealized as a share of what the units held cost">Unrealized %</th><th title="Lowest price now against its normal price: the median of the hourly lowest prices over 7 days. Hover a value for what it rests on; greyed with ? when weak">vs normal</th><th title="Change in the lowest price over about 24 hours">24 h</th><th title="A rule-of-thumb read: hold, sell or add more">Hold or sell?</th><th data-field="collected" title="Units you got for free (gathered, looted, crafted)">Collected</th><th title="One copper under the cheapest listing, so you are first in line">List at</th><th title="What you receive per unit after the 5% cut (or the vendor price if a vendor pays more)">After cut each</th><th title="What you would receive for all your units at the List at price">Realistic total</th><th title="Your units divided by how many the whole market sells per day">Days to sell</th><th>Sale note</th></tr></thead>
         <tbody data-draw="ledger_rows"></tbody>
       </table>
     </div>
@@ -93,12 +144,6 @@
     <h4 id="h-profit" title="Each sale counts on its day: received after the cut − its units at the avg cost. The cost of units used up has no date, so it lands on the last point (now)">Realized history</h4>
     <div class="chartbox" data-source="ledger_all ledger_pl" data-draw="ch_profit"></div>
     <div class="chartbox" data-source="ledger_pl" data-draw="ch_realized"></div>
-    <h4 id="h-sales">Sales per item</h4>
-    <p class="note" data-draw="sales_note"></p>
-    <div class="tbar"><input class="tfilter" data-tv="sales" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_sales"></span></div>
-    <div class="scroll"><table class="tbl" data-tv="sales" data-source="ledger_pl" data-row-key="item">
-      <thead><tr><th data-field="item">Item</th><th data-field="sold">Units sold</th><th data-field="avg_sale" title="What you received per unit on average, after the cut">Avg sale price</th><th data-field="revenue">Received</th><th data-field="real" title="Received − the units sold (and used up) at the avg cost − deposits lost">Realized</th><th data-field="qty">Still held</th></tr></thead>
-      <tbody data-draw="sales_rows"></tbody></table></div>
     <h4 id="h-purch">Purchases per item</h4>
     <div class="tbar"><input class="tfilter" data-tv="purch" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_purch"></span></div>
     <div class="scroll"><table class="tbl" data-tv="purch" data-source="ledger_pl ledger_all" data-row-key="item">
@@ -136,31 +181,28 @@
     <details class="fold" id="h-ex-gap" open><summary>Cheapest price vs next price level</summary>
     <div class="chartbox" data-source="ladder_gap" data-draw="chart_gap"></div>
     </details>
-    <details class="fold" id="h-ex-hour" open><summary>Price by time of day</summary>
+    <details class="fold" id="h-ex-when" open><summary>Best time to buy and sell</summary>
+    <div class="chips" role="group" aria-label="Compare by"><button type="button" class="chip" data-when="hour" aria-pressed="true" title="Average price per hour of the day">Hour</button><button type="button" class="chip" data-when="week" aria-pressed="false" title="Average price per day of the week">Weekday</button><button type="button" class="chip" data-when="day" aria-pressed="false" title="Cheapest and dearest hour of each day">Day by day</button></div>
+    <div data-whenbox="hour">
     <p class="note" data-draw="hour_note"></p>
     <div class="chartbox" data-source="hourly" data-draw="ch_hour"></div>
-
-    </details>
-    <details class="fold" id="h-ex-week" open><summary>Price by day of the week</summary>
+    </div>
+    <div data-whenbox="week" class="off">
     <div class="chips" role="group" aria-label="Which items"><button type="button" class="chip" data-wkmode="item" aria-pressed="true" title="The item picked above">This item</button><button type="button" class="chip" data-wkmode="all" aria-pressed="false" title="Median over every item with enough data">All items</button></div>
     <p class="note" data-draw="week_note"></p>
     <div class="chartbox" data-source="weekday" data-draw="ch_week"></div>
-    </details>
-    <details class="fold" id="h-ex-dayext" open><summary>Cheapest and dearest hour, day by day</summary>
+    </div>
+    <div data-whenbox="day" class="off">
     <p class="note" data-draw="dayext_note"></p>
     <div class="chartbox" data-source="snaps" data-draw="ch_dayext"></div>
+    </div>
     </details>
-    <details class="fold" id="h-ex-stack" open><summary>Stack check: buying or selling many units</summary>
-    <label class="srch"><span class="lbl">Units</span><input id="stack-n" type="number" min="1" step="1" placeholder="e.g. 50"></label>
-    <div class="istats" data-source="ladder_view latest trends ledger_pl" data-draw="stack_panel"></div>
-
-    </details>
-    <details class="fold" id="h-ex-calc" open><summary>Profit calculator</summary>
+    <details class="fold" id="h-ex-calc" open><summary>Calculator</summary>
     <div class="form">
       <label><span class="lbl">Units</span><input id="pc-qty" type="number" min="1" step="1" placeholder="e.g. 20"></label>
-      <div class="f-price"><span class="lbl">Price per unit (empty = today's lowest)</span><span class="coins"><input id="pc-g" type="number" min="0" step="1" placeholder="0" aria-label="Gold"><i class="g">g</i><input id="pc-s" type="number" min="0" max="99" step="1" placeholder="0" aria-label="Silver"><i class="s">s</i><input id="pc-c" type="number" min="0" max="99" step="1" placeholder="0" aria-label="Copper"><i class="c">c</i></span></div>
+      <div class="f-price"><span class="lbl" title="Empty = today's lowest">Price per unit</span><span class="coins"><input id="pc-g" type="number" min="0" step="1" placeholder="0" aria-label="Gold"><i class="g">g</i><input id="pc-s" type="number" min="0" max="99" step="1" placeholder="0" aria-label="Silver"><i class="s">s</i><input id="pc-c" type="number" min="0" max="99" step="1" placeholder="0" aria-label="Copper"><i class="c">c</i></span></div>
     </div>
-    <div class="istats" data-source="latest trends ledger_pl" data-draw="calc_panel"></div>
+    <div class="istats" data-source="ladder_view latest trends ledger_pl" data-draw="calc_panel"></div>
     </details>
     </details>
   </section>
@@ -169,7 +211,7 @@
   <section id="opps" class="tabpanel" data-panel="opps" aria-labelledby="h-opps" hidden>
     <h2 id="h-opps">Opportunities</h2>
     <details class="fold" id="h-flip" open><summary>Flip scanner</summary>
-    <label class="srch"><span class="lbl">Fewest listings</span><select id="f-minlist"><option value="3">3</option><option value="5" selected>5 (default)</option><option value="10">10</option><option value="20">20</option></select></label>
+    <label class="srch"><span class="lbl">Fewest listings</span><select id="f-minlist" data-minlist><option value="0">Any</option><option value="3">3</option><option value="5" selected>5 (default)</option><option value="10">10</option><option value="20">20</option></select></label>
     <label class="srch"><span class="lbl">Fewest sold per day</span><select id="f-minsold"><option value="1" selected>At least 1 (default)</option><option value="3">At least 3</option><option value="10">At least 10</option></select></label>
     <label class="srch"><span class="lbl">Lowest rarity to show</span><select id="f-minq"><option value="0">Any (including grey)</option><option value="1" selected>Common and up (hide grey)</option><option value="2">Uncommon (green) and up</option><option value="3">Rare (blue) and up</option></select></label>
     <p class="note" data-draw="flip_note"></p>
@@ -198,6 +240,7 @@
   <!-- ============ MARKET ============ -->
   <section id="market" class="tabpanel" data-panel="market" aria-labelledby="h-market" hidden>
     <h2 id="h-market">Market</h2>
+    <label class="srch"><span class="lbl" title="Hides items with few listings from Movers, Supply and Sell-through: their prices and sales estimates are unreliable. Supply always needs 10. A name filter finds every item">Fewest listings</span><select data-minlist><option value="0">Any</option><option value="3">3</option><option value="5" selected>5 (default)</option><option value="10">10</option><option value="20">20</option></select></label>
     <details class="fold" id="h-movers" open><summary>Price movers since the previous snapshot</summary>
     <p class="note" data-draw="movers_note"></p>
     <div class="chartbox" data-source="movers" data-draw="ch_movers"></div>
@@ -245,6 +288,7 @@
     <div class="form">
       <label><span class="lbl">Profession</span><select id="m-prof" data-draw="msel_prof"></select></label>
       <label><span class="lbl">Category</span><select id="m-cat" data-draw="msel_cat"></select></label>
+      <label><span class="lbl" title="Hides recipes whose item has few listings: its price and sales estimate are unreliable. A name filter finds every recipe">Fewest listings</span><select data-minlist><option value="0">Any</option><option value="3">3</option><option value="5" selected>5 (default)</option><option value="10">10</option><option value="20">20</option></select></label>
       <label class="check"><input id="m-can" type="checkbox"><span>Only what I can craft</span></label>
       <label class="check"><input id="m-profit" type="checkbox"><span>Only profitable</span></label>
     </div>
@@ -315,8 +359,6 @@
       <button type="button" role="tab" data-subtab="inputs" aria-selected="true">Inputs</button>
       <button type="button" role="tab" data-subtab="runs" aria-selected="false">Runs &amp; snapshots</button>
       <button type="button" role="tab" data-subtab="howto" aria-selected="false">How it updates</button>
-      <button type="button" role="tab" data-subtab="food" aria-selected="false">Food buffs</button>
-      <button type="button" role="tab" data-subtab="camp" aria-selected="false">Campsite stations</button>
     </nav>
 
     <div id="sub-inputs" data-subpanel="inputs">
@@ -351,8 +393,6 @@
     <div id="sub-runs" data-subpanel="runs" hidden>
       <p class="lede">Last run <b class="dash-skeleton" data-draw="i_lastrun" data-source="runs_summary" data-field="last_run" data-row="0">—</b> <span class="muted" data-draw="i_ago"></span>. Blizzard's prices last changed <b class="dash-skeleton" data-draw="i_lastdata" data-source="runs_summary" data-field="last_data" data-row="0">—</b>.</p>
       <p class="note"><b data-draw="i_runs" data-source="runs_summary" data-field="runs" data-row="0">—</b> runs recorded, <b data-draw="i_snaps" data-source="runs_summary" data-field="snapshots" data-row="0">—</b> distinct price snapshot(s), <b data-draw="i_failed" data-source="runs_summary" data-field="failed" data-row="0">—</b> failed. Times are shown in your local time.</p>
-      <h3 id="h-ready">What the data can do yet</h3>
-      <ul class="checklist" data-draw="ready_list" data-source="runs_summary snaps ladder"></ul>
       <div class="chartbox" data-source="runs_view" data-draw="ch_runs"></div>
       <div class="scroll"><table class="tbl" data-source="runs_view" data-row-key="key">
         <thead><tr><th data-field="run">Run</th><th data-field="result">Result</th><th data-field="snap_t">Price data from</th><th data-field="items">Items</th><th data-field="listings">Listings</th><th data-field="seconds">Seconds</th><th data-field="note">Note</th></tr></thead>
@@ -392,50 +432,8 @@
       </div>
     </div>
 
-    <div id="sub-camp" data-subpanel="camp" hidden>
-    <div class="tbar"><input class="tfilter" data-tv="camp" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Profession</span><select id="campprof" aria-label="Which profession to show"><option value="">All professions</option></select></label><span class="sm" data-draw="tv_camp"></span></div>
-    <div class="scroll"><table class="tbl" data-tv="camp" data-source="camp_view" data-row-key="k">
-      <thead><tr><th data-field="prof">Profession</th><th data-field="tier" title="Tier 2 and 3 are placed over the tier 1 station and keep its buff">Tier</th><th data-field="name">Station</th><th data-field="skill" title="Profession skill needed">Skill</th><th data-field="from" title="Tier 1: the Camping 101 quest. Tier 2-3: the blueprint drops from this NPC">From</th><th data-field="where">Where</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The station's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="effect">Effect</th></tr></thead>
-      <tbody data-draw="camp_rows"></tbody></table></div>
-    <p class="note" data-draw="camp_note"></p>
-    <details class="fold more" id="h-campbasics"><summary>Camping basics</summary>
-      <div class="howto">
-        <section><h3>Unlock</h3><ul>
-          <li>Quest <b>The Great Outdoors</b> at about level 5: <code>/sit</code> at the quest giver's campfire.</li>
-          <li>Train Cooking, buy Simple Wood and Flint and Tinder from the Cooking trainer, craft a Basic Campfire.</li>
-          <li>Each profession gives a <b>Camping 101</b> quest; turn it in at its trainer for the tier 1 station.</li>
-        </ul></section>
-        <section><h3>Rules</h3><ul>
-          <li>Every tier 1 station needs a campfire nearby.</li>
-          <li>Basic Campfire: 3 features, Journeyman 5, Expert 10.</li>
-          <li>Tier 2-3 go over the tier 1 station and keep its buff.</li>
-          <li>Station cooldown 1 h, campfire 5 min.</li>
-          <li>Stations can be traded; placing one needs the profession skill. Anyone gets the buffs.</li>
-        </ul></section>
-        <section><h3>Legacy perks</h3><ul>
-          <li><b>Reagent Economy</b>: tier 1 stations cost no reagents.</li>
-          <li><b>Field Guide</b> (3 ranks): 8% shorter cooldown for adding camp features.</li>
-          <li><b>Permanence</b> (2 ranks): camp rested benefits last 50% longer.</li>
-        </ul></section>
-      </div>
-    </details>
-    </div>
-    <div id="sub-food" data-subpanel="food" hidden>
-    <div class="tbar"><input class="tfilter" data-tv="food" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><label class="srcsel"><span class="lbl">Buff</span><select id="foodstat" aria-label="Which buff to show"><option value="">All buffs</option></select></label><label class="srcsel"><span class="lbl">Show</span><select id="foodfish" aria-label="Fish or all food"><option value="">All food</option><option value="fish">Made from fish</option></select></label><span class="sm" data-draw="tv_food"></span></div>
-    <div class="scroll"><table class="tbl" data-tv="food" data-source="food_view" data-row-key="k">
-      <thead><tr><th data-field="name">Food</th><th data-field="buff" title="Well Fed buff while eating; sorts by size within each stat">Buff</th><th data-field="cook" title="Cooking skill needed">Cooking</th><th data-field="rg" title="Blizzard's recipe; each reagent's lowest price on hover">Made from</th><th data-field="cost" title="Reagents at today's lowest prices">Cost</th><th data-field="price" title="The food's cheapest listing right now">Lowest now</th><th data-field="margin" title="Lowest now after the 5% cut, minus Cost">Margin</th><th data-field="fish" title="Fish in the recipe">Fish</th><th data-field="where" title="Where to catch it (Horde spots first); sources on hover">Where</th><th data-field="fishing" title="Fishing skill to never lose a catch; skill to cast on hover">Fishing</th></tr></thead>
-      <tbody data-draw="food_rows"></tbody></table></div>
-    <p class="note" data-draw="food_note"></p>
-    <details class="fold more" id="h-fish"><summary>Fish</summary>
-    <div class="tbar"><input class="tfilter" data-tv="fish" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_fish"></span></div>
-    <div class="scroll"><table class="tbl" data-tv="fish" data-source="fish_view" data-row-key="id">
-      <thead><tr><th data-field="name">Fish</th><th data-field="used">Used in</th><th data-field="water">Water</th><th data-field="where" title="Horde spots first; sources on hover">Where</th><th data-field="cast" title="Fishing skill needed to cast there">To cast</th><th data-field="nomiss" title="Fishing skill at which no fish gets away">No misses</th><th data-field="season" title="Seasonal or day/night catches">When</th><th data-field="min">Lowest now</th></tr></thead>
-      <tbody data-draw="fish_rows"></tbody></table></div>
-    </details>
-    </div>
-
   </section>
-  <div class="itip" data-source="iteminfo scanner recipe_margins salesprices" data-draw="itip" role="tooltip"></div>
+  <div class="itip" data-source="iteminfo scanner recipe_margins salesum" data-draw="itip" role="tooltip"></div>
 </div>
 </div>
 <script src="vendor/d3.min.js"></script>
