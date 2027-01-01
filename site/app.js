@@ -897,7 +897,7 @@
     tb.replaceChildren(...rows.map((r) => {
       const kind = r.how === "sold" || r.how === "vendored" ? "sell" : r.how === "collected" ? "coll" : "buy";
       const t = el$("span", "kind", ({ collected: "Collected", sold: "Sold", vendored: "Vendored", buyback: "Bought back" })[r.how] || "Bought");
-      const row = tr(r.key, [r.time ? r.date + " " + r.time : r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" ? "typed in" : "")], r.id);
+      const row = tr(r.key, [r.time ? r.date + " " + r.time : r.date, nameCell(r.item, r.id), t, String(r.qty), r.how === "collected" && !r.unit ? "—" : U.coin(r.unit), el$("span", "muted", r.src === "legacy" || r.src === "hand" ? "typed in" : "")], r.id);
       row.classList.add("lg-" + kind);
       return row;
     }));
@@ -1574,6 +1574,7 @@
     const rows = tv("ftr", base.sort((a, b) => when(b).localeCompare(when(a))), [when, (r) => r.how, (r) => r.item, (r) => r.qty, (r) => r.unit, (r) => r.unit * r.qty, (r) => r.profit], (r) => r.item + " " + r.how);
     if (!rows.length) { const td = el$("td", "muted", m ? "No trades yet." : ""); td.colSpan = 7; const r0 = el$("tr"); r0.append(td); tb.replaceChildren(r0); return; }
     const TY = { bought: "Bought", sold: "Sold", vendored: "Vendored", buyback: "Bought back", expired: "Expired", cancelled: "Cancelled" };
+    const kindCell = (r) => { const k = el$("span", "kind", TY[r.how] || r.how); if (r.src !== "hand") return k; const w = el$("span"); w.append(k, " ", el$("span", "muted", "typed in")); return w; };
     tb.replaceChildren(...rows.map((r) => {
       const cells = r.dep ? (() => { const a = el$("span", "", r.unit == null ? "?" : ""), b = el$("span", "", r.unit == null ? "?" : "");
         if (r.unit != null) { a.append(gold(r.unit)); b.append(goldS(-r.unit * r.qty)); }
@@ -1583,7 +1584,7 @@
         if (r.dep) w.title = "Deposit lost on this listing";
         else { const rec = r.unit * r.qty; w.title = "Received " + U.coinText(rec) + (r.how === "sold" ? " (after the 5% cut)" : " (vendor, no cut)") + "\nCost " + U.coinText(r.cost) + (r.avgCost != null ? " (avg buy " + U.coinText(r.avgCost) + " each)" : "") + (r.free ? "\n" + U.num(r.free) + " unit(s) not bought by the fund: no cost" : "") + (r.cost > 0 ? "\nMargin " + U.pct(r.profit / r.cost, true) : ""); }
         w.querySelectorAll("[title]").forEach((e) => e.removeAttribute("title")); return w; })();
-      const t = tr(r.key, [when(r), el$("span", "kind", TY[r.how] || r.how), nameCell(r.item, r.id), U.num(r.qty)].concat(cells, [pc]), r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
+      const t = tr(r.key, [when(r), kindCell(r), nameCell(r.item, r.id), U.num(r.qty)].concat(cells, [pc]), r.id); t.classList.add(r.how === "sold" || r.how === "vendored" ? "lg-sell" : "lg-buy"); return t; }));
     const P = (f) => rows.filter(f).reduce((a, r) => a + (r.profit || 0), 0), tp = el$("span", "", ""); tp.append(goldS(P((r) => r.profit != null)));
     tp.querySelectorAll("[title]").forEach((e) => e.removeAttribute("title")); tp.title = "Sales " + U.coinText(P((r) => !r.dep && r.profit != null)) + " · deposits lost " + U.coinText(-P((r) => r.dep));
     tb.append(totRow(["Total (" + rows.length + " trades)", "", "", "", "", "", tp]));
