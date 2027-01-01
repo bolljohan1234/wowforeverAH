@@ -251,7 +251,7 @@
         // a sale is booked at what you received per item: the price minus the 5% auction cut
         // kept exact (not rounded to whole copper) so qty × unit is what was really paid or received; amounts are rounded only when shown
         const unit = e.kind === "sell" ? (total - (Number(e.cut) || 0)) / qty : total / qty;
-        out.push({ id: key, item: nm.get(id) || e.name || "Item " + id, item_id: id, unit: unit, qty: qty, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "sell" ? "sold" : "bought", src: "addon", char: e.char, key: key });
+        out.push({ id: key, item: nm.get(id) || e.name || "Item " + id, item_id: id, unit: unit, qty: qty, date: day(Number(e.t) || Date.now() / 1000), time: e.t && !e.hand ? hm(Number(e.t)) : "", how: e.kind === "sell" ? "sold" : "bought", src: e.hand ? "hand" : "addon", char: e.char, key: key });
       }
       return out;
     },
@@ -349,11 +349,19 @@
     if (Array.isArray(E0)) db.events = E0.filter((_, i) => !drop.has(String(i))); else for (const k of drop) delete E0[k];
   }
 
+  // Trades the addon never saw (mail collected on a PC without it), added by hand in Legacy.lua as events = { ... } in the
+  // addon's own event format. They join the recorded events here, so every table and total counts them (user 2027-01-01).
+  function addHandEvents(db) {
+    const extra = E(db.legacy && db.legacy.events).map(([, e]) => e).filter((e) => e && e.kind && e.char).map((e) => Object.assign({}, e, { hand: true }));
+    if (extra.length) db.events = Object.values(db.events || {}).concat(extra);
+  }
+
   async function readFile(file) {
     if (file.lastModified === S.mtime && S.state === "ok") return;
     const text = await file.text();
     const root = window.LUA.parse(text), db = root.WoWForeverCompanionDB;
     if (!db || !db.chars) throw new Error("This does not look like WoWForeverCompanion.lua");
+    addHandEvents(db);
     cleanEvents(db);
     S.mtime = file.lastModified; S.loadedAt = Date.now(); S.name = file.name; S.state = "ok"; S.msg = "";
     set("gamedb", { status: "ok", data: [db] });
