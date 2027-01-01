@@ -109,7 +109,9 @@
   //   - ended, and the mailbox was read after that: gone (sold, or already counted in the mailbox or bags)
   //   - ended, mailbox not read since: in the mailbox (the item, or its gold)
   //   - still running: minus what the sale mails since then sold at that price
-  const MAIL_LAG = 60, POST_WINDOW = 2 * 86400;   // s; expired items are in the mailbox within seconds, auctions run 48 h at most
+  //   - posted, but neither listed, sold by mail nor returned: sold with the gold still on its way (up to an hour), so it counts as
+  //     mail until the mailbox has been read more than an hour after the list
+  const MAIL_LAG = 60, SALE_LAG = 3660, POST_WINDOW = 2 * 86400;   // s; expired items are in the mailbox within seconds, auctions run 48 h at most
   function auctionsNow(db, names, now) {
     const evs = E(db.events).map(([, e]) => e).filter((e) => e && (e.kind === "post" || e.kind === "sell" || e.kind === "expired" || e.kind === "cancelled"));
     let byName = null;
@@ -122,8 +124,26 @@
     for (const [name, c] of E(db.chars)) {
       const list = E(c && c.auctionList).map(([, a]) => Object.assign({}, a, { qty: num(a.qty) || 1 })), at = num(c && c.at && c.at.auctions);
       chars[name] = c;
-      if (!list.length || !at) continue;
+      if (!at) continue;
       const mailAt = num(c.at.mail), mine = evs.filter((e) => e.char === name && num(e.t) > at - POST_WINDOW);
+      if (!list.length && !mine.length) continue;
+      const way = new Map();   // item id -> units sold with the gold still on its way
+      if (mailAt < at + SALE_LAG) {
+        const open = new Map(), back = new Map(), late = new Map();   // "id|price" -> units not accounted for; id -> units returned before / after the list was read
+        const add = (m, k, q) => m.set(k, (m.get(k) || 0) + q);
+        for (const e of mine) if (e.kind === "post" && num(e.qty) && num(e.unit)) add(open, Number(e.id) + "|" + num(e.unit), num(e.qty));
+        for (const e of mine) {
+          const id = idOf(e), q = num(e.qty);
+          if (e.kind === "sell" && q) { const k = id + "|" + Math.round(num(e.total) / q); if (open.has(k)) add(open, k, -q); }
+          else if (e.kind === "expired" || e.kind === "cancelled") add(num(e.t) <= at ? back : late, id, q || 1);
+        }
+        for (const a of list) { const k = Number(a.id) + "|" + num(a.unit); if (open.has(k)) add(open, k, -a.qty); if (num(a.ends) && num(a.ends) <= now && late.has(Number(a.id))) add(late, Number(a.id), -a.qty); }
+        for (const [k, n] of open) {
+          const id = Number(k.split("|")[0]); let left = n;
+          for (const m of [back, late]) { const t = Math.min(Math.max(0, left), Math.max(0, m.get(id) || 0)); if (t) { left -= t; add(m, id, -t); } }
+          if (left > 0) add(way, id, left);
+        }
+      }
       // sale mails come up to an hour after the sale, so some of them are units the saved list had already left out:
       // what was posted at that price and was neither listed, sold nor returned when the list was read
       const groups = new Map();
@@ -142,6 +162,7 @@
         for (const a of as) { const n = Math.min(a.qty, Math.max(0, left)); a.qty -= n; left -= n; }
       }
       const auctions = {}, mail = Object.fromEntries(E(c.items && c.items.mail)), on = [];
+      for (const [id, n] of way) mail[id] = num(mail[id]) + n;
       for (const a of list) {
         if (!(a.qty > 0)) continue;
         const ends = num(a.ends);
@@ -281,7 +302,10 @@
     fn: (g, names) => {
       const db = g[0]; if (!db) return [];
       const nm = new Map(names.map((r) => [r.id, r.name])), byName = new Map(names.map((r) => [String(r.name).toLowerCase(), r.id]));
-      const out = [], seen = new Set();
+      const out = [], seen = new Map();
+      // trades that look the same (two stacks sold to a vendor in one second, two auctions bought together) are separate trades; repeats are
+      // already taken out in cleanEvents, so each one only gets its own key here
+      const keyOf = (k) => { const n = (seen.get(k) || 0) + 1; seen.set(k, n); return n > 1 ? k + "|" + n : k; };
       for (const [k, r] of E(db.legacy && db.legacy.purchases)) {
         const id = Number(r.item_id);
         out.push({ id: "legacy-" + k, item: r.item || nm.get(id) || "Item " + id, item_id: id, unit: Number(r.unit) || 0, qty: Number(r.qty) || 0, date: r.date, time: r.time || "", how: r.how || "bought", src: "legacy" });
@@ -291,9 +315,7 @@
         if (e.kind === "vendor" || e.kind === "buyback") {
           const vid = Number(e.id), vq = Number(e.qty) || 0, vu = Number(e.unit) || (Number(e.total) > 0 && vq ? Number(e.total) / vq : 0);
           if (!(vq > 0) || !(vu > 0) || !vid) continue;
-          const vkey = "addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + vid + "|" + vq;
-          if (seen.has(vkey)) continue;
-          seen.add(vkey);
+          const vkey = keyOf("addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + vid + "|" + vq);
           out.push({ id: vkey, item: nm.get(vid) || "Item " + vid, item_id: vid, unit: vu, qty: vq, date: day(Number(e.t) || Date.now() / 1000), time: e.t ? hm(Number(e.t)) : "", how: e.kind === "vendor" ? "vendored" : "buyback", src: "addon", char: e.char, key: vkey });
           continue;
         }
@@ -301,9 +323,7 @@
         const qty = Number(e.qty) || 0, total = Number(e.total) || 0;
         const id = e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase());
         if (!(qty > 0) || !(total > 0) || id == null) continue;
-        const key = "addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + id + "|" + qty + "|" + total;
-        if (seen.has(key)) continue;
-        seen.add(key);
+        const key = keyOf("addon|" + e.char + "|" + e.kind + "|" + e.t + "|" + id + "|" + qty + "|" + total);
         // a sale is booked at what you received per item: the price minus the 5% auction cut
         // kept exact (not rounded to whole copper) so qty × unit is what was really paid or received; amounts are rounded only when shown
         const unit = e.kind === "sell" ? (total - (Number(e.cut) || 0)) / qty : total / qty;
@@ -340,7 +360,7 @@
         else if (e.kind === "sell" && dep > 0 && e.qty > 0) seenSale.set(e.id, { r: dep / e.qty, src: "sale mail" });
         else if (e.kind === "expired" || e.kind === "cancelled") {
           const q = e.qty || 1, R = rateFor(e.char, e.id, { post: seenPost, sale: seenSale });
-          out.push({ id: "dep|" + e.char + "|" + e.kind + "|" + e.t + "|" + e.id, kind: "lost", how: e.kind, char: e.char, item_id: e.id, item: nm.get(e.id) || e.name || "Item " + e.id, qty: q,
+          out.push({ id: "dep|" + e.char + "|" + e.kind + "|" + e.t + "|" + e.id + "|" + out.length, kind: "lost", how: e.kind, char: e.char, item_id: e.id, item: nm.get(e.id) || e.name || "Item " + e.id, qty: q,
             unit: R ? Math.round(R.r) : null, dep: R ? Math.round(R.r * q) : null, src: R ? R.src : null, t: e.t, date: day(e.t || Date.now() / 1000), time: e.t ? hm(e.t) : "" });
         }
       }
@@ -371,6 +391,7 @@
   // taken. The subject's "(N)" is the mail's real quantity; a later event of the same mail (same character, kind and item,
   // arriving within 15 s of a kept one, no more units) is dropped, unless it still fits in what was posted and not sold.
   function cleanEvents(db) {
+    let NI = null; const nameIds = () => NI || (NI = new Map(((DS.get("names") || {}).data || []).map((r) => [String(r.name).toLowerCase(), Number(r.id)])));
     const E0 = db && db.events; if (!E0 || typeof E0 !== "object") return;
     const keys = Object.keys(E0), drop = new Set(), num = (v) => Number(v) || 0;
     const nm = (e) => String(e.name || "").toLowerCase(), posted = new Map(), sold = new Map();
@@ -401,6 +422,24 @@
       const room = (posted.get(g) || 0) - (sold.get(g) || 0) - (used.get(g) || 0);
       if (posted.get(g) > 0 && q <= room) used.set(g, (used.get(g) || 0) + q); else drop.add(k);
     }
+    // Sale mails the addon logged again at every look in the mailbox (before v0.5.13, when identical sales from two separate times lay there
+    // together): a sale within 15 s of an identical one is dropped when the character sold and got back more of the item than it posted.
+    // The older ones are the repeats, so the newest are kept first. Without any posting on record nothing is dropped.
+    const idsOf = new Map(); for (const k of keys) { const e = E0[k]; if (e && e.id != null && e.name) idsOf.set(nm(e), Number(e.id)); }
+    const itemOf = (e) => (e.id != null ? Number(e.id) : idsOf.has(nm(e)) ? idsOf.get(nm(e)) : nameIds().get(nm(e)));
+    const P = new Map(), U = new Map(), twins = new Map(), sCand = [], add = (m, g, q) => m.set(g, (m.get(g) || 0) + q);
+    for (const k of keys) {
+      const e = E0[k]; if (!e || drop.has(k) || !["post", "sell", "expired", "cancelled"].includes(e.kind)) continue;
+      const g = e.char + "|" + itemOf(e);
+      if (e.kind === "post") add(P, g, num(e.qty));
+      else if (e.kind !== "sell") add(U, g, num(e.qty) || 1);
+      else { const s = [g, e.qty, e.total].join("|"); if (!twins.has(s)) twins.set(s, []); twins.get(s).push([k, g, num(e.qty), num(e.t)]); }
+    }
+    for (const l of twins.values()) l.sort((a, b) => a[3] - b[3]).forEach((x, i) => { if (i && x[3] - l[i - 1][3] <= 15) sCand.push(x); else add(U, x[1], x[2]); });
+    for (const [k, g, q] of sCand.sort((a, b) => b[3] - a[3])) { if (P.has(g) && (U.get(g) || 0) + q > P.get(g)) drop.add(k); else add(U, g, q); }
+    // items the addon booked as "used" in the same seconds they were posted (before v0.5.13): they are on the auction house, not used up
+    const posts = new Map(); for (const k of keys) { const e = E0[k]; if (e && e.kind === "post" && e.id != null) { const g = e.char + "|" + e.id + "|" + num(e.qty); if (!posts.has(g)) posts.set(g, []); posts.get(g).push(num(e.t)); } }
+    for (const k of keys) { const e = E0[k]; if (e && e.kind === "used" && (posts.get(e.char + "|" + e.id + "|" + num(e.qty)) || []).some((t) => Math.abs(t - num(e.t)) <= 3)) drop.add(k); }
     // an array must stay without holes: LUA.entries maps it, and a hole breaks every for-of over the events (PR #50)
     if (Array.isArray(E0)) db.events = E0.filter((_, i) => !drop.has(String(i))); else for (const k of drop) delete E0[k];
   }
@@ -453,7 +492,7 @@
   }
   async function forget() {
     await IDB.del("gamefile"); await IDB.del("lastfile");
-    S.handle = null; S.state = "none"; S.mtime = 0;
+    S.handle = null; S.live = false; S.needAllow = false; S.state = "none"; S.mtime = 0;
     set("gamefile", { status: "ok", data: [] }); changed(); paint();
   }
   function btn(text, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = text; b.onclick = fn; return b; }
