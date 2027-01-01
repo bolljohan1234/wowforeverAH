@@ -100,10 +100,66 @@
   window.addEventListener("focus", checkNewer);
 
   // ---------- your game file ----------
-  set("gamedb", { status: "ok", data: [] });
+  set("gamefile", { status: "ok", data: [] });   // as read from the file; every table reads "gamedb" below
   const hm = (sec) => { const d = new Date(sec * 1000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   const day = (sec) => { const d = new Date(sec * 1000); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const E = (m) => window.LUA.entries(m);
+  // What is really on the auction house now (user 2027-01-01). The game only shows your own auctions while the auction house is
+  // open, so the saved list is as old as that character's last visit, while the mailbox keeps telling what sold or came back.
+  //   - ended, and the mailbox was read after that: gone (sold, or already counted in the mailbox or bags)
+  //   - ended, mailbox not read since: in the mailbox (the item, or its gold)
+  //   - still running: minus what the sale mails since then sold at that price
+  const MAIL_LAG = 60, POST_WINDOW = 2 * 86400;   // s; expired items are in the mailbox within seconds, auctions run 48 h at most
+  function auctionsNow(db, names, now) {
+    const evs = E(db.events).map(([, e]) => e).filter((e) => e && (e.kind === "post" || e.kind === "sell" || e.kind === "expired" || e.kind === "cancelled"));
+    let byName = null;
+    const idOf = (e) => {
+      if (e.id != null) return Number(e.id);
+      if (!byName) byName = new Map(names.map((r) => [String(r.name).toLowerCase(), Number(r.id)]));
+      return byName.get(String(e.name || "").toLowerCase());
+    };
+    const num = (v) => Number(v) || 0, chars = {};
+    for (const [name, c] of E(db.chars)) {
+      const list = E(c && c.auctionList).map(([, a]) => Object.assign({}, a, { qty: num(a.qty) || 1 })), at = num(c && c.at && c.at.auctions);
+      chars[name] = c;
+      if (!list.length || !at) continue;
+      const mailAt = num(c.at.mail), mine = evs.filter((e) => e.char === name && num(e.t) > at - POST_WINDOW);
+      // sale mails come up to an hour after the sale, so some of them are units the saved list had already left out:
+      // what was posted at that price and was neither listed, sold nor returned when the list was read
+      const groups = new Map();
+      for (const a of list) { const k = a.id + "|" + a.unit; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+      for (const as of groups.values()) {
+        const id = Number(as[0].id), unit = num(as[0].unit);
+        let posted = 0, before = 0, after = 0;
+        for (const e of mine) {
+          const q = num(e.qty);
+          if (!q || idOf(e) !== id) continue;
+          if (e.kind === "post") { if (num(e.unit) === unit) posted += q; }
+          else if (e.kind === "sell") { if (Math.abs(num(e.total) / q - unit) < 0.5) { if (num(e.t) > at) after += q; else before += q; } }
+          else if (num(e.t) <= at) before += q;
+        }
+        let left = after - Math.max(0, posted - before - as.reduce((n, a) => n + a.qty, 0));
+        for (const a of as) { const n = Math.min(a.qty, Math.max(0, left)); a.qty -= n; left -= n; }
+      }
+      const auctions = {}, mail = Object.fromEntries(E(c.items && c.items.mail)), on = [];
+      for (const a of list) {
+        if (!(a.qty > 0)) continue;
+        const ends = num(a.ends);
+        if (!ends || ends > now) { on.push(a); auctions[a.id] = (auctions[a.id] || 0) + a.qty; }
+        else if (mailAt < ends + MAIL_LAG) mail[a.id] = num(mail[a.id]) + a.qty;
+      }
+      chars[name] = Object.assign({}, c, { auctionList: on, items: Object.assign({}, c.items, { auctions: auctions, mail: mail }) });
+    }
+    return Object.assign({}, db, { chars: chars });
+  }
+  dash.calc("gamedb", { inputs: ["gamefile"], fn: (g) => (g[0] ? [auctionsNow(g[0], (DS.get("names") || {}).data || [], Date.now() / 1000)] : []) });
+  // an auction that ends while the page is open leaves the auction house there too
+  let endsSeen = Date.now() / 1000;
+  setInterval(() => {
+    const db = ((DS.get("gamefile") || {}).data || [])[0], from = endsSeen, now = Date.now() / 1000;
+    endsSeen = now;
+    if (db && E(db.chars).some(([, c]) => E(c && c.auctionList).some(([, a]) => a.ends > from && a.ends <= now))) changed();
+  }, 60000);
   // the joint fund's character (Legacy.lua fund.char) is kept apart: its gold, items and trades never count as yours
   const fundChar = (db) => (db && db.legacy && db.legacy.fund && db.legacy.fund.char ? String(db.legacy.fund.char) : null);
   dash.calc("holdings_all", {
@@ -364,7 +420,7 @@
     addHandEvents(db);
     cleanEvents(db);
     S.mtime = file.lastModified; S.loadedAt = Date.now(); S.name = file.name; S.state = "ok"; S.msg = "";
-    set("gamedb", { status: "ok", data: [db] });
+    set("gamefile", { status: "ok", data: [db] });
     // a copy is kept in this browser (on your PC only), so the page shows it on the next visit even when the file cannot be re-read by itself
     try { await IDB.put("lastfile", { text: text, name: file.name, mtime: file.lastModified }); } catch (e) { /* ignore */ }
     changed();
@@ -398,7 +454,7 @@
   async function forget() {
     await IDB.del("gamefile"); await IDB.del("lastfile");
     S.handle = null; S.state = "none"; S.mtime = 0;
-    set("gamedb", { status: "ok", data: [] }); changed(); paint();
+    set("gamefile", { status: "ok", data: [] }); changed(); paint();
   }
   function btn(text, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.textContent = text; b.onclick = fn; return b; }
   function paint() {
