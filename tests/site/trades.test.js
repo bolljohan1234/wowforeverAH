@@ -121,6 +121,14 @@ test("a cooldown from before the PC's restart is not 49 days long (PR #48)", asy
   assert.ok(Math.abs(p.rows("cooldowns_saved")[0].ready / 1000 - ready) < 2);
 });
 
+test("only cooldowns a character can make are shown (addon v0.5.16)", async () => {
+  const cd = (name, o) => Object.assign({ name, ready: NOW + H, at: NOW }, o);
+  const recipes = [{ id: 1, name: "Transmute: Test Bar", out: 1002 }, { id: 2, name: "Transmute: Test Ore", out: 1001 }];
+  const cds = { s1: cd("Test Cloth"), i1: cd("Test Shaker"), r1: cd("Transmute: Test Bar"), r2: cd("Transmute: Test Ore"), r3: cd("Transmute: Test Herb", { learned: true }), r4: cd("Transmute: Iron to Gold", { learned: true }), r5: cd("Transmute: Mithril to Truesilver") };
+  const p = await open({ db: world({ chars: { [ME]: char({ cd: cds }), [BANK]: char({ cd: { r1: cds.r1 } }) }, events: [{ kind: "craft_made", char: ME, t: t0, id: 1002, qty: 1, craft: 1 }] }), sets: sets({ recipes }), now: NOW });
+  assert.deepEqual(p.rows("cooldowns_saved").map((r) => r.name).sort(), ["Test Cloth", "Test Shaker", "Transmute: Test Bar", "Transmute: Test Herb"]);
+});
+
 test("a sale mail whose item the addon could not tell still counts", async () => {
   const p = await load(world({ events: [post(1003, 1, 20000, t0), Object.assign(sell(1003, 1, 20000, t0 + H), { id: null, name: "Test Boots of the Test" }), post(9999, 1, 700, t0), { kind: "sell", char: ME, t: t0 + H, name: "Nameless Eye", qty: 1, total: 700, cut: 35, deposit: 0, net: 665 }] }));
   assert.equal(p.rows("portfolio")[0].revenue, 19000 + 665);

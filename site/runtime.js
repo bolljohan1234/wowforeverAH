@@ -282,13 +282,18 @@
   });
   // profession and item cooldowns per character (addon v0.5.6: chars[name].cd[key] = {name, ready (epoch s, 0 = ready), dur, at})
   const CD_WRAP = 4294967296;   // 2^32 ms
+  // Only what a character can make: all transmutes share one cooldown, so the game reports it for unlearned recipes too. v0.5.16 saves
+  // learned = true on a recipe (key r<id>); one saved before that counts only when the character has made its item.
+  const CD_SKIP = new Set(["Transmute: Mithril to Truesilver", "Transmute: Iron to Gold"]);   // can be made, not worth tracking
   dash.calc("cooldowns_saved", {
-    inputs: ["gamedb"],
-    fn: (g) => {
+    inputs: ["gamedb", "recipes"],
+    fn: (g, recipes) => {
       const db = g[0]; if (!db) return [];
-      const out = [];
+      const out = [], made = new Set(), makes = new Map(recipes.map((r) => [r.name, r.out]));
+      for (const [, e] of E(db.events)) if (e && e.kind === "craft_made") made.add(e.char + "|" + e.id);
       for (const [name, c] of E(db.chars)) for (const [k, v] of E(c.cd)) {
-        if (!v || typeof v !== "object") continue;
+        if (!v || typeof v !== "object" || CD_SKIP.has(v.name)) continue;
+        if (k[0] === "r" && v.learned !== true && !made.has(name + "|" + makes.get(v.name))) continue;
         let ready = (Number(v.ready) || 0) * 1000;
         const at = (Number(v.at) || 0) * 1000;
         // a cooldown started before the PC's last restart comes back from the game 2^32 ms (49d 17h 2m 47s) too late; no real cooldown is that long
