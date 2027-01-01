@@ -8,7 +8,7 @@
 // Public auction house data comes from data/*.json next to this page (rebuilt by GitHub Actions after every collector run).
 // Your own data (holdings, gold, trades, professions, goal) is read straight from WoWForeverCompanion.lua on your PC and never leaves it.
 (function () {
-  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesprices", "expiredprices", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact", "hourly", "food", "fish", "camp", "weekday", "norm", "bis"];
+  const PUBLIC = ["history", "snaps", "names", "runs", "ladder", "ladderhist", "salesum", "unnamed", "variants", "cats", "icons", "profs", "recipes", "news_impact", "hourly", "food", "fish", "camp", "weekday", "norm", "bis"];
   const DS = new Map();      // dataset id -> {status, data, error}
   const CALC = new Map();    // calc id -> {inputs, fn}
   const CC = new Map();      // calc id -> cached result
@@ -402,8 +402,8 @@
     const once = () => btn(S.state === "ok" ? "Pick the file again" : "Pick the file (any folder)", () => (canPick && S.state === "ok" ? pick() : input.click()));
     if (S.state === "ok") {
       const live = S.live;
-      const s = span("pill", "✓ " + S.name + ", saved by the game " + hm(S.mtime) + (live ? "" : " (copy kept in this browser)")); s.dataset.tone = "up";
-      s.title = live ? "Read from your PC. Checked again every 20 seconds and whenever you come back to this page." : "The last file read, kept in this browser on your PC.";
+      const s = span("pill", "✓ Saved by the game " + hm(S.mtime) + (live ? "" : " (kept copy)")); s.dataset.tone = "up";
+      s.title = S.name + "\n" + (live ? "Read from your PC. Checked again every 20 seconds and whenever you come back to this page." : "The last file read, kept in this browser on your PC.");
       if (!live) s.dataset.tone = "";
       kids.push(s);
       if (S.needAllow) kids.push(btn("Allow reading the file again", () => readHandle(true)));
@@ -415,8 +415,9 @@
     } else {
       if (S.state === "error") { const s = span("pill", "Could not read the file: " + S.msg); s.dataset.tone = "down"; kids.push(s); }
       if (canPick) kids.push(btn("Connect WoWForeverCompanion.lua", pick));
-      kids.push(once(),
-        span("sm", "Find it in World of Warcraft\\_forever_\\WTF\\Account\\<your account>\\SavedVariables. It stays on your PC; only this page in your browser reads it. Chrome does not let pages connect to files under Program Files: then use Pick the file (the page keeps the last copy and shows it on later visits; pick again after playing to update)."));
+      const where = span("sm why", "Where is it?");
+      where.title = ("Find it in World of Warcraft\\_forever_\\WTF\\Account\\<your account>\\SavedVariables. It stays on your PC; only this page in your browser reads it. Chrome does not let pages connect to files under Program Files: then use Pick the file (the page keeps the last copy and shows it on later visits; pick again after playing to update).");
+      kids.push(once(), where);
     }
     el.replaceChildren(...kids);
   }

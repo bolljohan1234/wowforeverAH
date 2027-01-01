@@ -71,7 +71,6 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .upbar.off { display: none; }
 .wow p.note:empty { display: none; }
 .wow .catbar select { min-width: 190px; }
-.wow ul.checklist { list-style: none; padding: 0; margin: 6px 0 14px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-text); color: var(--color-fg-muted); }
 
 /* ===== folds and About notes ===== */
 .wow details { margin-top: var(--cds-gap-md); font-size: var(--fs-text); color: var(--color-fg-muted); }
@@ -150,9 +149,9 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow table.hidex[data-tv="writ"] th:nth-child(3),.wow table.hidex[data-tv="writ"] td:nth-child(3),.wow table.hidex[data-tv="writ"] th:nth-child(7),.wow table.hidex[data-tv="writ"] td:nth-child(7) { display: none; }
 .wow table.hidex[data-tv="buy"] th:nth-child(6),.wow table.hidex[data-tv="buy"] td:nth-child(6) { display: none; }
 /* positions table: which columns each tile shows (built from the header order) */
-.wow table.hidex.view-worth[data-tv="pos"] :is(th,td):is(:nth-child(3),:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(12),:nth-child(13),:nth-child(14),:nth-child(15),:nth-child(16),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26)) { display: none; }
+.wow table.hidex.view-worth[data-tv="pos"] :is(th,td):is(:nth-child(3),:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(13),:nth-child(14),:nth-child(15),:nth-child(16),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(20),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26),:nth-child(27)) { display: none; }
 /* Profit view (user 2026-12-14): avg buy price, lowest now, break-even shown; worth and vendor value only under More columns */
-.wow table.hidex.view-profit[data-tv="pos"] :is(th,td):is(:nth-child(5),:nth-child(10),:nth-child(11),:nth-child(13),:nth-child(14),:nth-child(17),:nth-child(18),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26)) { display: none; }
+.wow table.hidex.view-profit[data-tv="pos"] :is(th,td):is(:nth-child(5),:nth-child(11),:nth-child(12),:nth-child(14),:nth-child(15),:nth-child(18),:nth-child(19),:nth-child(20),:nth-child(21),:nth-child(22),:nth-child(23),:nth-child(24),:nth-child(25),:nth-child(26),:nth-child(27)) { display: none; }
 .wow table.hidex[data-tv="floor"] th:nth-child(7),.wow table.hidex[data-tv="floor"] td:nth-child(7),.wow table.hidex[data-tv="floor"] th:nth-child(8),.wow table.hidex[data-tv="floor"] td:nth-child(8) { display: none; }
 /* positions table: the Net Worth tile shows Item, Qty held, Lowest now, Worth, Share, Hold or sell?; the Profit tile shows Item, Qty held, Paid total, Worth, After 5% cut, Vendor value (total), Profit, Profit if sold today */
 .wow .tiledetail .scroll { max-height: 520px; }
@@ -410,3 +409,14 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 
 .wow .bisprog .bpfill { height: 100%; background: repeating-linear-gradient(90deg, #2a6bd1 0 10px, #4a8be8 10px 20px); }
 .wow .bisprog .bppct { font-variant-numeric: tabular-nums; color: var(--color-fg); white-space: nowrap; }
 .wow .picker > .bisprog { width: auto; }
+
+/* top of the page (user 2027-01-01): title on the left, file and price status on the right; Category and Charts share one row */
+.wow .htop { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 24px; }
+.wow .htop > div:first-child { min-width: 0; }
+.wow .hstat { flex: none; max-width: 65%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.wow .hstat .gamefile, .wow .hstat .strip { margin: 0; min-height: 0; justify-content: flex-end; }
+.wow .filterrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; margin: 6px 0 4px; }
+.wow .filterrow .catbar, .wow .filterrow .timebar { margin: 0; }
+.wow .filterrow + .tabpanel h2, .wow .tabpanel > h2:first-child { margin-top: var(--cds-gap-sm); }
+.wow [data-whenbox].off { display: none; }
+@media (max-width: 900px) { .wow .htop { flex-wrap: wrap; } .wow .hstat { max-width: 100%; align-items: flex-start; } .wow .hstat .gamefile, .wow .hstat .strip { justify-content: flex-start; } }
