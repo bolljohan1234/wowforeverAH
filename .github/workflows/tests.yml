@@ -1,0 +1,22 @@
+name: Tests
+
+# Runs the website tests on every pull request. site.yml runs the same tests again before it publishes.
+on:
+  pull_request:
+    paths: ["site/**", "reference/**", "tools/**", "tests/**", ".github/workflows/site.yml", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r tests/requirements.txt
+      - run: bash tests/run.sh

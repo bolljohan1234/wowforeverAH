@@ -4,6 +4,8 @@ name: Build and publish the AH Tracker site
 # workflow_run), after news runs, whenever the page code changes, or by hand; skips when the live site already
 # has the newest snapshot.
 # It rebuilds site/data/*.json from the collected snapshots and publishes site/ to GitHub Pages.
+# The page's code is tested first (tests/). When a test fails, the newest earlier version that passes is published with the fresh prices
+# instead, and the run is marked as failed.
 # Only public auction house data is published; your own holdings and trades are read in your browser from your PC.
 on:
   workflow_run:
@@ -11,7 +13,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["site/**", "reference/**", "tools/build_dashboard_data.py", "tools/news_impact.py", ".github/workflows/site.yml"]
+    paths: ["site/**", "reference/**", "tools/build_dashboard_data.py", "tools/news_impact.py", "tools/build_prices_lua.py", "tests/**", ".github/workflows/site.yml"]
   workflow_dispatch:
     inputs:
       from:
@@ -59,6 +61,36 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Code that already passed is not tested again at every hourly build.
+      - name: Was this code tested before?
+        id: tested
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .tests-passed
+          key: tests-passed-${{ hashFiles('site/**', 'tools/**', 'reference/**', 'tests/**') }}
+
+      - name: Test the code
+        id: tests
+        if: steps.check.outputs.skip != 'true' && steps.tested.outputs.cache-hit != 'true'
+        run: |
+          pip install -q -r tests/requirements.txt
+          if bash tests/run.sh; then
+            date > .tests-passed
+            echo "result=passed" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::A test failed: this code is not published"
+            echo "result=failed" >> "$GITHUB_OUTPUT"
+            bash tests/newest_passing.sh
+          fi
+
+      - name: Remember that this code passed
+        if: steps.tests.outputs.result == 'passed'
+        uses: actions/cache/save@v4
+        with:
+          path: .tests-passed
+          key: ${{ steps.tested.outputs.cache-primary-key }}
+
       - name: Build the data files
         if: steps.check.outputs.skip != 'true'
         run: |
@@ -84,6 +116,7 @@ jobs:
 
     outputs:
       skip: ${{ steps.check.outputs.skip }}
+      tests: ${{ steps.tests.outputs.result }}
 
   deploy:
     needs: build
@@ -95,3 +128,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Marks the run as failed when an older version had to be published, after that version is online
+  tests:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.tests == 'failed'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The newest code failed its tests (see the build job) and is not on the site"
+          exit 1

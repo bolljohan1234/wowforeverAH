@@ -173,7 +173,23 @@
     }
     return Object.assign({}, db, { chars: chars });
   }
-  dash.calc("gamedb", { inputs: ["gamefile"], fn: (g) => (g[0] ? [auctionsNow(g[0], (DS.get("names") || {}).data || [], Date.now() / 1000)] : []) });
+  // Auction mails whose item the addon could not tell (gear with a suffix, "Simple Britches of the Eagle", or an item Blizzard has no name for)
+  // carry only the mail's name, and would count nowhere. The posting they answer knows the item: same character, at most 49 h earlier, the
+  // same price for a sale, and a name that begins the mail's name (or that nobody knows).
+  function withIds(db, names) {
+    if (!names.length || !db.events) return db;
+    const byId = new Map(names.map((r) => [Number(r.id), String(r.name).toLowerCase()])), known = new Set(byId.values()), num = (v) => Number(v) || 0;
+    const evs = Object.values(db.events), lost = (e) => e && e.id == null && e.name && ["sell", "expired", "cancelled"].includes(e.kind) && !known.has(String(e.name).toLowerCase());
+    if (!evs.some(lost)) return db;
+    const posts = evs.filter((e) => e && e.kind === "post" && e.id != null);
+    return Object.assign({}, db, { events: evs.map((e) => {
+      if (!lost(e)) return e;
+      const name = String(e.name).toLowerCase();
+      const hit = posts.filter((p) => { const n = byId.get(Number(p.id)); return p.char === e.char && num(p.t) <= num(e.t) && num(e.t) - num(p.t) <= 49 * 3600 && (!n || name.startsWith(n + " ")) && (e.kind === "sell" ? Math.abs(num(e.total) / (num(e.qty) || 1) - num(p.unit)) < 0.5 : !!n); });
+      return new Set(hit.map((p) => Number(p.id))).size === 1 ? Object.assign({}, e, { id: Number(hit[0].id) }) : e;
+    }) });
+  }
+  dash.calc("gamedb", { inputs: ["gamefile"], fn: (g) => { const names = (DS.get("names") || {}).data || []; return g[0] ? [auctionsNow(withIds(g[0], names), names, Date.now() / 1000)] : []; } });
   // an auction that ends while the page is open leaves the auction house there too
   let endsSeen = Date.now() / 1000;
   setInterval(() => {
@@ -440,6 +456,7 @@
     // items the addon booked as "used" in the same seconds they were posted (before v0.5.13): they are on the auction house, not used up
     const posts = new Map(); for (const k of keys) { const e = E0[k]; if (e && e.kind === "post" && e.id != null) { const g = e.char + "|" + e.id + "|" + num(e.qty); if (!posts.has(g)) posts.set(g, []); posts.get(g).push(num(e.t)); } }
     for (const k of keys) { const e = E0[k]; if (e && e.kind === "used" && (posts.get(e.char + "|" + e.id + "|" + num(e.qty)) || []).some((t) => Math.abs(t - num(e.t)) <= 3)) drop.add(k); }
+    db.repeats = drop.size;   // shown in Info > Inputs > Gold check
     // an array must stay without holes: LUA.entries maps it, and a hole breaks every for-of over the events (PR #50)
     if (Array.isArray(E0)) db.events = E0.filter((_, i) => !drop.has(String(i))); else for (const k of drop) delete E0[k];
   }

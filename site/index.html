@@ -368,6 +368,12 @@
     <h4>Characters</h4>
     <div class="scroll"><table class="tbl" data-tv="chars" data-source="holdings_chars" data-row-key="char"><thead><tr><th data-field="char">Character</th><th data-field="cls">Class</th><th data-field="money">Gold</th><th data-field="units">Items</th><th data-field="worth">Items worth</th><th data-field="total">Gold + items</th></tr></thead><tbody data-draw="hold_chars"></tbody></table></div>
     </details>
+    <details class="fold" id="h-gcheck" open><summary>Gold check</summary>
+    <div class="scroll"><table class="tbl" data-source="gold_check" data-row-key="id"><thead><tr><th>Check</th><th title="What the recorded trades say">Recorded</th><th title="What your gold, or this page, says">Actual</th><th>Difference</th><th>Status</th></tr></thead><tbody data-draw="gcheck_rows"></tbody></table></div>
+    <h4>Listings that don't add up</h4>
+    <div class="tbar"><input class="tfilter" data-tv="lchk" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_lchk"></span></div>
+    <div class="scroll"><table class="tbl" data-tv="lchk" data-source="listing_check holdings_all" data-row-key="key"><thead><tr><th data-field="item">Item</th><th data-field="char">Character</th><th data-field="posted">Posted</th><th data-field="sold">Sold</th><th data-field="back" title="Expired or cancelled">Came back</th><th data-field="listed">On AH</th><th data-field="diff" title="+ more sold or returned than posted. − posted, but never seen sold or returned">Difference</th><th data-field="value" title="After the 5% cut">Worth</th><th data-field="last">Last</th><th data-field="why">Likely cause</th></tr></thead><tbody data-draw="lcheck_rows"></tbody></table></div>
+    </details>
     <details class="fold" id="h-log" open><summary>Purchase log</summary>
     <div class="tbar"><input class="tfilter" data-tv="log" type="search" placeholder="Filter by name" aria-label="Filter this table" autocomplete="off"><span class="sm" data-draw="tv_log"></span></div>
     <div class="scroll">
@@ -383,7 +389,7 @@
     </details>
     <details class="fold" id="h-goldlog" open><summary>Your gold</summary>
     <p class="note" data-draw="gd_msg"></p>
-    <div class="scroll"><table class="tbl" data-source="gold_saved" data-row-key="id"><thead><tr><th>Date</th><th>Amount</th><th>Change since previous</th><th></th></tr></thead><tbody data-draw="gold_rows"></tbody></table></div>
+    <div class="scroll"><table class="tbl" data-source="gold_saved gold_days" data-row-key="id"><thead><tr><th>Date</th><th>Amount</th><th>Change since previous</th><th title="What the recorded purchases, sales, vendor sales and deposits explain">From trades</th><th title="The rest: quests, loot, repairs, training, and trades not recorded">Other</th></tr></thead><tbody data-draw="gold_rows"></tbody></table></div>
     </details>
     <details class="fold" id="h-goalset" open><summary>Goal</summary>
     <div class="istats" data-source="goal_saved" data-draw="goal_now"></div>

@@ -61,6 +61,7 @@ html::after, body::after, #dash-root::after, #dash-root::before { box-shadow: no
 .wow .pill { font-size: var(--fs-small); padding: 3px 10px; border-radius: 999px; border: 1px solid #1a3458; background: #0d1a2c; color: #a1b3cb; white-space: nowrap; }
 .wow .pill[data-tone="up"] { color: var(--color-ok); border-color: rgba(111,207,143,.35); }
 .wow .pill[data-tone="down"] { color: var(--color-bad); border-color: rgba(239,123,123,.4); }
+.wow button.pill { font-family: inherit; cursor: pointer; }
 .wow .jump { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 4px; }
 .wow .jump .lbl { margin-right: 4px; }
 .wow .catbar { margin: 6px 0 10px; }
