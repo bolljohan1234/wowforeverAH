@@ -742,11 +742,101 @@
       add("bought", "Bought items", -bought, nb + " purchase(s): investors' money first, then reinvested sales");
       if (back) add("back", "Bought back from vendors", -back, "Vendor buybacks");
       add("dep", "Deposits paid on postings", -depPaid, depEst ? "Includes " + Math.round(depEst) + "c estimated from sale mails (postings before addon v0.5.8)" : "From the postings (addon v0.5.8)", depEst > 0);
+      const c = db.chars && db.chars[meta.char];
+      if (c && n(c.mailMoney)) add("mail", "Still in the mailbox", -n(c.mailMoney), "Gold from sales that has not been taken out of the mailbox yet");
       const known = rows.reduce((a, r) => a + r.v, 0), other = S.gold - known;
       if (Math.abs(other) >= 1) add("other", "Other", other, "Gold the addon doesn't see: mail postage, deposits it couldn't price" + (depUnk ? " (" + depUnk + " unit(s) posted with no known deposit)" : "") + ", or gold moved by mail");
       // how much of what was bought came from sales rather than from investors
       const reinvested = Math.max(0, bought - paidIn);
       return rows.map((r) => Object.assign(r, { gold: S.gold, reinvested: reinvested }));
+    },
+  });
+
+  // ---------- gold check: do the recorded trades add up? (user 2027-01-01) ----------
+  // Your characters together, per day with a gold reading: how much your gold changed, and how much of that the recorded trades explain.
+  // Gold mailed between your own characters cancels out. The rest is quests, loot, repairs, training and anything not recorded.
+  dash.calc("gold_days", {
+    title: "Gold against recorded trades, per day",
+    inputs: ["gamedb", "fund_saved"],
+    fn: (g, fund) => {
+      const db = g[0]; if (!db) return [];
+      const meta = fund.find((r) => r.kind === "meta"), FC = meta ? meta.char : null, n = (v) => Number(v) || 0;
+      const day = (t) => { const d = new Date(t * 1000); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+      const log = LUA.entries(db.moneyLog).map(([d, m]) => [String(d), new Map(LUA.entries(m))]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+      const flow = { sell: (e) => n(e.total) - n(e.cut) + n(e.deposit), buy: (e) => -n(e.total), vendor: (e) => n(e.total) || n(e.unit) * n(e.qty), buyback: (e) => -(n(e.total) || n(e.unit) * n(e.qty)), post: (e) => -n(e.deposit) };
+      const ev = Object.values(db.events || {}).filter((e) => e && flow[e.kind] && e.char !== FC).map((e) => ({ char: e.char, day: day(n(e.t)), v: flow[e.kind](e) }));
+      const byDay = new Map(log.map(([d]) => [d, { id: d, date: d, change: 0, trades: 0, seen: 0 }]));
+      for (const [char, c] of LUA.entries(db.chars)) {
+        if (char === FC) continue;
+        const mine = log.filter(([, m]) => m.has(char)); if (!mine.length) continue;
+        byDay.get(mine[0][0]).seen += n(mine[0][1].get(char));   // gold it already had when first seen
+        for (let i = 1; i < mine.length; i++) {
+          const r = byDay.get(mine[i][0]);
+          r.change += n(mine[i][1].get(char)) - n(mine[i - 1][1].get(char));
+          for (const e of ev) if (e.char === char && e.day > mine[i - 1][0] && e.day <= mine[i][0]) r.trades += e.v;
+          if (i === mine.length - 1) r.trades -= n(c.mailMoney);   // sold, but the gold is still in the mailbox
+        }
+      }
+      return [...byDay.values()].map((r) => Object.assign(r, { other: r.change - r.trades }));
+    },
+  });
+  // Every unit posted must end up sold, returned or still listed. More = a trade counted twice (or posted without the addon), fewer = one never recorded.
+  dash.calc("listing_check", {
+    title: "Listings that don't add up",
+    inputs: ["gamedb", "names", "fund_saved"],
+    fn: (g, names, fund) => {
+      const db = g[0]; if (!db || !db.events) return [];
+      const meta = fund.find((r) => r.kind === "meta"), FC = meta ? meta.char : null, n = (v) => Number(v) || 0;
+      const byName = new Map(names.map((r) => [String(r.name).toLowerCase(), Number(r.id)])), nm = new Map(names.map((r) => [Number(r.id), r.name]));
+      const m = new Map(), DONE = 49 * 3600;   // s: the longest auction (48 h) plus the hour its mail may take
+      for (const e of Object.values(db.events)) {
+        if (!e || !["post", "sell", "expired", "cancelled"].includes(e.kind)) continue;
+        const id = e.id != null ? Number(e.id) : byName.get(String(e.name || "").toLowerCase()), key = e.char + "|" + (id == null ? e.name : id);
+        const r = m.get(key) || { key: key, id: id == null ? null : id, item: (id != null && nm.get(id)) || e.name || "Item " + id, char: e.char, fund: e.char === FC, posted: 0, postedV: 0, sold: 0, soldV: 0, back: 0, listed: 0, open: 0, last: 0, sales: [] };
+        const q = n(e.qty) || 1, c = db.chars && db.chars[e.char], mailAt = n(c && c.at && c.at.mail);
+        if (e.kind === "post") { r.posted += q; r.postedV += q * n(e.unit); if (mailAt < n(e.t) + DONE) r.open += q; }
+        else if (e.kind === "sell") { r.sold += q; r.soldV += n(e.total) - n(e.cut); r.sales.push([n(e.t), q + "|" + n(e.total)]); }
+        else r.back += q;
+        r.last = Math.max(r.last, n(e.t));
+        m.set(key, r);
+      }
+      for (const [char, c] of LUA.entries(db.chars)) for (const [, a] of LUA.entries(c && c.auctionList)) { const r = a && m.get(char + "|" + Number(a.id)); if (r) r.listed += n(a.qty) || 1; }
+      const out = [];
+      for (const r of m.values()) {
+        let diff = r.posted - r.sold - r.back - r.listed;
+        if (diff > 0) diff = Math.max(0, diff - Math.max(0, r.open - r.listed));   // may still be sold with the gold on its way
+        if (!diff) continue;
+        const s = r.sales.sort((a, b) => a[0] - b[0]), twin = s.some((x, i) => s.slice(0, i).some((y) => y[1] === x[1] && x[0] - y[0] <= 900));
+        const each = diff > 0 ? (r.postedV / r.posted) * 0.95 : r.sold ? r.soldV / r.sold : 0;
+        out.push({ key: r.key, id: r.id, item: r.item, char: r.char, fund: r.fund, posted: r.posted, sold: r.sold, back: r.back, listed: r.listed, diff: -diff, value: Math.round(-diff * each), last: r.last * 1000,
+          why: diff > 0 ? "Sale or return not recorded" : twin ? "Maybe counted twice" : "Posted without the addon" });
+      }
+      return out.sort((a, b) => b.last - a.last);
+    },
+  });
+  // One row per check. warn = something from the last 14 days needs a look.
+  dash.calc("gold_check", {
+    title: "Gold check",
+    inputs: ["gamedb", "gold_days", "listing_check", "ledger_all_chars", "fund_cash", "fund_saved"],
+    fn: (g, days, lists, ledger, cash, fund) => {
+      const db = g[0]; if (!db) return [];
+      const DAYS = 14, BIG = 500000, SMALL = 100, n = (v) => Number(v) || 0, out = [];   // BIG 50g: more than a day's quests and repairs; SMALL 1s: mail postage
+      const since = Date.now() - DAYS * 864e5, meta = fund.find((r) => r.kind === "meta");
+      if (meta && cash.length) {
+        const gold = cash[0].gold, other = (cash.find((r) => r.id === "other") || { v: 0 }).v;
+        out.push({ id: "fund", label: meta.name, unit: "gold", want: gold - other, have: gold, diff: other, warn: Math.abs(other) >= SMALL });
+      }
+      if (days.length) {
+        const r = days.filter((d) => new Date(d.date + "T23:59:59") >= since), big = r.filter((d) => Math.abs(d.other) >= BIG), sum = (k) => r.reduce((a, d) => a + d[k], 0);
+        out.push({ id: "own", label: "Your gold, last " + DAYS + " days", unit: "gold", want: sum("trades"), have: sum("change"), diff: sum("other"), warn: big.length > 0, days: big.map((d) => d.date) });
+      }
+      // every trade in the game file must be in the page's totals
+      const T = Object.values(db.events || {}).filter((e) => e && ["buy", "sell", "vendor", "buyback"].includes(e.kind)), L = ledger.filter((r) => r.src !== "legacy");
+      const inFile = T.reduce((a, e) => a + (n(e.total) || n(e.unit) * n(e.qty)) - (e.kind === "sell" ? n(e.cut) : 0), 0), onPage = Math.round(L.reduce((a, r) => a + r.unit * r.qty, 0));
+      out.push({ id: "page", label: "Trades on this page", unit: "n", want: T.length, have: L.length, diff: L.length - T.length, value: onPage - inFile, warn: L.length !== T.length || Math.abs(onPage - inFile) >= SMALL, repeats: n(db.repeats) });
+      const recent = lists.filter((r) => r.last >= since);
+      out.push({ id: "lists", label: "Listings, last " + DAYS + " days", unit: "items", diff: recent.length, warn: recent.length > 0 });
+      return out;
     },
   });
 

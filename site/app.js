@@ -332,9 +332,9 @@
 
   // ---------- sortable, filterable tables ----------
   const TV = {};
-  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp", "fpos", "finv", "ftr"];
+  const TVKEYS = ["chars", "pos", "log", "buy", "floor", "mup", "mdn", "sup", "sell", "scan", "mar", "purch", "mylist", "flip", "writ", "exp", "news", "food", "fish", "camp", "fpos", "finv", "ftr", "lchk"];
   const MAXROWS = 500;
-  const LIMIT = { log: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15 };
+  const LIMIT = { log: 25, buy: 10, floor: 10, flip: 10, writ: 10, mup: 10, mdn: 10, sup: 10, sell: 10, exp: 10, scan: 25, mar: 15, news: 15, lchk: 15 };
   const NOCATF = new Set(["food", "fish", "camp"]);   // the guides have no category picker
   function tv(key, rows, cols, text) {
     const s = TV[key] || {};
@@ -438,7 +438,39 @@
     const SC = D("scan_saved"), sc = SC.status === "ok" && SC.data[0] ? SC.data[0] : null;
     if (sc) kids.push(pill((sc.t > (last || 0) ? "Using your AH scan from " : "Your AH scan (older, not used) from ") + U.when(sc.t) + " (" + U.ago(sc.t) + ")", sc.t > (last || 0) ? "up" : "",
       "Prices from the Scan AH button in the addon. The newest of your scan, your AH searches (addon 0.5.7) and Blizzard's prices is used for every Lowest now; history, averages and sales estimates always come from Blizzard's snapshots."));
+    const GC = D("gold_check");   // only once a game file is read
+    if (GC.status === "ok" && GC.data.length) {
+      const bad = GC.data.filter((r) => r.warn), b = el$("button", "pill", bad.length ? "⚠ Gold check: " + bad.length + " to look at" : "✓ Trades match your gold");
+      b.type = "button"; b.dataset.tone = bad.length ? "down" : "up"; b.title = bad.length ? bad.map((r) => r.label).join("\n") : "Info, Inputs, Gold check";
+      b.onclick = () => { openTab("info"); openSub("inputs"); const f = document.getElementById("h-gcheck"); f.open = true; f.scrollIntoView({ block: "start" }); };
+      kids.push(b);
+    } else if (GC.status === "error") kids.push(pill("Gold check failed to load", "down"));
     el.replaceChildren(...kids);
+  });
+  const okMark = (warn, tip) => { const s = el$("span", "", warn ? "⚠ Look" : "✓"); s.dataset.tone = warn ? "down" : "up"; if (tip) s.title = tip; return s; };
+  dash.draw("gcheck_rows", (tb) => {
+    if (!ready(tb, ["gold_check"])) return;
+    const rows = rowsOf("gold_check"), count = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + U.num(Math.abs(v));
+    const TIP = {
+      fund: () => "Everything paid in, bought, sold and posted against the gold the character has. Should match to the copper, apart from mail postage",
+      own: (r) => "Recorded trades against how much your gold changed. The difference is quests, loot, repairs, training and trades not recorded. Warns at 50g or more in one day" + (r.days.length ? ": " + r.days.join(", ") : ""),
+      page: (r) => "Trades in your game file against the trades this page counts" + (r.value ? "\nDifference in gold: " + U.coinText(Math.abs(r.value)) : "") + (r.repeats ? "\n" + U.num(r.repeats) + " repeats saved by older addon versions are left out" : ""),
+      lists: () => "Everything posted should be sold, returned or still listed",
+    };
+    tb.replaceChildren(...rows.map((r) => {
+      const l = el$("span", "", r.label), g = r.unit === "gold"; l.title = TIP[r.id](r);
+      return tr(r.id, [l, r.want == null ? "—" : g ? (r.id === "own" ? goldS(r.want) : gold(r.want)) : U.num(r.want), r.have == null ? "—" : g ? (r.id === "own" ? goldS(r.have) : gold(r.have)) : U.num(r.have),
+        g ? (r.diff ? goldS(r.diff) : "0c") : r.unit === "items" ? U.num(r.diff) + (r.diff === 1 ? " item" : " items") : count(r.diff), okMark(r.warn, TIP[r.id](r))]);
+    }));
+  });
+  dash.draw("lcheck_rows", (tb) => {
+    if (!ready(tb, ["listing_check"])) return;
+    const all = rowsOf("listing_check"), cls = new Map(rowsOf("holdings_all").map((c) => [c.char, c.cls]));
+    const rows = tv("lchk", all, [(r) => r.item, (r) => r.char, (r) => r.posted, (r) => r.sold, (r) => r.back, (r) => r.listed, (r) => r.diff, (r) => r.value, (r) => r.last, (r) => r.why], (r) => r.item);
+    if (!rows.length) { tb.replaceChildren(tr("none", [el$("span", "muted", "All listings add up."), "", "", "", "", "", "", "", "", ""])); return; }
+    const sg = (v) => (v > 0 ? "+" : "−") + U.num(Math.abs(v)), T = TV.lchk.rows, sum = (k) => sumOf(T, (r) => r[k]);
+    tb.replaceChildren(...rows.map((r) => tr(r.key, [nameCell(r.item, r.id), whoNode(r.char, cls.get(r.char)), U.num(r.posted), U.num(r.sold), U.num(r.back), U.num(r.listed), sg(r.diff), U.coin(Math.abs(r.value), { trim: true }), U.when(r.last), r.why], r.id)));
+    tb.append(totRow(["Total (" + T.length + " items)", "", U.num(sum("posted")), U.num(sum("sold")), U.num(sum("back")), U.num(sum("listed")), sum("diff") ? sg(sum("diff")) : "0", U.coin(sumOf(T, (r) => Math.abs(r.value)), { trim: true }), "", ""]));
   });
   dash.draw("unnamed_rows", (tb) => {
     if (!ready(tb, ["unnamed"])) return;
@@ -2145,10 +2177,17 @@
     el.parentElement.title = "To reach " + U.coinText(t.target) + " by " + t.by + ": " + U.coinText(left) + " more over " + days + " days";
   });
   dash.draw("gold_rows", (tb) => {
-    if (!ready(tb, ["gold_saved"])) return;
-    const g = goldRows();
-    if (!g.length) { const r = el$("tr"), td = el$("td", "muted", "No entries yet."); td.colSpan = 4; r.append(td); tb.replaceChildren(r); return; }
-    tb.replaceChildren(...g.map((r, i) => tr(r.id, [r.date, U.coin(r.amount), i ? U.coin(r.amount - g[i - 1].amount, { signed: true, tone: true }) : "—", ""])).reverse());
+    if (!ready(tb, ["gold_saved", "gold_days"])) return;
+    const g = goldRows(), by = new Map(rowsOf("gold_days").map((r) => [r.date, r]));
+    if (!g.length) { const r = el$("tr"), td = el$("td", "muted", "No entries yet."); td.colSpan = 5; r.append(td); tb.replaceChildren(r); return; }
+    const coin = (v) => (v ? U.coin(v, { signed: true, tone: true }) : "—"), sum = { change: 0, trades: 0, other: 0 };
+    tb.replaceChildren(...g.map((r, i) => {
+      const d = by.get(r.date) || { trades: 0, other: 0, seen: 0 }, change = i ? r.amount - g[i - 1].amount : 0, other = i ? change - d.trades : 0;
+      sum.change += change; sum.trades += i ? d.trades : 0; sum.other += other;
+      const o = el$("span"); o.append(coin(other)); if (i && d.seen) o.title = "Includes " + U.coinText(d.seen) + " on characters seen for the first time";
+      return tr(r.id, [r.date, U.coin(r.amount), coin(change), i ? coin(d.trades) : "—", o]);
+    }).reverse());
+    tb.append(totRow(["Total", U.coin(g[g.length - 1].amount), coin(sum.change), coin(sum.trades), coin(sum.other)]));
   });
 
   // ---------- info ----------
